@@ -1,0 +1,5 @@
+(parent abel hana)
+(parent hana sami)
+(parent hana lidiya)
+(parent bereket sara)
+(parent sara noah)

@@ -1,0 +1,48 @@
+;; Language bias for small
+(modeh positive_example ((+ person)))
+(mode_slot positive_example 1 (+ person))
+
+(modeb Parent ((+ person) (- person)))
+(mode_slot Parent 1 (+ person))
+(mode_slot Parent 2 (- person))
+(determination positive_example Parent)
+
+(modeb Friend ((+ person) (- person)))
+(mode_slot Friend 1 (+ person))
+(mode_slot Friend 2 (- person))
+(determination positive_example Friend)
+
+(modeb WorksWith ((+ person) (- person)))
+(mode_slot WorksWith 1 (+ person))
+(mode_slot WorksWith 2 (- person))
+(determination positive_example WorksWith)
+
+(modeb MemberOf ((+ person) (# org)))
+(mode_slot MemberOf 1 (+ person))
+(mode_slot MemberOf 2 (# org))
+(determination positive_example MemberOf)
+
+(modeb LivesIn ((+ person) (# location)))
+(mode_slot LivesIn 1 (+ person))
+(mode_slot LivesIn 2 (# location))
+(determination positive_example LivesIn)
+
+(modeb HasSkill ((+ person) (# skill)))
+(mode_slot HasSkill 1 (+ person))
+(mode_slot HasSkill 2 (# skill))
+(determination positive_example HasSkill)
+
+(type_constant org org_00)
+(type_constant org org_01)
+(type_constant org org_02)
+(type_constant location city_00)
+(type_constant location city_01)
+(type_constant location city_02)
+(type_constant skill ai)
+(type_constant skill db)
+(type_constant skill logic)
+(type_constant skill math)
+(type_constant skill mining)
+(type_constant skill prolog)
+(type_constant skill python)
+(type_constant skill rust)

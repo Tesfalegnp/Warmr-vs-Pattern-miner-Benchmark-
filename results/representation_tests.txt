@@ -1,0 +1,9 @@
+=== Running Representation and Expressiveness Tests ===
+--- Test A: Basic Relational Chain ---
+--- Test B: Constant Parent(Abel, Y) ---
+--- Test C: Repeated Variable Parent(X, X) ---
+(DEF ce-save-pass-fn (, (ce-support-pass (ce-candidate $a $b) $c true)) (O (+ (expanded-conjunct $a $b $c)) (+ (ce-expand-check $a $b)) (- (ce-support-pass (ce-candidate $a $b) $c true))))
+(expanded-conjunct 1 ((parent (var 0) (var 0))) 1)
+--- Test G: Nested MeTTa Expression ---
+(DEF ce-save-pass-fn (, (ce-support-pass (ce-candidate $a $b) $c true)) (O (+ (expanded-conjunct $a $b $c)) (+ (ce-expand-check $a $b)) (- (ce-support-pass (ce-candidate $a $b) $c true))))
+(expanded-conjunct 1 ((Relation (var 0) (var 1))) 2)

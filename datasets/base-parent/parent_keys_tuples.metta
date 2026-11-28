@@ -1,0 +1,5 @@
+(positive_example (abel hana))
+(positive_example (hana sami))
+(positive_example (hana lidiya))
+(positive_example (bereket sara))
+(positive_example (sara noah))

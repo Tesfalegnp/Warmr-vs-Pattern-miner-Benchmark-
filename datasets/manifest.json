@@ -1,0 +1,46 @@
+[
+  {
+    "dataset": "small",
+    "facts_count": 100,
+    "people_count": 30,
+    "facts_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small.metta",
+    "keys_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small_keys.metta",
+    "bias_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small_bias.metta",
+    "sha_facts": "4e18d34b43c6ff69e431e8d3b66d3be81f20305dff85cf6f9094d3c86a49102e",
+    "sha_keys": "1a4106519a6666aeb4a4b92dee6f8cdeb49d30b8a077258105e6f34990888e3f",
+    "sha_bias": "3e0311024894aaa108696a04c5480a9ec2a30219eb0ceb36aed056194542620e"
+  },
+  {
+    "dataset": "medium",
+    "facts_count": 1000,
+    "people_count": 150,
+    "facts_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/medium/medium.metta",
+    "keys_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/medium/medium_keys.metta",
+    "bias_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/medium/medium_bias.metta",
+    "sha_facts": "36c7e3e3c80c5e16e3f07a93fe20ba634014b58e4c8130100265d6a15c78cb31",
+    "sha_keys": "700817d22a4eed343f26df232487bf5de15cef22a18f0c10d6de359156953e21",
+    "sha_bias": "cde5795a5f5ae6001dd1754e6366f39905412d4233daf3eb9dc07c58e965bad8"
+  },
+  {
+    "dataset": "large",
+    "facts_count": 5000,
+    "people_count": 400,
+    "facts_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta",
+    "keys_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta",
+    "bias_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta",
+    "sha_facts": "ddda263d3f9739dda5df938cb098f9cbfb52afcacd51440b64b3d0053d83e9c2",
+    "sha_keys": "f04b8348273bb35445a274eef1a3e2dd68f990ea67767ab1575032ccdbdfe250",
+    "sha_bias": "573264119107cc6c0d5b089e1dccdfb052d21e2c4ef3dc045ea4fb8d3b2f3853"
+  },
+  {
+    "dataset": "very_large",
+    "facts_count": 10000,
+    "people_count": 800,
+    "facts_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large.metta",
+    "keys_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large_keys.metta",
+    "bias_path": "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large_bias.metta",
+    "sha_facts": "cdac37a0050eeb89203ce7ae724117f00f5f03c39b007a38f21df04d0df83fc8",
+    "sha_keys": "ca2a12cb9f1638fa6c04eba5a562637dcd45149518f2de23e3209f9c0c9a3687",
+    "sha_bias": "d05a14186951a0322f843d96e97f0a4ce9ab65a1adee570a840f9f9bddc96f46"
+  }
+]

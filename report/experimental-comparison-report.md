@@ -80,7 +80,7 @@ This study delivers a real, reproducible experimental comparison between two rel
 |---|---|---|
 | **Local Path** | `/home/hope/Projects/warmr-experiment` | `/home/hope/Projects/Pattern-miner-mm2` |
 | **Git Remote** | `https://github.com/Tesfalegnp/WARMR-Experimental-.git` | `https://github.com/Tesfalegnp/Pattern-miner-mm2.git` |
-| **Active Branch** | `main` | `refactor/isurp-optimization-clean` |
+| **Active Branch** | `main` | `main` |
 | **Commit SHA** | `0ff982daa30e4d4ca34769e6ad99873b7a41ac5a` | `3d97dc45aaf37c47be99485e1cb53a449da11140` |
 | **Working-Tree Status** | Clean (0 modified files) | 1 untracked file (`src/surp/tests/training.metta`) |
 | **Implementation Language** | MeTTa / MM2 (with Prolog validation oracle) | MeTTa / MM2 |

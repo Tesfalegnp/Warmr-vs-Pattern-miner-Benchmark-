@@ -7,6 +7,55 @@
 
 ---
 
+## Plain-language overview
+
+This report compares two pattern miners running on the same computer and the same MORK/MM2 engine:
+
+- **WARMR** finds relational patterns using a starting set of example entities and declarative rules that define the allowed patterns.
+- **Pattern Miner MM2** expands graph-like patterns and counts the substitutions that match each pattern.
+
+### The result in one minute
+
+| Question | Simple answer |
+|---|---|
+| Which system is faster? | Pattern Miner MM2 is faster in the shallow and small benchmark cases. WARMR has a more stable runtime when depth increases on `ugly-sodaDrinker`. |
+| Which system uses more memory? | Both use only about 6–8 MB peak RSS. Differences are small in the measured runs. |
+| Do they report the same support count? | Not always. WARMR counts distinct example entities; Pattern Miner MM2 counts complete variable substitutions. |
+| Which representation is broader? | WARMR supports more predicate types and declaration-driven constraints. Pattern Miner MM2 works directly with binary/triplet patterns and nested expressions. |
+
+### How to read the tables
+
+- **Facts**: atomic statements stored in the knowledge base.
+- **Pattern depth or size**: the number of relational atoms in a candidate pattern.
+- **Minimum support**: the minimum matching count a pattern must reach to be reported.
+- **Wall time**: elapsed process time, including MORK startup and loading.
+- **CPU time**: time used by the processor.
+- **RSS**: peak physical memory held in RAM, measured in KB.
+- **Median**: the middle value from five repeated runs.
+
+### Important: support means different things
+
+Suppose the pattern is `Parent(X,Y) AND Parent(Y,Z)`. It can match one or more complete value combinations.
+
+- **WARMR** asks, “How many distinct key/example entities satisfy this pattern?”
+- **Pattern Miner MM2** asks, “How many complete substitutions match this pattern?”
+
+This is why the same 5-fact parent chain may be reported as support 2 by WARMR and support 3 by Pattern Miner MM2. The definitions are consistent within each system but are not interchangeable.
+
+## Report contents
+
+1. [Executive summary](#1-executive-summary)
+2. [Environment and implementations](#2-local-implementation-and-environment-baseline)
+3. [Datasets and correctness](#3-dataset-integrity-and-ground-truth)
+4. [5-fact parent example](#4-correctness-experiment-5-fact-parent-knowledge-base)
+5. [Expressiveness](#5-expressiveness--representation-capabilities)
+6. [Runtime and memory](#6-computational-cost-and-performance-analysis)
+7. [Feature comparison](#7-twenty-five-dimension-comparison-matrix)
+8. [Recommendations](#8-cross-adoption-recommendations)
+9. [Reproducibility](#10-reproducibility-manifest-and-artifacts)
+
+---
+
 ## 1. Executive Summary
 
 This study delivers a real, reproducible experimental comparison between two relational pattern-mining systems implemented in MeTTa/MM2 on the MORK engine:
@@ -217,3 +266,23 @@ All experimental artifacts are organized in `/home/hope/Projects/warmr-pattern-m
 - `scripts/`: Benchmark runners `run_benchmarks.py` and `run_expressiveness_tests.sh`
 - `results/`: Raw CSV summary `benchmark-summary.csv`, JSON summary, and matplotlib charts in `results/plots/`
 - `report/`: This markdown report and standalone PostScript/PDF deliverables.
+
+---
+
+### Which system to use
+
+| Use case | More suitable choice | Reason |
+|---|---|---|
+| Mining patterns for a defined set of entities | WARMR | It has explicit key/example support and declarative language bias. |
+| Exploring graph motifs in binary relations | Pattern Miner MM2 | It expands binary/triplet patterns quickly and dynamically. |
+| Working with unary, ternary, or 4-ary facts | WARMR | It is not limited to binary MeTTa triplets. |
+| Working with nested MeTTa expressions | Pattern Miner MM2 | It supports shallow abstraction of nested terms directly. |
+| Constraining which predicates or arguments may appear | WARMR | Mode declarations and determinations provide schema-level control. |
+| Producing a candidate for downstream statistical ranking | Pattern Miner MM2 | Its ecosystem includes ISURP/JSD/Beta-CDF components. |
+
+### Practical limitations
+
+- Runtime values describe this one Linux/MORK environment; they are not universal speed benchmarks.
+- Pattern counts are meaningful only together with their support definitions.
+- The synthetic benchmark loop did not evaluate every generated dataset size.
+- Dense graphs and deeper searches may increase candidate counts and runtime substantially.

@@ -1,0 +1,10 @@
+Exit code: 0
+RUN  src/freq/tests/components/conjunction-expansion-test.metta
+PASS src/freq/tests/components/conjunction-expansion-test.metta
+RUN  src/freq/tests/frequent-pattern-miner-test.metta
+PASS src/freq/tests/frequent-pattern-miner-test.metta
+
+Total: 2
+Failed: 0
+
+

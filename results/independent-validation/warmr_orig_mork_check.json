@@ -1,0 +1,136 @@
+{
+  "parent_5facts_d2": {
+    "summary": {
+      "reps": 5,
+      "all_succeeded": true,
+      "wall_median_ms": 127.22369300172431,
+      "wall_min_ms": 120.65491000248585,
+      "wall_max_ms": 132.52686899795663,
+      "cpu_median_s": 0.12,
+      "cpu_min_s": 0.11,
+      "cpu_max_s": 0.12,
+      "rss_median_kb": 8136,
+      "rss_min_kb": 8044,
+      "rss_max_kb": 8224,
+      "system": "WARMR_orig_mork",
+      "tag": "parent_5facts_d2_orig_mork",
+      "deterministic_across_reps": true,
+      "raw_patterns_count": 2,
+      "unique_canonical_count": 2
+    },
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 127.22369300172431,
+        "user_cpu_s": 0.03,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8148
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 129.9865740002133,
+        "user_cpu_s": 0.03,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8124
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 132.52686899795663,
+        "user_cpu_s": 0.03,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8044
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 120.93057699530618,
+        "user_cpu_s": 0.03,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.11,
+        "max_rss_kb": 8224
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 120.65491000248585,
+        "user_cpu_s": 0.03,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.11,
+        "max_rss_kb": 8136
+      }
+    ]
+  },
+  "ugly_d3_s2": {
+    "summary": {
+      "reps": 5,
+      "all_succeeded": true,
+      "wall_median_ms": 151.43981199798873,
+      "wall_min_ms": 127.2767729969928,
+      "wall_max_ms": 155.69284299999708,
+      "cpu_median_s": 0.13,
+      "cpu_min_s": 0.12,
+      "cpu_max_s": 0.14,
+      "rss_median_kb": 8072,
+      "rss_min_kb": 8016,
+      "rss_max_kb": 8204,
+      "system": "WARMR_orig_mork",
+      "tag": "ugly_d3_s2_orig_mork",
+      "deterministic_across_reps": true,
+      "raw_patterns_count": 20,
+      "unique_canonical_count": 20
+    },
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 128.98999800381716,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8096
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 127.2767729969928,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.07,
+        "cpu_time_s": 0.12000000000000001,
+        "max_rss_kb": 8016
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 155.69284299999708,
+        "user_cpu_s": 0.06,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.14,
+        "max_rss_kb": 8072
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 151.43981199798873,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 8064
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 152.05351499753306,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.14,
+        "max_rss_kb": 8204
+      }
+    ]
+  }
+}

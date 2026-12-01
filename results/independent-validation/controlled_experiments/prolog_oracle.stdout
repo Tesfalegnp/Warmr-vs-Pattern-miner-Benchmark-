@@ -1,0 +1,20 @@
+
+========== WARMR-STYLE EXPERIMENT ==========
+Minimum frequency: 2
+Key variable position: key_index(1)
+
+----------------------------------------
+Pattern name: parent_pattern
+Candidate query: [parent(_,_)]
+Complete substitutions (5): [[abel,hana],[hana,sami],[hana,lidiya],[bereket,sara],[sara,noah]]
+Distinct key bindings (4): [abel,bereket,hana,sara]
+Frequency status: frequent
+
+----------------------------------------
+Pattern name: two_step_parent
+Candidate query: [parent(_,_),parent(_,_)]
+Complete substitutions (3): [[abel,hana,sami],[abel,hana,lidiya],[bereket,sara,noah]]
+Distinct key bindings (2): [abel,bereket]
+Frequency status: frequent
+
+========== EXPERIMENT COMPLETED ==========

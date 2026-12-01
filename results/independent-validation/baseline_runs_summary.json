@@ -1,0 +1,954 @@
+[
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 141.18888699886156,
+    "wall_min_ms": 129.1686539989314,
+    "wall_max_ms": 1146.6627650006558,
+    "cpu_median_s": 0.12,
+    "cpu_min_s": 0.12,
+    "cpu_max_s": 0.14,
+    "rss_median_kb": 8072,
+    "rss_min_kb": 8024,
+    "rss_max_kb": 8176,
+    "system": "WARMR",
+    "tag": "parent_5facts_d2",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 2,
+    "unique_canonical_count": 2,
+    "dataset": "data.metta",
+    "min_support": 1,
+    "max_depth": 2,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 1146.6627650006558,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.14,
+        "max_rss_kb": 8072
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 136.18337800289737,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8028
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 143.85734200186562,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8024
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 141.18888699886156,
+        "user_cpu_s": 0.03,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8176
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 129.1686539989314,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8124
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 37.09024199633859,
+    "wall_min_ms": 35.03737400023965,
+    "wall_max_ms": 39.87246900214814,
+    "cpu_median_s": 0.02,
+    "cpu_min_s": 0.02,
+    "cpu_max_s": 0.02,
+    "rss_median_kb": 7144,
+    "rss_min_kb": 6868,
+    "rss_max_kb": 7352,
+    "system": "Pattern-miner-mm2",
+    "tag": "parent_5facts_d2",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 4,
+    "unique_canonical_count": 3,
+    "dataset": "data.metta",
+    "min_support": 1,
+    "max_depth": 2,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 37.981215995387174,
+        "user_cpu_s": 0.02,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.02,
+        "max_rss_kb": 7124
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 35.03737400023965,
+        "user_cpu_s": 0.02,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.02,
+        "max_rss_kb": 7352
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 39.87246900214814,
+        "user_cpu_s": 0.02,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.02,
+        "max_rss_kb": 6868
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 37.09024199633859,
+        "user_cpu_s": 0.02,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.02,
+        "max_rss_kb": 7236
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 36.9947669969406,
+        "user_cpu_s": 0.02,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.02,
+        "max_rss_kb": 7144
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 128.10984899988398,
+    "wall_min_ms": 120.48247000348056,
+    "wall_max_ms": 299.84687300020596,
+    "cpu_median_s": 0.12,
+    "cpu_min_s": 0.11,
+    "cpu_max_s": 0.12,
+    "rss_median_kb": 8088,
+    "rss_min_kb": 7976,
+    "rss_max_kb": 8216,
+    "system": "WARMR",
+    "tag": "ugly_d1_s1",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 5,
+    "unique_canonical_count": 5,
+    "dataset": "ugly-sodaDrinker.metta",
+    "min_support": 1,
+    "max_depth": 1,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 299.84687300020596,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8160
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 128.10984899988398,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8040
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 122.60182699537836,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8088
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 129.64148500032024,
+        "user_cpu_s": 0.03,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.11,
+        "max_rss_kb": 8216
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 120.48247000348056,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 7976
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 18.050115002552047,
+    "wall_min_ms": 17.399046999344137,
+    "wall_max_ms": 30.008818001078907,
+    "cpu_median_s": 0.0,
+    "cpu_min_s": 0.0,
+    "cpu_max_s": 0.01,
+    "rss_median_kb": 6852,
+    "rss_min_kb": 6772,
+    "rss_max_kb": 7088,
+    "system": "Pattern-miner-mm2",
+    "tag": "ugly_d1_s1",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 5,
+    "unique_canonical_count": 5,
+    "dataset": "ugly-sodaDrinker.metta",
+    "min_support": 1,
+    "max_depth": 1,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 17.399046999344137,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 7072
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 17.424191006284673,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 6852
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 30.008818001078907,
+        "user_cpu_s": 0.01,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.01,
+        "max_rss_kb": 6772
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 18.861958997149486,
+        "user_cpu_s": 0.01,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.01,
+        "max_rss_kb": 6772
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 18.050115002552047,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 7088
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 145.11952699831454,
+    "wall_min_ms": 139.93263800512068,
+    "wall_max_ms": 156.88888799923006,
+    "cpu_median_s": 0.13,
+    "cpu_min_s": 0.13,
+    "cpu_max_s": 0.14,
+    "rss_median_kb": 8088,
+    "rss_min_kb": 8040,
+    "rss_max_kb": 8192,
+    "system": "WARMR",
+    "tag": "ugly_d2_s2",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 14,
+    "unique_canonical_count": 14,
+    "dataset": "ugly-sodaDrinker.metta",
+    "min_support": 2,
+    "max_depth": 2,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 145.48298499721568,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.14,
+        "max_rss_kb": 8048
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 156.88888799923006,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.14,
+        "max_rss_kb": 8088
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 145.11952699831454,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 8192
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 141.95875600125873,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 8040
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 139.93263800512068,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 8152
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 74.09695100068348,
+    "wall_min_ms": 66.08718800271163,
+    "wall_max_ms": 81.68661600211635,
+    "cpu_median_s": 0.060000000000000005,
+    "cpu_min_s": 0.05,
+    "cpu_max_s": 0.06999999999999999,
+    "rss_median_kb": 7588,
+    "rss_min_kb": 7508,
+    "rss_max_kb": 7744,
+    "system": "Pattern-miner-mm2",
+    "tag": "ugly_d2_s2",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 9,
+    "unique_canonical_count": 9,
+    "dataset": "ugly-sodaDrinker.metta",
+    "min_support": 2,
+    "max_depth": 2,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 73.65701699745841,
+        "user_cpu_s": 0.06,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.06,
+        "max_rss_kb": 7588
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 66.08718800271163,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.05,
+        "max_rss_kb": 7512
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 75.71477199962828,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.01,
+        "cpu_time_s": 0.060000000000000005,
+        "max_rss_kb": 7740
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 81.68661600211635,
+        "user_cpu_s": 0.06,
+        "sys_cpu_s": 0.01,
+        "cpu_time_s": 0.06999999999999999,
+        "max_rss_kb": 7508
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 74.09695100068348,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.01,
+        "cpu_time_s": 0.060000000000000005,
+        "max_rss_kb": 7744
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 137.9646290006349,
+    "wall_min_ms": 132.58881799993105,
+    "wall_max_ms": 260.91999600612326,
+    "cpu_median_s": 0.13,
+    "cpu_min_s": 0.12,
+    "cpu_max_s": 0.14,
+    "rss_median_kb": 8088,
+    "rss_min_kb": 7976,
+    "rss_max_kb": 8200,
+    "system": "WARMR",
+    "tag": "ugly_d3_s2",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 20,
+    "unique_canonical_count": 20,
+    "dataset": "ugly-sodaDrinker.metta",
+    "min_support": 2,
+    "max_depth": 3,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 137.9646290006349,
+        "user_cpu_s": 0.06,
+        "sys_cpu_s": 0.07,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 8164
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 136.43494900316,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 7976
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 132.58881799993105,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8088
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 193.41592300042976,
+        "user_cpu_s": 0.06,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.14,
+        "max_rss_kb": 8088
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 260.91999600612326,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.14,
+        "max_rss_kb": 8200
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 151.84566399693722,
+    "wall_min_ms": 143.0457770038629,
+    "wall_max_ms": 168.12423600640614,
+    "cpu_median_s": 0.14,
+    "cpu_min_s": 0.13,
+    "cpu_max_s": 0.15000000000000002,
+    "rss_median_kb": 8124,
+    "rss_min_kb": 8004,
+    "rss_max_kb": 8236,
+    "system": "Pattern-miner-mm2",
+    "tag": "ugly_d3_s2",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 6,
+    "unique_canonical_count": 6,
+    "dataset": "ugly-sodaDrinker.metta",
+    "min_support": 2,
+    "max_depth": 3,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 151.9253540027421,
+        "user_cpu_s": 0.13,
+        "sys_cpu_s": 0.01,
+        "cpu_time_s": 0.14,
+        "max_rss_kb": 8044
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 143.0457770038629,
+        "user_cpu_s": 0.12,
+        "sys_cpu_s": 0.01,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 8236
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 151.84566399693722,
+        "user_cpu_s": 0.13,
+        "sys_cpu_s": 0.01,
+        "cpu_time_s": 0.14,
+        "max_rss_kb": 8132
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 148.54220599954715,
+        "user_cpu_s": 0.12,
+        "sys_cpu_s": 0.02,
+        "cpu_time_s": 0.13999999999999999,
+        "max_rss_kb": 8004
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 168.12423600640614,
+        "user_cpu_s": 0.14,
+        "sys_cpu_s": 0.01,
+        "cpu_time_s": 0.15000000000000002,
+        "max_rss_kb": 8124
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 137.17632300540572,
+    "wall_min_ms": 124.18563400569838,
+    "wall_max_ms": 152.99114400113467,
+    "cpu_median_s": 0.13,
+    "cpu_min_s": 0.12,
+    "cpu_max_s": 0.13,
+    "rss_median_kb": 8040,
+    "rss_min_kb": 7976,
+    "rss_max_kb": 8088,
+    "system": "WARMR",
+    "tag": "small_d1_s2",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 13,
+    "unique_canonical_count": 13,
+    "dataset": "small.metta",
+    "min_support": 2,
+    "max_depth": 1,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 137.17632300540572,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 8040
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 139.89289800520055,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 8080
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 124.18563400569838,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.07,
+        "cpu_time_s": 0.12000000000000001,
+        "max_rss_kb": 8088
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 133.62576300278306,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8040
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 152.99114400113467,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 7976
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 12.687365000601858,
+    "wall_min_ms": 11.949902000196744,
+    "wall_max_ms": 17.052492003131192,
+    "cpu_median_s": 0.0,
+    "cpu_min_s": 0.0,
+    "cpu_max_s": 0.0,
+    "rss_median_kb": 6880,
+    "rss_min_kb": 6756,
+    "rss_max_kb": 7172,
+    "system": "Pattern-miner-mm2",
+    "tag": "small_d1_s2",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 0,
+    "unique_canonical_count": 0,
+    "dataset": "small.metta",
+    "min_support": 2,
+    "max_depth": 1,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 12.687365000601858,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 6880
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 17.052492003131192,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 6816
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 12.65335099742515,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 6880
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 11.949902000196744,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 7172
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 13.920705001510214,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 6756
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 132.3166440051864,
+    "wall_min_ms": 130.8993400016334,
+    "wall_max_ms": 166.47296100563835,
+    "cpu_median_s": 0.13,
+    "cpu_min_s": 0.12,
+    "cpu_max_s": 0.14,
+    "rss_median_kb": 8144,
+    "rss_min_kb": 8088,
+    "rss_max_kb": 8200,
+    "system": "WARMR",
+    "tag": "small_d2_s2",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 13,
+    "unique_canonical_count": 13,
+    "dataset": "small.metta",
+    "min_support": 2,
+    "max_depth": 2,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 143.6967050030944,
+        "user_cpu_s": 0.06,
+        "sys_cpu_s": 0.07,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 8128
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 166.47296100563835,
+        "user_cpu_s": 0.05,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.14,
+        "max_rss_kb": 8144
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 131.1105420027161,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8160
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 130.8993400016334,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.13,
+        "max_rss_kb": 8088
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 132.3166440051864,
+        "user_cpu_s": 0.04,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.12,
+        "max_rss_kb": 8200
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 15.536988998064771,
+    "wall_min_ms": 12.32327800244093,
+    "wall_max_ms": 17.287788999965414,
+    "cpu_median_s": 0.0,
+    "cpu_min_s": 0.0,
+    "cpu_max_s": 0.0,
+    "rss_median_kb": 7044,
+    "rss_min_kb": 6772,
+    "rss_max_kb": 7072,
+    "system": "Pattern-miner-mm2",
+    "tag": "small_d2_s2",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 0,
+    "unique_canonical_count": 0,
+    "dataset": "small.metta",
+    "min_support": 2,
+    "max_depth": 2,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 12.32327800244093,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 6772
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 12.989431001187768,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 7044
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 17.02036499773385,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 7044
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 17.287788999965414,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 6848
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 15.536988998064771,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 7072
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 170.9577969959355,
+    "wall_min_ms": 164.31197900237748,
+    "wall_max_ms": 367.56145099934656,
+    "cpu_median_s": 0.16999999999999998,
+    "cpu_min_s": 0.16999999999999998,
+    "cpu_max_s": 0.2,
+    "rss_median_kb": 8008,
+    "rss_min_kb": 7996,
+    "rss_max_kb": 8096,
+    "system": "WARMR",
+    "tag": "medium_d1_s5",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 28,
+    "unique_canonical_count": 28,
+    "dataset": "medium.metta",
+    "min_support": 5,
+    "max_depth": 1,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 367.56145099934656,
+        "user_cpu_s": 0.12,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.2,
+        "max_rss_kb": 8008
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 165.47910899680573,
+        "user_cpu_s": 0.09,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.16999999999999998,
+        "max_rss_kb": 7996
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 164.31197900237748,
+        "user_cpu_s": 0.08,
+        "sys_cpu_s": 0.09,
+        "cpu_time_s": 0.16999999999999998,
+        "max_rss_kb": 8028
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 177.95422299968777,
+        "user_cpu_s": 0.08,
+        "sys_cpu_s": 0.1,
+        "cpu_time_s": 0.18,
+        "max_rss_kb": 8004
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 170.9577969959355,
+        "user_cpu_s": 0.09,
+        "sys_cpu_s": 0.08,
+        "cpu_time_s": 0.16999999999999998,
+        "max_rss_kb": 8096
+      }
+    ]
+  },
+  {
+    "reps": 5,
+    "all_succeeded": true,
+    "wall_median_ms": 19.49347100162413,
+    "wall_min_ms": 17.99836200370919,
+    "wall_max_ms": 23.46482899883995,
+    "cpu_median_s": 0.0,
+    "cpu_min_s": 0.0,
+    "cpu_max_s": 0.01,
+    "rss_median_kb": 6960,
+    "rss_min_kb": 6852,
+    "rss_max_kb": 7108,
+    "system": "Pattern-miner-mm2",
+    "tag": "medium_d1_s5",
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 3,
+    "unique_canonical_count": 3,
+    "dataset": "medium.metta",
+    "min_support": 5,
+    "max_depth": 1,
+    "rep_records": [
+      {
+        "rep": 1,
+        "returncode": 0,
+        "wall_time_ms": 18.005277001066133,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 6960
+      },
+      {
+        "rep": 2,
+        "returncode": 0,
+        "wall_time_ms": 20.97314399725292,
+        "user_cpu_s": 0.01,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.01,
+        "max_rss_kb": 6852
+      },
+      {
+        "rep": 3,
+        "returncode": 0,
+        "wall_time_ms": 23.46482899883995,
+        "user_cpu_s": 0.01,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.01,
+        "max_rss_kb": 6944
+      },
+      {
+        "rep": 4,
+        "returncode": 0,
+        "wall_time_ms": 19.49347100162413,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 7084
+      },
+      {
+        "rep": 5,
+        "returncode": 0,
+        "wall_time_ms": 17.99836200370919,
+        "user_cpu_s": 0.0,
+        "sys_cpu_s": 0.0,
+        "cpu_time_s": 0.0,
+        "max_rss_kb": 7108
+      }
+    ]
+  }
+]

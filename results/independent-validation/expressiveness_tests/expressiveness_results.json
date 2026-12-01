@@ -1,0 +1,587 @@
+[
+  {
+    "test_case": "1. Simple relational chain: parent(X,Y), parent(Y,Z)",
+    "dataset": "/home/hope/Projects/warmr-experiment/data.metta",
+    "expected": "Both discover ((parent (var 0) (var 1)) (parent (var 1) (var 2))); WARMR support=2 (keys abel,bereket), PM support=3 (valuations)",
+    "warmr_cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-experiment/data.metta --keys /home/hope/Projects/warmr-experiment/benchmarks/family-keys.metta --bias /home/hope/Projects/warmr-experiment/config/family-bias.metta --min-support 1 --max-length 2 --dataset-id exp_chain",
+    "warmr_exit": 0,
+    "warmr_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)))",
+        "support": 4
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 2
+      }
+    ],
+    "pm_cmd": "/tmp/mork-build/MORK/target/release/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/pm_exp_chain.metta --aux-path /home/hope/Projects/warmr-experiment/data.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+    "pm_exit": 0,
+    "pm_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+        "support": 7
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+        "support": 5
+      }
+    ]
+  },
+  {
+    "test_case": "2a. Branching variable fan-out: parent(X,Y), parent(X,Z)",
+    "dataset": "/home/hope/Projects/warmr-experiment/data.metta",
+    "expected": "WARMR omits (redundant under key-projection and - mode only chains on var 1); PM discovers ((parent (var 0) (var 1)) (parent (var 0) (var 2))) support=7",
+    "warmr_cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-experiment/data.metta --keys /home/hope/Projects/warmr-experiment/benchmarks/family-keys.metta --bias /home/hope/Projects/warmr-experiment/config/family-bias.metta --min-support 1 --max-length 2 --dataset-id exp_chain",
+    "warmr_exit": 0,
+    "warmr_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)))",
+        "support": 4
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 2
+      }
+    ],
+    "pm_cmd": "/tmp/mork-build/MORK/target/release/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/pm_exp_chain.metta --aux-path /home/hope/Projects/warmr-experiment/data.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+    "pm_exit": 0,
+    "pm_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+        "support": 7
+      }
+    ]
+  },
+  {
+    "test_case": "2b. Branching constant attributes: Inheritance(X,man), Inheritance(X,ugly)",
+    "dataset": "/home/hope/Projects/warmr-experiment/benchmarks/ugly-sodaDrinker.metta",
+    "expected": "Both discover ((Inheritance (var 0) man) (Inheritance (var 0) ugly)) with support=5",
+    "warmr_cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-experiment/benchmarks/ugly-sodaDrinker.metta --keys /home/hope/Projects/warmr-experiment/benchmarks/ugly-sodaDrinker-keys.metta --bias /home/hope/Projects/warmr-experiment/config/mm2-bias.metta --min-support 2 --max-length 2 --dataset-id exp_branch_const",
+    "warmr_exit": 0,
+    "warmr_patterns": [
+      {
+        "canon": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "support": 5
+      },
+      {
+        "canon": "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+        "support": 10
+      },
+      {
+        "canon": "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+        "support": 5
+      }
+    ],
+    "pm_cmd": "/tmp/mork-build/MORK/target/release/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/pm_exp_branch_const.metta --aux-path /home/hope/Projects/warmr-experiment/benchmarks/ugly-sodaDrinker.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+    "pm_exit": 0,
+    "pm_patterns": [
+      {
+        "canon": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "support": 5
+      }
+    ]
+  },
+  {
+    "test_case": "3. Constants (slot-2 # vs slot-1 ground constant parent(abel, Y))",
+    "dataset": "/home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c3_facts.metta",
+    "expected": "Slot-2 constant supported by both (see 2b). Slot-1 constant: WARMR search-loop ref_root_* has no (#,+/-) rule; PM standalone supports (parent abel (var 0)) support=2 and integrated discovers (parent abel (var 1)) support=2",
+    "warmr_cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c3_facts.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c3_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c3_bias.metta --min-support 1 --max-length 1 --dataset-id exp_const_slot1",
+    "warmr_exit": 0,
+    "warmr_patterns": [],
+    "pm_cmd": "/tmp/mork-build/MORK/target/release/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/pm_exp_const_slot1.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c3_facts.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+    "pm_exit": 0,
+    "pm_patterns_standalone": [
+      {
+        "canon": "((parent abel (var 0)))",
+        "support": 2
+      }
+    ],
+    "pm_patterns_integrated": [
+      {
+        "canon": "((parent (var 0) (var 1)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) hana))",
+        "support": 1
+      },
+      {
+        "canon": "((parent (var 0) sami))",
+        "support": 1
+      },
+      {
+        "canon": "((parent (var 0) sara))",
+        "support": 1
+      },
+      {
+        "canon": "((parent abel (var 0)))",
+        "support": 2
+      },
+      {
+        "canon": "((parent abel hana))",
+        "support": 1
+      },
+      {
+        "canon": "((parent abel sara))",
+        "support": 1
+      },
+      {
+        "canon": "((parent hana (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((parent hana sami))",
+        "support": 1
+      }
+    ]
+  },
+  {
+    "test_case": "4. Repeated variables: parent(X, X)",
+    "dataset": "/home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c4_facts.metta",
+    "expected": "WARMR search-loop ref_root_* has no (+,+) rule (returns 0); PM standalone discovers ((parent (var 0) (var 0))) support=1 (and integrated discovers from (parent $x $y) if specialized)",
+    "warmr_cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c4_facts.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c4_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c4_bias.metta --min-support 1 --max-length 1 --dataset-id exp_repeated_var",
+    "warmr_exit": 0,
+    "warmr_patterns": [],
+    "pm_cmd": "/tmp/mork-build/MORK/target/release/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/pm_exp_repvar_sa.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c4_facts.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+    "pm_exit": 0,
+    "pm_patterns_standalone": [
+      {
+        "canon": "((parent (var 0) (var 0)))",
+        "support": 1
+      }
+    ],
+    "pm_patterns_integrated": [
+      {
+        "canon": "((parent (var 0) (var 1)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) abel))",
+        "support": 1
+      },
+      {
+        "canon": "((parent (var 0) hana))",
+        "support": 1
+      },
+      {
+        "canon": "((parent (var 0) sami))",
+        "support": 1
+      },
+      {
+        "canon": "((parent abel (var 0)))",
+        "support": 2
+      },
+      {
+        "canon": "((parent abel abel))",
+        "support": 1
+      },
+      {
+        "canon": "((parent abel hana))",
+        "support": 1
+      },
+      {
+        "canon": "((parent hana (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((parent hana sami))",
+        "support": 1
+      }
+    ]
+  },
+  {
+    "test_case": "5. Reverse relationship: parent(X,Y), parent(Y,X)",
+    "dataset": "/home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c5_facts.metta",
+    "expected": "WARMR only generates chain parent(var 0, var 1), parent(var 1, var 2) (no (+,+) reverse rule); PM discovers ((parent (var 0) (var 1)) (parent (var 1) (var 0))) support=2",
+    "warmr_cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c5_facts.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c5_keys.metta --bias /home/hope/Projects/warmr-experiment/config/family-bias.metta --min-support 1 --max-length 2 --dataset-id exp_reverse",
+    "warmr_exit": 0,
+    "warmr_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 2
+      }
+    ],
+    "pm_cmd": "/tmp/mork-build/MORK/target/release/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/pm_exp_reverse.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c5_facts.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+    "pm_exit": 0,
+    "pm_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 0)))",
+        "support": 2
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 2
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 2
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+        "support": 3
+      }
+    ]
+  },
+  {
+    "test_case": "6. Shared variables across predicates: Parent(X,Y), Friend(Y,Z)",
+    "dataset": "/home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c6_facts.metta",
+    "expected": "Both discover ((Friend (var 1) (var 2)) (Parent (var 0) (var 1))) [equivalent to Parent(0,1),Friend(1,2)] with support=2",
+    "warmr_cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c6_facts.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c6_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c6_bias.metta --min-support 1 --max-length 2 --dataset-id exp_cross_pred",
+    "warmr_exit": 0,
+    "warmr_patterns": [
+      {
+        "canon": "((Friend (var 0) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Parent (var 0) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+        "support": 2
+      }
+    ],
+    "pm_cmd": "/tmp/mork-build/MORK/target/release/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/pm_exp_cross_pred.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c6_facts.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+    "pm_exit": 0,
+    "pm_patterns": [
+      {
+        "canon": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+        "support": 2
+      },
+      {
+        "canon": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+        "support": 2
+      },
+      {
+        "canon": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+        "support": 2
+      },
+      {
+        "canon": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+        "support": 2
+      }
+    ]
+  },
+  {
+    "test_case": "7. Nested terms: (Relation (Person Abel) (Person Hana))",
+    "dataset": "/home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c7_facts.metta",
+    "expected": "WARMR treats (Person X) only as opaque term if key matches (no internal Person/1 abstraction); PM integrated performs shallow abstraction to (Relation (Person (var 1)) (Person (var 2)))",
+    "warmr_cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c7_facts.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c7_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c7_bias.metta --min-support 1 --max-length 2 --dataset-id exp_nested",
+    "warmr_exit": 0,
+    "warmr_patterns": [
+      {
+        "canon": "((Relation (var 0) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (var 0) (var 1)) (Relation (var 1) (var 2)))",
+        "support": 1
+      }
+    ],
+    "pm_sa_cmd": "/tmp/mork-build/MORK/target/release/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/pm_exp_nested_sa.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c7_facts.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+    "pm_sa_exit": 0,
+    "pm_sa_patterns": [
+      {
+        "canon": "((Relation (var 0) (var 1)))",
+        "support": 2
+      }
+    ],
+    "pm_integ_cmd": "/tmp/mork-build/MORK/target/release/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/pm_exp_nested_integ.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/results/independent-validation/expressiveness_tests/runners/c7_facts.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/candidate-patterns.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/iterative-miner.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/frequent-pattern-miner.metta",
+    "pm_integ_exit": 0,
+    "pm_integ_iterative": [
+      {
+        "canon": "((Relation (Person (var 0)) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person Abel) (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (var 0) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (var 0) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (var 0) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (var 0) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (var 0) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person (var 1))))",
+        "support": 2
+      }
+    ],
+    "pm_integ_expanded": [
+      {
+        "canon": "((Relation (var 0) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (var 0) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (var 0) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (var 0) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person Sami)))",
+        "support": 1
+      }
+    ]
+  },
+  {
+    "test_case": "8. Higher-arity predicates: 3-ary transfer and 4-ary audit_log",
+    "dataset": "/home/hope/Projects/warmr-experiment/benchmarks/ternary-transactions.metta ; /home/hope/Projects/warmr-experiment/benchmarks/events-4ary.metta",
+    "expected": "WARMR discovers ternary and 4-ary patterns; PM conjunction-expansion-triplet only matches 3-element triplets ($pred $left $right) and returns 0 patterns for 3-ary/4-ary",
+    "warmr_3ary_exit": 0,
+    "warmr_3ary_patterns": [
+      {
+        "canon": "((transfer (var 0) (var 1) citi))",
+        "support": 2
+      },
+      {
+        "canon": "((transfer (var 0) (var 1) chase))",
+        "support": 2
+      },
+      {
+        "canon": "((transfer (var 0) (var 1) wells))",
+        "support": 1
+      },
+      {
+        "canon": "((transfer (var 0) (var 1) citi) (transfer (var 1) (var 2) wells))",
+        "support": 1
+      },
+      {
+        "canon": "((transfer (var 0) (var 1) chase) (transfer (var 1) (var 2) citi))",
+        "support": 2
+      },
+      {
+        "canon": "((transfer (var 0) (var 1) chase) (transfer (var 1) (var 2) chase))",
+        "support": 1
+      }
+    ],
+    "warmr_4ary_exit": 0,
+    "warmr_4ary_patterns": [
+      {
+        "canon": "((audit_log (var 0) login web success))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile failure))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile success))",
+        "support": 2
+      },
+      {
+        "canon": "((audit_log (var 0) query web success))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) query mobile failure))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) logout web success))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile success) (audit_log (var 0) query web success))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile success) (audit_log (var 0) query mobile failure))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile success) (audit_log (var 0) query web success))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile success) (audit_log (var 0) query mobile failure))",
+        "support": 1
+      }
+    ],
+    "pm_3ary_exit": 0,
+    "pm_3ary_patterns": [
+      {
+        "canon": "((transfer (var 0) (var 1) (var 2)))",
+        "support": 6
+      }
+    ],
+    "pm_4ary_exit": 0,
+    "pm_4ary_patterns": [
+      {
+        "canon": "((audit_log (var 0) (var 1) (var 2) (var 3)))",
+        "support": 7
+      }
+    ]
+  }
+]

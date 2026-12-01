@@ -1,0 +1,167 @@
+{
+  "rep": 3,
+  "cmd": [
+    "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh",
+    "--dataset",
+    "/home/hope/Projects/warmr-experiment/benchmarks/ugly-sodaDrinker.metta",
+    "--keys",
+    "/home/hope/Projects/warmr-experiment/benchmarks/ugly-sodaDrinker-keys.metta",
+    "--bias",
+    "/home/hope/Projects/warmr-experiment/config/mm2-bias.metta",
+    "--min-support",
+    "2",
+    "--max-length",
+    "2",
+    "--dataset-id",
+    "ugly_d2_s2"
+  ],
+  "returncode": 0,
+  "wall_time_ms": 145.11952699831454,
+  "user_cpu_s": 0.05,
+  "sys_cpu_s": 0.08,
+  "cpu_time_s": 0.13,
+  "max_rss_kb": 8192,
+  "raw_pattern_count": 14,
+  "patterns": [
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 man)) (length 1) (body ((Inheritance (var 0) (const man)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) man))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 ugly)) (length 1) (body ((Inheritance (var 0) (const ugly)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) ugly))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 human)) (length 1) (body ((Inheritance (var 0) (const human)))) (absolute_support 20) (relative_support 20 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) human))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 woman)) (length 1) (body ((Inheritance (var 0) (const woman)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) woman))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 sodaDrinker)) (length 1) (body ((Inheritance (var 0) (const sodaDrinker)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) sodaDrinker))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2 man ugly)) (length 2) (body ((Inheritance (var 0) (const man)) (Inheritance (var 0) (const ugly)))) (absolute_support 5) (relative_support 5 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2 man sodaDrinker)) (length 2) (body ((Inheritance (var 0) (const man)) (Inheritance (var 0) (const sodaDrinker)))) (absolute_support 5) (relative_support 5 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2 ugly sodaDrinker)) (length 2) (body ((Inheritance (var 0) (const ugly)) (Inheritance (var 0) (const sodaDrinker)))) (absolute_support 5) (relative_support 5 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2 human man)) (length 2) (body ((Inheritance (var 0) (const human)) (Inheritance (var 0) (const man)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) man))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2 human ugly)) (length 2) (body ((Inheritance (var 0) (const human)) (Inheritance (var 0) (const ugly)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2 human woman)) (length 2) (body ((Inheritance (var 0) (const human)) (Inheritance (var 0) (const woman)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2 human sodaDrinker)) (length 2) (body ((Inheritance (var 0) (const human)) (Inheritance (var 0) (const sodaDrinker)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2 woman ugly)) (length 2) (body ((Inheritance (var 0) (const woman)) (Inheritance (var 0) (const ugly)))) (absolute_support 5) (relative_support 5 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2 woman sodaDrinker)) (length 2) (body ((Inheritance (var 0) (const woman)) (Inheritance (var 0) (const sodaDrinker)))) (absolute_support 5) (relative_support 5 20) (classification frequent) (dataset ugly_d2_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    }
+  ]
+}

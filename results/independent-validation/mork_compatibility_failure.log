@@ -1,0 +1,16 @@
+Command: MORK_BIN=/home/hope/.local/bin/mork /home/hope/Projects/Pattern-miner-mm2/scripts/run-tests.sh src/freq/tests/components/conjunction-expansion-test.metta
+Exit code: 1
+--- STDOUT ---
+RUN  src/freq/tests/components/conjunction-expansion-test.metta
+FAIL src/freq/tests/components/conjunction-expansion-test.metta
+  mork run failed
+
+Total: 1
+Failed: 1
+
+--- STDERR ---
+
+thread 'main' (53903) panicked at kernel/src/sinks.rs:1313:13:
+unrecognized sink
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+

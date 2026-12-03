@@ -1,0 +1,1159 @@
+{
+  "rep": 1,
+  "cmd": [
+    "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh",
+    "--dataset",
+    "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large.metta",
+    "--keys",
+    "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large_keys.metta",
+    "--bias",
+    "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large_bias.metta",
+    "--min-support",
+    "5",
+    "--max-length",
+    "2",
+    "--dataset-id",
+    "very_large_d2_s5"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "output_complete": true,
+  "wall_time_ms": 1478.1374540002616,
+  "user_cpu_s": 1.29,
+  "sys_cpu_s": 0.18,
+  "cpu_time_s": 1.47,
+  "max_rss_kb": 10208,
+  "raw_pattern_count": 113,
+  "patterns": [
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 ai)) (length 1) (body ((HasSkill (var 0) (const ai)))) (absolute_support 220) (relative_support 220 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((HasSkill (var 0) ai))",
+      "size": 1,
+      "reported_support": 220,
+      "relative_support": [
+        220,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 db)) (length 1) (body ((HasSkill (var 0) (const db)))) (absolute_support 179) (relative_support 179 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((HasSkill (var 0) db))",
+      "size": 1,
+      "reported_support": 179,
+      "relative_support": [
+        179,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 math)) (length 1) (body ((HasSkill (var 0) (const math)))) (absolute_support 194) (relative_support 194 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((HasSkill (var 0) math))",
+      "size": 1,
+      "reported_support": 194,
+      "relative_support": [
+        194,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 rust)) (length 1) (body ((HasSkill (var 0) (const rust)))) (absolute_support 186) (relative_support 186 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((HasSkill (var 0) rust))",
+      "size": 1,
+      "reported_support": 186,
+      "relative_support": [
+        186,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 logic)) (length 1) (body ((HasSkill (var 0) (const logic)))) (absolute_support 212) (relative_support 212 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((HasSkill (var 0) logic))",
+      "size": 1,
+      "reported_support": 212,
+      "relative_support": [
+        212,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 mining)) (length 1) (body ((HasSkill (var 0) (const mining)))) (absolute_support 194) (relative_support 194 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((HasSkill (var 0) mining))",
+      "size": 1,
+      "reported_support": 194,
+      "relative_support": [
+        194,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_00)) (length 1) (body ((MemberOf (var 0) (const org_00)))) (absolute_support 13) (relative_support 13 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_00))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_01)) (length 1) (body ((MemberOf (var 0) (const org_01)))) (absolute_support 19) (relative_support 19 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_01))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_02)) (length 1) (body ((MemberOf (var 0) (const org_02)))) (absolute_support 16) (relative_support 16 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_02))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_03)) (length 1) (body ((MemberOf (var 0) (const org_03)))) (absolute_support 19) (relative_support 19 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_03))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_04)) (length 1) (body ((MemberOf (var 0) (const org_04)))) (absolute_support 16) (relative_support 16 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_04))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_05)) (length 1) (body ((MemberOf (var 0) (const org_05)))) (absolute_support 12) (relative_support 12 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_05))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_06)) (length 1) (body ((MemberOf (var 0) (const org_06)))) (absolute_support 12) (relative_support 12 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_06))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_07)) (length 1) (body ((MemberOf (var 0) (const org_07)))) (absolute_support 14) (relative_support 14 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_07))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_08)) (length 1) (body ((MemberOf (var 0) (const org_08)))) (absolute_support 14) (relative_support 14 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_08))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_09)) (length 1) (body ((MemberOf (var 0) (const org_09)))) (absolute_support 12) (relative_support 12 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_09))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_10)) (length 1) (body ((MemberOf (var 0) (const org_10)))) (absolute_support 14) (relative_support 14 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_10))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_11)) (length 1) (body ((MemberOf (var 0) (const org_11)))) (absolute_support 15) (relative_support 15 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_11))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_12)) (length 1) (body ((MemberOf (var 0) (const org_12)))) (absolute_support 28) (relative_support 28 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_12))",
+      "size": 1,
+      "reported_support": 28,
+      "relative_support": [
+        28,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_13)) (length 1) (body ((MemberOf (var 0) (const org_13)))) (absolute_support 20) (relative_support 20 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_13))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_14)) (length 1) (body ((MemberOf (var 0) (const org_14)))) (absolute_support 10) (relative_support 10 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_14))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_15)) (length 1) (body ((MemberOf (var 0) (const org_15)))) (absolute_support 19) (relative_support 19 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_15))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_16)) (length 1) (body ((MemberOf (var 0) (const org_16)))) (absolute_support 15) (relative_support 15 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_16))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_17)) (length 1) (body ((MemberOf (var 0) (const org_17)))) (absolute_support 14) (relative_support 14 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_17))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_18)) (length 1) (body ((MemberOf (var 0) (const org_18)))) (absolute_support 13) (relative_support 13 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_18))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_19)) (length 1) (body ((MemberOf (var 0) (const org_19)))) (absolute_support 21) (relative_support 21 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_19))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_20)) (length 1) (body ((MemberOf (var 0) (const org_20)))) (absolute_support 12) (relative_support 12 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_20))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_21)) (length 1) (body ((MemberOf (var 0) (const org_21)))) (absolute_support 15) (relative_support 15 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_21))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_22)) (length 1) (body ((MemberOf (var 0) (const org_22)))) (absolute_support 6) (relative_support 6 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_22))",
+      "size": 1,
+      "reported_support": 6,
+      "relative_support": [
+        6,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_23)) (length 1) (body ((MemberOf (var 0) (const org_23)))) (absolute_support 6) (relative_support 6 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_23))",
+      "size": 1,
+      "reported_support": 6,
+      "relative_support": [
+        6,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_24)) (length 1) (body ((MemberOf (var 0) (const org_24)))) (absolute_support 14) (relative_support 14 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_24))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_25)) (length 1) (body ((MemberOf (var 0) (const org_25)))) (absolute_support 15) (relative_support 15 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_25))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_26)) (length 1) (body ((MemberOf (var 0) (const org_26)))) (absolute_support 15) (relative_support 15 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_26))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_27)) (length 1) (body ((MemberOf (var 0) (const org_27)))) (absolute_support 19) (relative_support 19 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_27))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_28)) (length 1) (body ((MemberOf (var 0) (const org_28)))) (absolute_support 12) (relative_support 12 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_28))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_29)) (length 1) (body ((MemberOf (var 0) (const org_29)))) (absolute_support 16) (relative_support 16 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_29))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_30)) (length 1) (body ((MemberOf (var 0) (const org_30)))) (absolute_support 16) (relative_support 16 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_30))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_31)) (length 1) (body ((MemberOf (var 0) (const org_31)))) (absolute_support 13) (relative_support 13 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_31))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_32)) (length 1) (body ((MemberOf (var 0) (const org_32)))) (absolute_support 20) (relative_support 20 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_32))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_33)) (length 1) (body ((MemberOf (var 0) (const org_33)))) (absolute_support 13) (relative_support 13 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_33))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_34)) (length 1) (body ((MemberOf (var 0) (const org_34)))) (absolute_support 15) (relative_support 15 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_34))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_35)) (length 1) (body ((MemberOf (var 0) (const org_35)))) (absolute_support 15) (relative_support 15 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_35))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_36)) (length 1) (body ((MemberOf (var 0) (const org_36)))) (absolute_support 16) (relative_support 16 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_36))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_37)) (length 1) (body ((MemberOf (var 0) (const org_37)))) (absolute_support 14) (relative_support 14 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_37))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_38)) (length 1) (body ((MemberOf (var 0) (const org_38)))) (absolute_support 20) (relative_support 20 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_38))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_39)) (length 1) (body ((MemberOf (var 0) (const org_39)))) (absolute_support 14) (relative_support 14 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_39))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_40)) (length 1) (body ((MemberOf (var 0) (const org_40)))) (absolute_support 12) (relative_support 12 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_40))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_41)) (length 1) (body ((MemberOf (var 0) (const org_41)))) (absolute_support 13) (relative_support 13 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_41))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_42)) (length 1) (body ((MemberOf (var 0) (const org_42)))) (absolute_support 23) (relative_support 23 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_42))",
+      "size": 1,
+      "reported_support": 23,
+      "relative_support": [
+        23,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_43)) (length 1) (body ((MemberOf (var 0) (const org_43)))) (absolute_support 12) (relative_support 12 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_43))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_44)) (length 1) (body ((MemberOf (var 0) (const org_44)))) (absolute_support 16) (relative_support 16 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_44))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_45)) (length 1) (body ((MemberOf (var 0) (const org_45)))) (absolute_support 16) (relative_support 16 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_45))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_46)) (length 1) (body ((MemberOf (var 0) (const org_46)))) (absolute_support 18) (relative_support 18 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_46))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_47)) (length 1) (body ((MemberOf (var 0) (const org_47)))) (absolute_support 17) (relative_support 17 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_47))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_48)) (length 1) (body ((MemberOf (var 0) (const org_48)))) (absolute_support 13) (relative_support 13 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_48))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_49)) (length 1) (body ((MemberOf (var 0) (const org_49)))) (absolute_support 8) (relative_support 8 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_49))",
+      "size": 1,
+      "reported_support": 8,
+      "relative_support": [
+        8,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_50)) (length 1) (body ((MemberOf (var 0) (const org_50)))) (absolute_support 13) (relative_support 13 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_50))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_51)) (length 1) (body ((MemberOf (var 0) (const org_51)))) (absolute_support 20) (relative_support 20 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_51))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_52)) (length 1) (body ((MemberOf (var 0) (const org_52)))) (absolute_support 17) (relative_support 17 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((MemberOf (var 0) org_52))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 prolog)) (length 1) (body ((HasSkill (var 0) (const prolog)))) (absolute_support 209) (relative_support 209 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((HasSkill (var 0) prolog))",
+      "size": 1,
+      "reported_support": 209,
+      "relative_support": [
+        209,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 python)) (length 1) (body ((HasSkill (var 0) (const python)))) (absolute_support 176) (relative_support 176 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((HasSkill (var 0) python))",
+      "size": 1,
+      "reported_support": 176,
+      "relative_support": [
+        176,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_00)) (length 1) (body ((LivesIn (var 0) (const city_00)))) (absolute_support 24) (relative_support 24 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_00))",
+      "size": 1,
+      "reported_support": 24,
+      "relative_support": [
+        24,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_01)) (length 1) (body ((LivesIn (var 0) (const city_01)))) (absolute_support 18) (relative_support 18 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_01))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_02)) (length 1) (body ((LivesIn (var 0) (const city_02)))) (absolute_support 18) (relative_support 18 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_02))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_03)) (length 1) (body ((LivesIn (var 0) (const city_03)))) (absolute_support 27) (relative_support 27 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_03))",
+      "size": 1,
+      "reported_support": 27,
+      "relative_support": [
+        27,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_04)) (length 1) (body ((LivesIn (var 0) (const city_04)))) (absolute_support 21) (relative_support 21 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_04))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_05)) (length 1) (body ((LivesIn (var 0) (const city_05)))) (absolute_support 20) (relative_support 20 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_05))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_06)) (length 1) (body ((LivesIn (var 0) (const city_06)))) (absolute_support 20) (relative_support 20 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_06))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_07)) (length 1) (body ((LivesIn (var 0) (const city_07)))) (absolute_support 22) (relative_support 22 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_07))",
+      "size": 1,
+      "reported_support": 22,
+      "relative_support": [
+        22,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_08)) (length 1) (body ((LivesIn (var 0) (const city_08)))) (absolute_support 18) (relative_support 18 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_08))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_09)) (length 1) (body ((LivesIn (var 0) (const city_09)))) (absolute_support 25) (relative_support 25 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_09))",
+      "size": 1,
+      "reported_support": 25,
+      "relative_support": [
+        25,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_10)) (length 1) (body ((LivesIn (var 0) (const city_10)))) (absolute_support 20) (relative_support 20 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_10))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_11)) (length 1) (body ((LivesIn (var 0) (const city_11)))) (absolute_support 18) (relative_support 18 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_11))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_12)) (length 1) (body ((LivesIn (var 0) (const city_12)))) (absolute_support 17) (relative_support 17 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_12))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_13)) (length 1) (body ((LivesIn (var 0) (const city_13)))) (absolute_support 17) (relative_support 17 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_13))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_14)) (length 1) (body ((LivesIn (var 0) (const city_14)))) (absolute_support 16) (relative_support 16 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_14))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_15)) (length 1) (body ((LivesIn (var 0) (const city_15)))) (absolute_support 18) (relative_support 18 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_15))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_16)) (length 1) (body ((LivesIn (var 0) (const city_16)))) (absolute_support 27) (relative_support 27 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_16))",
+      "size": 1,
+      "reported_support": 27,
+      "relative_support": [
+        27,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_17)) (length 1) (body ((LivesIn (var 0) (const city_17)))) (absolute_support 28) (relative_support 28 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_17))",
+      "size": 1,
+      "reported_support": 28,
+      "relative_support": [
+        28,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_18)) (length 1) (body ((LivesIn (var 0) (const city_18)))) (absolute_support 20) (relative_support 20 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_18))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_19)) (length 1) (body ((LivesIn (var 0) (const city_19)))) (absolute_support 21) (relative_support 21 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_19))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_20)) (length 1) (body ((LivesIn (var 0) (const city_20)))) (absolute_support 14) (relative_support 14 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_20))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_21)) (length 1) (body ((LivesIn (var 0) (const city_21)))) (absolute_support 17) (relative_support 17 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_21))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_22)) (length 1) (body ((LivesIn (var 0) (const city_22)))) (absolute_support 18) (relative_support 18 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_22))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_23)) (length 1) (body ((LivesIn (var 0) (const city_23)))) (absolute_support 17) (relative_support 17 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_23))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_24)) (length 1) (body ((LivesIn (var 0) (const city_24)))) (absolute_support 19) (relative_support 19 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_24))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_25)) (length 1) (body ((LivesIn (var 0) (const city_25)))) (absolute_support 24) (relative_support 24 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_25))",
+      "size": 1,
+      "reported_support": 24,
+      "relative_support": [
+        24,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_26)) (length 1) (body ((LivesIn (var 0) (const city_26)))) (absolute_support 21) (relative_support 21 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_26))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_27)) (length 1) (body ((LivesIn (var 0) (const city_27)))) (absolute_support 12) (relative_support 12 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_27))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_28)) (length 1) (body ((LivesIn (var 0) (const city_28)))) (absolute_support 15) (relative_support 15 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_28))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_29)) (length 1) (body ((LivesIn (var 0) (const city_29)))) (absolute_support 18) (relative_support 18 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_29))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_30)) (length 1) (body ((LivesIn (var 0) (const city_30)))) (absolute_support 21) (relative_support 21 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_30))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_31)) (length 1) (body ((LivesIn (var 0) (const city_31)))) (absolute_support 20) (relative_support 20 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_31))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_32)) (length 1) (body ((LivesIn (var 0) (const city_32)))) (absolute_support 25) (relative_support 25 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_32))",
+      "size": 1,
+      "reported_support": 25,
+      "relative_support": [
+        25,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_33)) (length 1) (body ((LivesIn (var 0) (const city_33)))) (absolute_support 23) (relative_support 23 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_33))",
+      "size": 1,
+      "reported_support": 23,
+      "relative_support": [
+        23,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_34)) (length 1) (body ((LivesIn (var 0) (const city_34)))) (absolute_support 31) (relative_support 31 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_34))",
+      "size": 1,
+      "reported_support": 31,
+      "relative_support": [
+        31,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_35)) (length 1) (body ((LivesIn (var 0) (const city_35)))) (absolute_support 18) (relative_support 18 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_35))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_36)) (length 1) (body ((LivesIn (var 0) (const city_36)))) (absolute_support 18) (relative_support 18 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_36))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_37)) (length 1) (body ((LivesIn (var 0) (const city_37)))) (absolute_support 21) (relative_support 21 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_37))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_38)) (length 1) (body ((LivesIn (var 0) (const city_38)))) (absolute_support 19) (relative_support 19 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_38))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_39)) (length 1) (body ((LivesIn (var 0) (const city_39)))) (absolute_support 14) (relative_support 14 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((LivesIn (var 0) city_39))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 Friend var1)) (length 1) (body ((Friend (var 0) (var 1)))) (absolute_support 779) (relative_support 779 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((Friend (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 Parent var1)) (length 1) (body ((Parent (var 0) (var 1)))) (absolute_support 615) (relative_support 615 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((Parent (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 615,
+      "relative_support": [
+        615,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 WorksWith var1)) (length 1) (body ((WorksWith (var 0) (var 1)))) (absolute_support 743) (relative_support 743 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((WorksWith (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2_chain Friend Friend)) (length 2) (body ((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))) (absolute_support 779) (relative_support 779 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2_chain Friend Parent)) (length 2) (body ((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))) (absolute_support 750) (relative_support 750 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 750,
+      "relative_support": [
+        750,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2_chain Friend WorksWith)) (length 2) (body ((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))) (absolute_support 770) (relative_support 770 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 770,
+      "relative_support": [
+        770,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2_chain Parent Friend)) (length 2) (body ((Parent (var 0) (var 1)) (Friend (var 1) (var 2)))) (absolute_support 610) (relative_support 610 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 610,
+      "relative_support": [
+        610,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2_chain Parent Parent)) (length 2) (body ((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))) (absolute_support 536) (relative_support 536 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 536,
+      "relative_support": [
+        536,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2_chain Parent WorksWith)) (length 2) (body ((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))) (absolute_support 599) (relative_support 599 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 599,
+      "relative_support": [
+        599,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2_chain WorksWith Friend)) (length 2) (body ((WorksWith (var 0) (var 1)) (Friend (var 1) (var 2)))) (absolute_support 739) (relative_support 739 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 739,
+      "relative_support": [
+        739,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2_chain WorksWith Parent)) (length 2) (body ((WorksWith (var 0) (var 1)) (Parent (var 1) (var 2)))) (absolute_support 694) (relative_support 694 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 694,
+      "relative_support": [
+        694,
+        800
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l2_chain WorksWith WorksWith)) (length 2) (body ((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))) (absolute_support 743) (relative_support 743 800) (classification frequent) (dataset very_large_d2_s5) (min_support 5))",
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    }
+  ]
+}

@@ -415,6 +415,29 @@ def evaluate_pattern_support(
 # Pattern-set comparison
 # ---------------------------------------------------------------------------
 
+def classify_pattern_comparison(
+    warmr_unique: int,
+    pm_unique: int,
+    common: int,
+    warmr_only: int,
+    pm_only: int,
+    comparable: bool = True,
+) -> str:
+    if not comparable:
+        return "NOT COMPARABLE"
+    if warmr_unique == 0 and pm_unique == 0:
+        return "BOTH EMPTY"
+    if warmr_unique > 0 and pm_unique == 0:
+        return "WARMR ONLY"
+    if warmr_unique == 0 and pm_unique > 0:
+        return "PATTERN-MINER-MM2 ONLY"
+    if common > 0 and warmr_only == 0 and pm_only == 0:
+        return "SAME"
+    if common > 0:
+        return "PARTIALLY SAME"
+    return "DIFFERENT"
+
+
 def compare_pattern_sets(
     warmr_patterns: Sequence[ParsedPattern],
     pm_patterns: Sequence[ParsedPattern],
@@ -517,7 +540,12 @@ def compare_pattern_sets(
                 }
             )
 
+    classification = classify_pattern_comparison(
+        len(w_set), len(pm_set), len(common), len(w_only), len(pm_only)
+    )
+
     return {
+        "comparison_classification": classification,
         "warmr_raw_count": len(warmr_patterns),
         "pm_raw_count": len(pm_patterns),
         "warmr_unique_count": len(w_set),

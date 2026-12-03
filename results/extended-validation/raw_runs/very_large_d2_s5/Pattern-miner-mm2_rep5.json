@@ -1,0 +1,235 @@
+{
+  "rep": 5,
+  "cmd": [
+    "/tmp/mork-build/MORK/target/release/mork",
+    "run",
+    "/home/hope/Projects/warmr-pattern-miner-benchmark/results/extended-validation/runners/pm_very_large_d2_s5.metta",
+    "--aux-path",
+    "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large.metta",
+    "--aux-path",
+    "/home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta",
+    "--aux-path",
+    "/home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "output_complete": true,
+  "wall_time_ms": 7353.281542000332,
+  "user_cpu_s": 7.31,
+  "sys_cpu_s": 0.02,
+  "cpu_time_s": 7.329999999999999,
+  "max_rss_kb": 8368,
+  "raw_pattern_count": 30,
+  "patterns": [
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 0) (var 2))) 158924)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 158924,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 1) (var 0))) 2770)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+      "size": 2,
+      "reported_support": 2770,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 1) (var 2))) 15423)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 15423,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 2) (var 0))) 15423)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 15423,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 2) (var 1))) 15184)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 15184,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Parent (var 0) (var 1))) 11)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)))",
+      "size": 2,
+      "reported_support": 11,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Parent (var 0) (var 2))) 9618)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 9618,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Parent (var 1) (var 0))) 5)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 0)))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Parent (var 1) (var 2))) 5754)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 5754,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Parent (var 2) (var 0))) 5122)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 5122,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Parent (var 2) (var 1))) 5823)",
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 5823,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (WorksWith (var 0) (var 1))) 10)",
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 1)))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2))) 8821)",
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 8821,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (WorksWith (var 1) (var 0))) 10)",
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2))) 8725)",
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 8725,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0))) 8821)",
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 8821,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1))) 8725)",
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 8725,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 0) (var 2))) 5324)",
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 5324,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 1) (var 2))) 2624)",
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 2624,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 2) (var 0))) 2624)",
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 2624,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 2) (var 1))) 3444)",
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 3444,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2))) 4069)",
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 4069,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2))) 4024)",
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 4024,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0))) 4069)",
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 4069,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1))) 4024)",
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 4024,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2))) 8258)",
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 8258,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0))) 2204)",
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+      "size": 2,
+      "reported_support": 2204,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2))) 8258)",
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 8258,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0))) 8258)",
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 8258,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1))) 8258)",
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 8258,
+      "relative_support": null
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "rep": 4,
+  "cmd": [
+    "/tmp/mork-build/MORK/target/release/mork",
+    "run",
+    "/home/hope/Projects/warmr-pattern-miner-benchmark/results/extended-validation/runners/pm_large_d1_s5.metta",
+    "--aux-path",
+    "/home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta",
+    "--aux-path",
+    "/home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta",
+    "--aux-path",
+    "/home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "output_complete": true,
+  "wall_time_ms": 29.097145999912755,
+  "user_cpu_s": 0.01,
+  "sys_cpu_s": 0.0,
+  "cpu_time_s": 0.01,
+  "max_rss_kb": 7632,
+  "raw_pattern_count": 3,
+  "patterns": [
+    {
+      "raw_line": "(expanded-conjunct 1 ((Friend (var 0) (var 1))) 1604)",
+      "canonical_str": "((Friend (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 1604,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((Parent (var 0) (var 1))) 739)",
+      "canonical_str": "((Parent (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 739,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((WorksWith (var 0) (var 1))) 1040)",
+      "canonical_str": "((WorksWith (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 1040,
+      "relative_support": null
+    }
+  ]
+}

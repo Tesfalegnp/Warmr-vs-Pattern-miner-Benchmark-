@@ -1,0 +1,371 @@
+{
+  "tag": "very_large_d2_s5",
+  "dataset": "Very Large",
+  "facts_count": 10000,
+  "max_depth": 2,
+  "min_support": 5,
+  "mode": "depth2_probe",
+  "warmr_summary": {
+    "system": "WARMR",
+    "tag": "very_large_d2_s5",
+    "reps": 5,
+    "all_succeeded": true,
+    "all_complete": true,
+    "any_timed_out": false,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wall_times_ms": [
+      1478.1374540002616,
+      1519.964125000115,
+      1420.788449000156,
+      1460.379297000145,
+      1396.105892000378
+    ],
+    "wall_median_ms": 1460.379297000145,
+    "wall_min_ms": 1396.105892000378,
+    "wall_max_ms": 1519.964125000115,
+    "cpu_times_s": [
+      1.47,
+      1.5099999999999998,
+      1.44,
+      1.48,
+      1.42
+    ],
+    "cpu_median_s": 1.47,
+    "cpu_min_s": 1.42,
+    "cpu_max_s": 1.5099999999999998,
+    "rss_values_kb": [
+      10208,
+      9384,
+      9896,
+      10168,
+      10172
+    ],
+    "rss_median_kb": 10168,
+    "rss_min_kb": 9384,
+    "rss_max_kb": 10208,
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 113,
+    "unique_canonical_count": 113,
+    "dataset": "very_large.metta",
+    "dataset_label": "Very Large",
+    "facts_count": 10000,
+    "min_support": 5,
+    "max_depth": 2,
+    "mode": "depth2_probe",
+    "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large_bias.metta --min-support 5 --max-length 2 --dataset-id very_large_d2_s5"
+  },
+  "pm_summary": {
+    "system": "Pattern-miner-mm2",
+    "tag": "very_large_d2_s5",
+    "reps": 5,
+    "all_succeeded": true,
+    "all_complete": true,
+    "any_timed_out": false,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wall_times_ms": [
+      7693.486118000237,
+      7655.156881000039,
+      8108.395712999936,
+      7759.072256999843,
+      7353.281542000332
+    ],
+    "wall_median_ms": 7693.486118000237,
+    "wall_min_ms": 7353.281542000332,
+    "wall_max_ms": 8108.395712999936,
+    "cpu_times_s": [
+      7.609999999999999,
+      7.63,
+      7.92,
+      7.74,
+      7.329999999999999
+    ],
+    "cpu_median_s": 7.63,
+    "cpu_min_s": 7.329999999999999,
+    "cpu_max_s": 7.92,
+    "rss_values_kb": [
+      8456,
+      8516,
+      8460,
+      8548,
+      8368
+    ],
+    "rss_median_kb": 8460,
+    "rss_min_kb": 8368,
+    "rss_max_kb": 8548,
+    "deterministic_across_reps": true,
+    "raw_patterns_count": 30,
+    "unique_canonical_count": 27,
+    "dataset": "very_large.metta",
+    "dataset_label": "Very Large",
+    "facts_count": 10000,
+    "min_support": 5,
+    "max_depth": 2,
+    "mode": "depth2_probe",
+    "seeds_count": 3,
+    "cmd": "/tmp/mork-build/MORK/target/release/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/extended-validation/runners/pm_very_large_d2_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta"
+  },
+  "comparison": {
+    "comparison_classification": "PARTIALLY SAME",
+    "warmr_raw_count": 113,
+    "pm_raw_count": 30,
+    "warmr_unique_count": 113,
+    "pm_unique_count": 27,
+    "exact_common_count": 9,
+    "warmr_only_count": 104,
+    "pm_only_count": 18,
+    "union_count": 131,
+    "jaccard_similarity": 0.06870229007633588,
+    "warmr_internal_duplicates": {},
+    "pm_internal_duplicates": {
+      "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 1) (var 2))) 15423)",
+        "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 2) (var 0))) 15423)"
+      ],
+      "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 1) (var 2))) 2624)",
+        "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 2) (var 0))) 2624)"
+      ],
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2))) 8258)",
+        "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0))) 8258)"
+      ]
+    },
+    "exact_common_patterns": [
+      "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+      "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))"
+    ],
+    "warmr_only_patterns": [
+      "((Friend (var 0) (var 1)))",
+      "((HasSkill (var 0) ai))",
+      "((HasSkill (var 0) db))",
+      "((HasSkill (var 0) logic))",
+      "((HasSkill (var 0) math))",
+      "((HasSkill (var 0) mining))",
+      "((HasSkill (var 0) prolog))",
+      "((HasSkill (var 0) python))",
+      "((HasSkill (var 0) rust))",
+      "((LivesIn (var 0) city_00))",
+      "((LivesIn (var 0) city_01))",
+      "((LivesIn (var 0) city_02))",
+      "((LivesIn (var 0) city_03))",
+      "((LivesIn (var 0) city_04))",
+      "((LivesIn (var 0) city_05))",
+      "((LivesIn (var 0) city_06))",
+      "((LivesIn (var 0) city_07))",
+      "((LivesIn (var 0) city_08))",
+      "((LivesIn (var 0) city_09))",
+      "((LivesIn (var 0) city_10))",
+      "((LivesIn (var 0) city_11))",
+      "((LivesIn (var 0) city_12))",
+      "((LivesIn (var 0) city_13))",
+      "((LivesIn (var 0) city_14))",
+      "((LivesIn (var 0) city_15))",
+      "((LivesIn (var 0) city_16))",
+      "((LivesIn (var 0) city_17))",
+      "((LivesIn (var 0) city_18))",
+      "((LivesIn (var 0) city_19))",
+      "((LivesIn (var 0) city_20))",
+      "((LivesIn (var 0) city_21))",
+      "((LivesIn (var 0) city_22))",
+      "((LivesIn (var 0) city_23))",
+      "((LivesIn (var 0) city_24))",
+      "((LivesIn (var 0) city_25))",
+      "((LivesIn (var 0) city_26))",
+      "((LivesIn (var 0) city_27))",
+      "((LivesIn (var 0) city_28))",
+      "((LivesIn (var 0) city_29))",
+      "((LivesIn (var 0) city_30))",
+      "((LivesIn (var 0) city_31))",
+      "((LivesIn (var 0) city_32))",
+      "((LivesIn (var 0) city_33))",
+      "((LivesIn (var 0) city_34))",
+      "((LivesIn (var 0) city_35))",
+      "((LivesIn (var 0) city_36))",
+      "((LivesIn (var 0) city_37))",
+      "((LivesIn (var 0) city_38))",
+      "((LivesIn (var 0) city_39))",
+      "((MemberOf (var 0) org_00))",
+      "((MemberOf (var 0) org_01))",
+      "((MemberOf (var 0) org_02))",
+      "((MemberOf (var 0) org_03))",
+      "((MemberOf (var 0) org_04))",
+      "((MemberOf (var 0) org_05))",
+      "((MemberOf (var 0) org_06))",
+      "((MemberOf (var 0) org_07))",
+      "((MemberOf (var 0) org_08))",
+      "((MemberOf (var 0) org_09))",
+      "((MemberOf (var 0) org_10))",
+      "((MemberOf (var 0) org_11))",
+      "((MemberOf (var 0) org_12))",
+      "((MemberOf (var 0) org_13))",
+      "((MemberOf (var 0) org_14))",
+      "((MemberOf (var 0) org_15))",
+      "((MemberOf (var 0) org_16))",
+      "((MemberOf (var 0) org_17))",
+      "((MemberOf (var 0) org_18))",
+      "((MemberOf (var 0) org_19))",
+      "((MemberOf (var 0) org_20))",
+      "((MemberOf (var 0) org_21))",
+      "((MemberOf (var 0) org_22))",
+      "((MemberOf (var 0) org_23))",
+      "((MemberOf (var 0) org_24))",
+      "((MemberOf (var 0) org_25))",
+      "((MemberOf (var 0) org_26))",
+      "((MemberOf (var 0) org_27))",
+      "((MemberOf (var 0) org_28))",
+      "((MemberOf (var 0) org_29))",
+      "((MemberOf (var 0) org_30))",
+      "((MemberOf (var 0) org_31))",
+      "((MemberOf (var 0) org_32))",
+      "((MemberOf (var 0) org_33))",
+      "((MemberOf (var 0) org_34))",
+      "((MemberOf (var 0) org_35))",
+      "((MemberOf (var 0) org_36))",
+      "((MemberOf (var 0) org_37))",
+      "((MemberOf (var 0) org_38))",
+      "((MemberOf (var 0) org_39))",
+      "((MemberOf (var 0) org_40))",
+      "((MemberOf (var 0) org_41))",
+      "((MemberOf (var 0) org_42))",
+      "((MemberOf (var 0) org_43))",
+      "((MemberOf (var 0) org_44))",
+      "((MemberOf (var 0) org_45))",
+      "((MemberOf (var 0) org_46))",
+      "((MemberOf (var 0) org_47))",
+      "((MemberOf (var 0) org_48))",
+      "((MemberOf (var 0) org_49))",
+      "((MemberOf (var 0) org_50))",
+      "((MemberOf (var 0) org_51))",
+      "((MemberOf (var 0) org_52))",
+      "((Parent (var 0) (var 1)))",
+      "((WorksWith (var 0) (var 1)))"
+    ],
+    "pm_only_patterns": [
+      "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+      "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+      "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)))",
+      "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "((Friend (var 0) (var 1)) (Parent (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 1)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))"
+    ],
+    "matching_structure_same_support": [],
+    "matching_structure_different_support": [
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+        "warmr_supports": [
+          779
+        ],
+        "pm_supports": [
+          15423,
+          15423
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+        "warmr_supports": [
+          750
+        ],
+        "pm_supports": [
+          5754
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+        "warmr_supports": [
+          610
+        ],
+        "pm_supports": [
+          5122
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "warmr_supports": [
+          770
+        ],
+        "pm_supports": [
+          8725
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+        "warmr_supports": [
+          739
+        ],
+        "pm_supports": [
+          8821
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+        "warmr_supports": [
+          536
+        ],
+        "pm_supports": [
+          2624,
+          2624
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "warmr_supports": [
+          599
+        ],
+        "pm_supports": [
+          4024
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+        "warmr_supports": [
+          694
+        ],
+        "pm_supports": [
+          4069
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "warmr_supports": [
+          743
+        ],
+        "pm_supports": [
+          8258,
+          8258
+        ]
+      }
+    ],
+    "support_validations": []
+  }
+}

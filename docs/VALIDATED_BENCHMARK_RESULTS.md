@@ -424,3 +424,278 @@ python3 scripts/run_controlled_and_expressiveness.py
 - [`all_comparisons_summary.json`](../results/independent-validation/pattern_comparisons/all_comparisons_summary.json): all pattern comparisons
 - [`controlled_results.json`](../results/independent-validation/controlled_experiments/controlled_results.json): alignment and Oracle experiments
 - [`expressiveness_results.json`](../results/independent-validation/expressiveness_tests/expressiveness_results.json): expressiveness test records
+
+---
+
+## 22. Extended Benchmark Results: Large and Very Large Datasets
+
+This section extends the independent validation above (`main` branches: `warmr-experiment` `2a59963`, `Pattern-miner-mm2` `153afda`, benchmark repo `0bbad4f`, compatible MORK build `/tmp/mork-build/MORK/target/release/mork` from `MORK 5464713` + `PathMap 233fbba` + `MM2-Helper 2e6189b` + `mm2-stdlib 6983ca3`) to the previously unexecuted **Large (`5,000` facts)** and **Very Large (`10,000` facts)** synthetic datasets.
+
+> All numbers below are **Measured** across 5 independent repetitions per configuration (`timeout=60 s` per run) and **Validated** against the datasets via [`results/extended-validation/support_validation_all.json`](../results/extended-validation/support_validation_all.json).
+
+### 22.1 Experimental Setup and Exact Configurations
+
+| Tag | Mode | Dataset (`Facts`, `People`) | Depth / `MAX-SIZE` | Min Support | WARMR Configuration | Pattern-miner-MM2 Seeds |
+|---|---|---|---:|---:|---|---|
+| `large_d1_s5` | Baseline-style (matches `medium_d1_s5`) | `large.metta` (`5,000`, `400`) | `1` | `5` | `large_keys.metta` (`400` keys), `large_bias.metta` (`6` preds, `54` constants) | `3` relational seeds: `(Parent $x $y)`, `(Friend $x $y)`, `(WorksWith $x $y)` |
+| `large_aligned_d1_s5` | Aligned fair comparison | `large.metta` (`5,000`, `400`) | `1` | `5` | Same WARMR run as `large_d1_s5` | `57` aligned seeds (`3` relational + `54` constant-grounded from `large_bias.metta`) |
+| `large_d2_s5` | Depth-2 scalability probe | `large.metta` (`5,000`, `400`) | `2` | `5` | `large_keys.metta`, `large_bias.metta`, `--max-length 2` | `3` relational seeds: `(Parent $x $y)`, `(Friend $x $y)`, `(WorksWith $x $y)` |
+| `very_large_d1_s5` | Baseline-style (matches `medium_d1_s5`) | `very_large.metta` (`10,000`, `800`) | `1` | `5` | `very_large_keys.metta` (`800` keys), `very_large_bias.metta` (`6` preds, `101` constants) | `3` relational seeds: `(Parent $x $y)`, `(Friend $x $y)`, `(WorksWith $x $y)` |
+| `very_large_aligned_d1_s5` | Aligned fair comparison | `very_large.metta` (`10,000`, `800`) | `1` | `5` | Same WARMR run as `very_large_d1_s5` | `104` aligned seeds (`3` relational + `101` constant-grounded from `very_large_bias.metta`) |
+| `very_large_d2_s5` | Depth-2 scalability probe | `very_large.metta` (`10,000`, `800`) | `2` | `5` | `very_large_keys.metta`, `very_large_bias.metta`, `--max-length 2` | `3` relational seeds: `(Parent $x $y)`, `(Friend $x $y)`, `(WorksWith $x $y)` |
+
+Exact execution commands:
+
+```bash
+# WARMR (example: large_d1_s5; MORK_BIN=/tmp/mork-build/MORK/target/release/mork)
+/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh \
+  --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta \
+  --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta \
+  --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta \
+  --min-support 5 --max-length 1 --dataset-id large_d1_s5
+
+# Pattern-miner-MM2 (example: large_d1_s5)
+/tmp/mork-build/MORK/target/release/mork run \
+  results/extended-validation/runners/pm_large_d1_s5.metta \
+  --aux-path datasets/large/large.metta \
+  --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta \
+  --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta
+```
+
+All runs exited with code `0`, `0` timeouts, `100%` output completeness (`all_complete = True`), and identical canonical pattern sets across all 5 repetitions (`deterministic_across_reps = True`).
+
+### 22.2 Large Dataset Results (`5,000` Facts)
+
+- **`large_d1_s5` (Baseline-style):** WARMR completed in `359.21 ms` median (`8,136 KB` RSS) discovering `57` patterns (`3` relational + `54` constant-grounded). Pattern-miner-MM2 completed in `29.35 ms` median (`7,632 KB` RSS) discovering `3` patterns (`Friend`, `Parent`, `WorksWith`).
+- **`large_aligned_d1_s5` (Aligned `57` seeds):** Pattern-miner-MM2 completed in `100.12 ms` median (`7,752 KB` RSS) discovering all `57` patterns (`J = 1.0000`, `SAME`).
+- **`large_d2_s5` (Depth-2 probe):** WARMR completed in `714.91 ms` median (`8,124 KB` RSS) discovering `66` patterns (`57` Level-1 + `9` Level-2 chains). Pattern-miner-MM2 completed in `2,395.26 ms` median (`8,056 KB` RSS) discovering `35` raw (`32` unique) size-2 patterns, including `3` internal isomorphic chain duplicates and `5` self-loop conjunctions anchored on `(Friend person_0000 person_0000)`.
+
+### 22.3 Very Large Dataset Results (`10,000` Facts)
+
+- **`very_large_d1_s5` (Baseline-style):** WARMR completed in `703.30 ms` median (`10,052 KB` RSS) discovering `104` patterns (`3` relational + `101` constant-grounded). Pattern-miner-MM2 completed in `42.75 ms` median (`8,268 KB` RSS) discovering `3` patterns (`Friend`, `Parent`, `WorksWith`).
+- **`very_large_aligned_d1_s5` (Aligned `104` seeds):** Pattern-miner-MM2 completed in `186.81 ms` median (`8,388 KB` RSS) discovering all `104` patterns (`J = 1.0000`, `SAME`).
+- **`very_large_d2_s5` (Depth-2 probe):** WARMR completed in `1,460.38 ms` median (`10,168 KB` RSS) discovering `113` patterns (`104` Level-1 + `9` Level-2 chains). Pattern-miner-MM2 completed in `7,693.49 ms` median (`8,460 KB` RSS) discovering `30` raw (`27` unique) size-2 patterns, including `3` internal isomorphic chain duplicates (and `0` self-loop conjunctions because `very_large.metta` contains no self-loops).
+
+### 22.4 Wall-Clock and CPU-Time Comparison (Individual + Aggregated Runs)
+
+**Methodology:** Wall-clock time was measured via Python `time.perf_counter()` around each end-to-end `/usr/bin/time -v` invocation (including shell wrapper, MORK startup, `.metta` parsing, mining, and stdout dump). CPU time (`user + sys`) and peak RSS were parsed from `/usr/bin/time -v` (`0.01 s` timer quantization).
+
+| Configuration | System | Individual Wall Times (ms) | Median Wall (ms) | Min–Max Wall (ms) | Median CPU (s) | Individual CPU Times (s) | Exit Status / Complete |
+|---|---|---|---:|---:|---:|---|---|
+| `large_d1_s5` | WARMR | `686.30, 359.21, 357.09, 358.73, 863.02` | `359.21` | `357.09–863.02` | `0.36` | `0.39, 0.36, 0.36, 0.35, 0.40` | `0` (`5/5` complete) |
+| `large_d1_s5` | Pattern-miner-mm2 | `116.96, 29.35, 28.17, 29.10, 31.27` | `29.35` | `28.17–116.96` | `0.01` | `0.02, 0.02, 0.01, 0.01, 0.01` | `0` (`5/5` complete) |
+| `large_aligned_d1_s5` | Pattern-miner-mm2 (`57` seeds) | `108.60, 100.12, 99.96, 102.52, 92.58` | `100.12` | `92.58–108.60` | `0.09` | `0.09, 0.09, 0.09, 0.09, 0.08` | `0` (`5/5` complete) |
+| `large_d2_s5` | WARMR | `719.21, 779.35, 696.74, 714.91, 712.03` | `714.91` | `696.74–779.35` | `0.72` | `0.72, 0.76, 0.70, 0.72, 0.71` | `0` (`5/5` complete) |
+| `large_d2_s5` | Pattern-miner-mm2 | `2419.10, 2551.73, 2395.26, 2335.19, 2315.36` | `2395.26` | `2315.36–2551.73` | `2.38` | `2.38, 2.51, 2.38, 2.32, 2.28` | `0` (`5/5` complete) |
+| `very_large_d1_s5` | WARMR | `703.30, 734.49, 692.44, 689.74, 771.16` | `703.30` | `689.74–771.16` | `0.72` | `0.72, 0.74, 0.72, 0.70, 0.77` | `0` (`5/5` complete) |
+| `very_large_d1_s5` | Pattern-miner-mm2 | `49.20, 42.75, 41.95, 40.23, 49.42` | `42.75` | `40.23–49.42` | `0.03` | `0.03, 0.03, 0.02, 0.02, 0.04` | `0` (`5/5` complete) |
+| `very_large_aligned_d1_s5` | Pattern-miner-mm2 (`104` seeds) | `199.16, 185.71, 187.84, 186.81, 173.78` | `186.81` | `173.78–199.16` | `0.17` | `0.17, 0.16, 0.17, 0.17, 0.16` | `0` (`5/5` complete) |
+| `very_large_d2_s5` | WARMR | `1478.14, 1519.96, 1420.79, 1460.38, 1396.11` | `1460.38` | `1396.11–1519.96` | `1.47` | `1.47, 1.51, 1.44, 1.48, 1.42` | `0` (`5/5` complete) |
+| `very_large_d2_s5` | Pattern-miner-mm2 | `7693.49, 7655.16, 8108.40, 7759.07, 7353.28` | `7693.49` | `7353.28–8108.40` | `7.63` | `7.61, 7.63, 7.92, 7.74, 7.33` | `0` (`5/5` complete) |
+
+### 22.5 Memory / RSS Comparison
+
+| Configuration | System | Median Peak RSS (KB) | Min–Max Peak RSS (KB) | Individual Peak RSS (KB) |
+|---|---|---:|---:|---|
+| `large_d1_s5` | WARMR | `8,136` | `8,096–8,136` | `8136, 8096, 8136, 8120, 8136` |
+| `large_d1_s5` | Pattern-miner-mm2 | `7,632` | `7,556–7,680` | `7556, 7680, 7624, 7632, 7676` |
+| `large_aligned_d1_s5` | Pattern-miner-mm2 | `7,752` | `7,656–7,808` | `7752, 7664, 7808, 7656, 7784` |
+| `large_d2_s5` | WARMR | `8,124` | `8,088–8,244` | `8244, 8136, 8124, 8096, 8088` |
+| `large_d2_s5` | Pattern-miner-mm2 | `8,056` | `7,944–8,088` | `8088, 8024, 8088, 8056, 7944` |
+| `very_large_d1_s5` | WARMR | `10,052` | `10,028–10,052` | `10028, 10052, 10052, 10036, 10052` |
+| `very_large_d1_s5` | Pattern-miner-mm2 | `8,268` | `8,132–8,356` | `8268, 8132, 8356, 8248, 8352` |
+| `very_large_aligned_d1_s5` | Pattern-miner-mm2 | `8,388` | `8,240–8,460` | `8420, 8460, 8240, 8388, 8360` |
+| `very_large_d2_s5` | WARMR | `10,168` | `9,384–10,208` | `10208, 9384, 9896, 10168, 10172` |
+| `very_large_d2_s5` | Pattern-miner-mm2 | `8,460` | `8,368–8,548` | `8456, 8516, 8460, 8548, 8368` |
+
+Both implementations stay below `10.5 MB` peak RSS even on `10,000` facts.
+
+### 22.6 Number of Discovered Patterns and Support Validation
+
+Every single discovered pattern across all `6` extended runs was independently validated against `large.metta` and `very_large.metta` (`0` mismatches: `W_bad = 0`, `PM_bad = 0`):
+
+- **`large_d1_s5`:** WARMR `57` (`57/57` valid); PM baseline `3` (`3/3` valid); PM aligned `57` (`57/57` valid).
+- **`large_d2_s5`:** WARMR `66` (`66/66` valid); PM `35` raw / `32` unique (`35/35` valid, `3` chain duplicates).
+- **`very_large_d1_s5`:** WARMR `104` (`104/104` valid); PM baseline `3` (`3/3` valid); PM aligned `104` (`104/104` valid).
+- **`very_large_d2_s5`:** WARMR `113` (`113/113` valid); PM `30` raw / `27` unique (`30/30` valid, `3` chain duplicates).
+
+### 22.7 Unified Benchmark Comparison with Discovered Pattern Comparison Column
+
+Combines all earlier configurations ([`results/independent-validation/`](../results/independent-validation/)) and the new Large / Very Large runs ([`results/extended-validation/unified_pattern_comparison.csv`](../results/extended-validation/unified_pattern_comparison.csv)):
+
+| Configuration | Scope / Mode | WARMR Unique (Raw) | PM Unique (Raw) | Common | WARMR Only | PM Only | Jaccard | Discovered Pattern Comparison |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| `parent_5facts_d2` | Existing (`main` single run) | 2 (2) | 3 (4) | 1 | 1 | 2 | `0.2500` | **PARTIALLY SAME** |
+| `parent_5facts_d2` | Existing (`main` cumulative `d=1..2`) | 2 (2) | 4 (5) | 2 | 0 | 2 | `0.5000` | **PARTIALLY SAME** |
+| `ugly_d1_s1` | Existing (`main` single run) | 5 (5) | 5 (5) | 5 | 0 | 0 | `1.0000` | **SAME** |
+| `ugly_d2_s2` | Existing (`main` single run) | 14 (14) | 9 (9) | 9 | 5 | 0 | `0.6429` | **PARTIALLY SAME** |
+| `ugly_d2_s2` | Existing (`main` cumulative `d=1..2`) | 14 (14) | 14 (14) | 14 | 0 | 0 | `1.0000` | **SAME** |
+| `ugly_d3_s2` | Existing (`main` single run) | 20 (20) | 6 (6) | 6 | 14 | 0 | `0.3000` | **PARTIALLY SAME** |
+| `ugly_d3_s2` | Existing (`main` cumulative `d=1..3`) | 20 (20) | 20 (20) | 20 | 0 | 0 | `1.0000` | **SAME** |
+| `small_d1_s2` | Existing baseline | 13 (13) | 0 (0) | 0 | 13 | 0 | `0.0000` | **WARMR ONLY** |
+| `small_d2_s2` | Existing baseline (single & cumulative) | 13 (13) | 0 (0) | 0 | 13 | 0 | `0.0000` | **WARMR ONLY** |
+| `small_aligned_d1_s2` | Controlled aligned (`14` seeds) | 13 (13) | 13 (13) | 13 | 0 | 0 | `1.0000` | **SAME** |
+| `medium_d1_s5` | Existing baseline | 28 (28) | 3 (3) | 3 | 25 | 0 | `0.1071` | **PARTIALLY SAME** |
+| `medium_aligned_d1_s5` | Controlled aligned (`28` seeds) | 28 (28) | 28 (28) | 28 | 0 | 0 | `1.0000` | **SAME** |
+| `large_d1_s5` | Extended baseline (`5,000` facts) | 57 (57) | 3 (3) | 3 | 54 | 0 | `0.0526` | **PARTIALLY SAME** |
+| `large_aligned_d1_s5` | Extended aligned (`57` seeds) | 57 (57) | 57 (57) | 57 | 0 | 0 | `1.0000` | **SAME** |
+| `large_d2_s5` | Extended depth-2 probe (`5,000` facts) | 66 (66) | 32 (35) | 9 | 57 | 23 | `0.1011` | **PARTIALLY SAME** |
+| `very_large_d1_s5` | Extended baseline (`10,000` facts) | 104 (104) | 3 (3) | 3 | 101 | 0 | `0.0288` | **PARTIALLY SAME** |
+| `very_large_aligned_d1_s5` | Extended aligned (`104` seeds) | 104 (104) | 104 (104) | 104 | 0 | 0 | `1.0000` | **SAME** |
+| `very_large_d2_s5` | Extended depth-2 probe (`10,000` facts) | 113 (113) | 27 (30) | 9 | 104 | 18 | `0.0687` | **PARTIALLY SAME** |
+
+### 22.8 Actual WARMR Output Examples (Large and Very Large)
+
+**Large `d=1` (`large_d1_s5`, `57` total patterns — `9` representative lines shown below, `48` omitted; complete file: [`large_d1_s5_warmr_patterns.txt`](../results/extended-validation/pattern_outputs/large_d1_s5_warmr_patterns.txt)):**
+
+```text
+(warmr_pattern (id (cand_l1 ai)) (length 1) (body ((HasSkill (var 0) (const ai)))) (absolute_support 92) (relative_support 92 400) (classification frequent) (dataset large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 db)) (length 1) (body ((HasSkill (var 0) (const db)))) (absolute_support 99) (relative_support 99 400) (classification frequent) (dataset large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 city_00)) (length 1) (body ((LivesIn (var 0) (const city_00)))) (absolute_support 21) (relative_support 21 400) (classification frequent) (dataset large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 org_00)) (length 1) (body ((MemberOf (var 0) (const org_00)))) (absolute_support 16) (relative_support 16 400) (classification frequent) (dataset large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 Friend var1)) (length 1) (body ((Friend (var 0) (var 1)))) (absolute_support 392) (relative_support 392 400) (classification frequent) (dataset large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 Parent var1)) (length 1) (body ((Parent (var 0) (var 1)))) (absolute_support 313) (relative_support 313 400) (classification frequent) (dataset large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 WorksWith var1)) (length 1) (body ((WorksWith (var 0) (var 1)))) (absolute_support 370) (relative_support 370 400) (classification frequent) (dataset large_d1_s5) (min_support 5))
+```
+
+**Large `d=2` Level-2 chains (`large_d2_s5`, all `9` Level-2 lines shown; `57` Level-1 lines omitted; complete file: [`large_d2_s5_warmr_patterns.txt`](../results/extended-validation/pattern_outputs/large_d2_s5_warmr_patterns.txt)):**
+
+```text
+(warmr_pattern (id (cand_l2_chain Friend Friend)) (length 2) (body ((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))) (absolute_support 392) (relative_support 392 400) (classification frequent) (dataset large_d2_s5) (min_support 5))
+(warmr_pattern (id (cand_l2_chain Friend Parent)) (length 2) (body ((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))) (absolute_support 382) (relative_support 382 400) (classification frequent) (dataset large_d2_s5) (min_support 5))
+(warmr_pattern (id (cand_l2_chain Friend WorksWith)) (length 2) (body ((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))) (absolute_support 391) (relative_support 391 400) (classification frequent) (dataset large_d2_s5) (min_support 5))
+(warmr_pattern (id (cand_l2_chain Parent Friend)) (length 2) (body ((Parent (var 0) (var 1)) (Friend (var 1) (var 2)))) (absolute_support 308) (relative_support 308 400) (classification frequent) (dataset large_d2_s5) (min_support 5))
+(warmr_pattern (id (cand_l2_chain Parent Parent)) (length 2) (body ((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))) (absolute_support 279) (relative_support 279 400) (classification frequent) (dataset large_d2_s5) (min_support 5))
+(warmr_pattern (id (cand_l2_chain Parent WorksWith)) (length 2) (body ((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))) (absolute_support 302) (relative_support 302 400) (classification frequent) (dataset large_d2_s5) (min_support 5))
+(warmr_pattern (id (cand_l2_chain WorksWith Friend)) (length 2) (body ((WorksWith (var 0) (var 1)) (Friend (var 1) (var 2)))) (absolute_support 369) (relative_support 369 400) (classification frequent) (dataset large_d2_s5) (min_support 5))
+(warmr_pattern (id (cand_l2_chain WorksWith Parent)) (length 2) (body ((WorksWith (var 0) (var 1)) (Parent (var 1) (var 2)))) (absolute_support 350) (relative_support 350 400) (classification frequent) (dataset large_d2_s5) (min_support 5))
+(warmr_pattern (id (cand_l2_chain WorksWith WorksWith)) (length 2) (body ((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))) (absolute_support 370) (relative_support 370 400) (classification frequent) (dataset large_d2_s5) (min_support 5))
+```
+
+**Very Large `d=1` (`very_large_d1_s5`, `104` total patterns — `6` representative lines shown below, `98` omitted; complete file: [`very_large_d1_s5_warmr_patterns.txt`](../results/extended-validation/pattern_outputs/very_large_d1_s5_warmr_patterns.txt)):**
+
+```text
+(warmr_pattern (id (cand_l1 ai)) (length 1) (body ((HasSkill (var 0) (const ai)))) (absolute_support 220) (relative_support 220 800) (classification frequent) (dataset very_large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 db)) (length 1) (body ((HasSkill (var 0) (const db)))) (absolute_support 179) (relative_support 179 800) (classification frequent) (dataset very_large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 rust)) (length 1) (body ((HasSkill (var 0) (const rust)))) (absolute_support 186) (relative_support 186 800) (classification frequent) (dataset very_large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 Friend var1)) (length 1) (body ((Friend (var 0) (var 1)))) (absolute_support 779) (relative_support 779 800) (classification frequent) (dataset very_large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 Parent var1)) (length 1) (body ((Parent (var 0) (var 1)))) (absolute_support 615) (relative_support 615 800) (classification frequent) (dataset very_large_d1_s5) (min_support 5))
+(warmr_pattern (id (cand_l1 WorksWith var1)) (length 1) (body ((WorksWith (var 0) (var 1)))) (absolute_support 743) (relative_support 743 800) (classification frequent) (dataset very_large_d1_s5) (min_support 5))
+```
+
+Complete `very_large_d2_s5` WARMR output (`113` patterns): [`very_large_d2_s5_warmr_patterns.txt`](../results/extended-validation/pattern_outputs/very_large_d2_s5_warmr_patterns.txt).
+
+### 22.9 Actual Pattern-miner-MM2 Output Examples (Large and Very Large)
+
+**Large `d=1` baseline (complete, `3/3` lines; [`large_d1_s5_pm_patterns.txt`](../results/extended-validation/pattern_outputs/large_d1_s5_pm_patterns.txt)):**
+
+```text
+(expanded-conjunct 1 ((Friend (var 0) (var 1))) 1604)
+(expanded-conjunct 1 ((Parent (var 0) (var 1))) 739)
+(expanded-conjunct 1 ((WorksWith (var 0) (var 1))) 1040)
+```
+
+**Large `d=1` aligned (`57` total — `6` representative lines shown, `51` omitted; complete file: [`large_aligned_d1_s5_pm_patterns.txt`](../results/extended-validation/pattern_outputs/large_aligned_d1_s5_pm_patterns.txt)):**
+
+```text
+(expanded-conjunct 1 ((Friend (var 0) (var 1))) 1604)
+(expanded-conjunct 1 ((Parent (var 0) (var 1))) 739)
+(expanded-conjunct 1 ((LivesIn (var 0) city_00)) 21)
+(expanded-conjunct 1 ((HasSkill (var 0) ai)) 92)
+(expanded-conjunct 1 ((MemberOf (var 0) org_25)) 16)
+(expanded-conjunct 1 ((WorksWith (var 0) (var 1))) 1040)
+```
+
+**Large `d=2` (`35` raw total — `10` representative lines shown, `25` omitted; complete file: [`large_d2_s5_pm_patterns.txt`](../results/extended-validation/pattern_outputs/large_d2_s5_pm_patterns.txt)):**
+
+```text
+(expanded-conjunct 2 ((Friend (var 0) (var 0)) (Friend (var 0) (var 1))) 194)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 0) (var 2))) 44076)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 1) (var 0))) 1417)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 1) (var 2))) 8461)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 2) (var 0))) 8461)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 2) (var 1))) 8002)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Parent (var 1) (var 2))) 3079)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Parent (var 2) (var 0))) 2561)
+(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 1) (var 2))) 1334)
+(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2))) 3680)
+```
+
+**Very Large `d=1` baseline (complete, `3/3` lines; [`very_large_d1_s5_pm_patterns.txt`](../results/extended-validation/pattern_outputs/very_large_d1_s5_pm_patterns.txt)):**
+
+```text
+(expanded-conjunct 1 ((Friend (var 0) (var 1))) 3148)
+(expanded-conjunct 1 ((Parent (var 0) (var 1))) 1478)
+(expanded-conjunct 1 ((WorksWith (var 0) (var 1))) 2204)
+```
+
+**Very Large `d=2` (`30` raw total — `8` representative lines shown, `22` omitted; complete file: [`very_large_d2_s5_pm_patterns.txt`](../results/extended-validation/pattern_outputs/very_large_d2_s5_pm_patterns.txt)):**
+
+```text
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 0) (var 2))) 158924)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 1) (var 0))) 2770)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 1) (var 2))) 15423)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 2) (var 0))) 15423)
+(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 2) (var 1))) 15184)
+(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 1) (var 2))) 2624)
+(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 2) (var 0))) 2624)
+(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2))) 8258)
+```
+
+Complete aligned Very Large `d=1` output (`104` patterns): [`very_large_aligned_d1_s5_pm_patterns.txt`](../results/extended-validation/pattern_outputs/very_large_aligned_d1_s5_pm_patterns.txt).
+
+### 22.10 Normalized Pattern Identity Comparison (Large and Very Large)
+
+- **`large_d1_s5` & `very_large_d1_s5` (Baseline):** `PARTIALLY SAME`. The `3` common patterns are `((Friend (var 0) (var 1)))`, `((Parent (var 0) (var 1)))`, and `((WorksWith (var 0) (var 1)))`. Their supports differ because WARMR counts distinct keys (`392, 313, 370` of `400` on Large; `779, 615, 743` of `800` on Very Large) whereas Pattern Miner counts total matching edges/valuations (`1,604, 739, 1,040` on Large; `3,148, 1,478, 2,204` on Very Large).
+- **`large_aligned_d1_s5` & `very_large_aligned_d1_s5` (Aligned):** `SAME` (`J = 1.0000`; `57/57` on Large, `104/104` on Very Large). All `54` (`101`) attribute constant patterns also have identical numerical supports (`1` fact per person-constant pair), while the `3` relational patterns retain key-vs-valuation support differences.
+- **`large_d2_s5` & `very_large_d2_s5` (Depth-2):** `PARTIALLY SAME`. Under unrooted conjunction normalization, all `9` WARMR Level-2 chains intersect with Pattern Miner's size-2 outputs (`6` cross-predicate chains canonicalize to `(P1 (var 0) (var 1)) (P2 (var 2) (var 0))` / `(P1 (var 0) (var 1)) (P2 (var 1) (var 2))` forms, plus the `3` same-predicate chains). However, for WARMR, swapping atom order changes the key root (`(var 0)`), so `Friend(0,1) ∧ Parent(1,2)` (`382` keys) and `Parent(0,1) ∧ Friend(1,2)` (`308` keys) are distinct key-rooted queries in WARMR even though they correspond to the same unrooted relational join (`2,561` valuations in Pattern Miner, written `((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))`!).
+
+### 22.11 WARMR-Only and Pattern-miner-MM2-Only Patterns
+
+- **`d=1` baseline (`large_d1_s5`, `very_large_d1_s5`):**
+  - **WARMR-only (`54` on Large, `101` on Very Large):** All constant-grounded `HasSkill` (`8`), `LivesIn` (`20` Large, `40` Very Large), and `MemberOf` (`26` Large, `53` Very Large) patterns—present in WARMR's `*_bias.metta` and omitted from Pattern Miner's `3`-seed baseline configuration.
+  - **Pattern-miner-MM2-only:** `0`.
+- **`d=2` (`large_d2_s5`, `very_large_d2_s5`):**
+  - **WARMR-only (`57` on Large, `104` on Very Large):** All `57` (`104`) Level-1 patterns—because WARMR outputs Levels `1..2` cumulatively whereas Pattern Miner `main` outputs only `size == MAX-SIZE = 2` (and WARMR generates `0` Level-2 attribute patterns due to hardcoded `(# attribute)` in `search-loop.metta`).
+  - **Pattern-miner-MM2-only (`23` on Large, `18` on Very Large):**
+    - Out-branch (`(0,1),(0,2)`) and in-branch (`(0,1),(2,1)`) patterns across `Friend`, `Parent`, `WorksWith` (e.g., `((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))` with `44,076` valuations on Large and `158,924` on Very Large!).
+    - Reverse-edge (`(0,1),(1,0)`) and parallel-edge (`Friend(0,1) ∧ Parent(0,1)`, `Friend(0,1) ∧ WorksWith(0,1)`) patterns.
+    - On Large only (`5` patterns): self-loop conjunctions anchored on `((Friend (var 0) (var 0)) ...)` (`194`, `9`, `6`, `6`, `7` valuations), triggered by `(Friend person_0000 person_0000)` in `large.metta`.
+  - Complete machine-readable lists: [`large_d2_s5.json`](../results/extended-validation/pattern_comparisons/large_d2_s5.json) and [`very_large_d2_s5.json`](../results/extended-validation/pattern_comparisons/very_large_d2_s5.json).
+
+### 22.12 Computation Cost Interpretation
+
+- **Depth-1 Linear Scaling `[Measured]`:** Moving from Medium (`1,000` facts) -> Large (`5,000` facts) -> Very Large (`10,000` facts) at `d=1, s=5`:
+  - **WARMR:** `170.96 ms` -> `359.21 ms` (`2.10x`) -> `703.30 ms` (`1.96x`), tracking the ~2x increase in facts and constant slots (`28` -> `57` -> `104` patterns).
+  - **Pattern Miner baseline (`3` seeds):** `19.49 ms` -> `29.35 ms` -> `42.75 ms`.
+  - **Pattern Miner aligned (`28` -> `57` -> `104` seeds):** `48.03 ms` -> `100.12 ms` -> `186.81 ms`—roughly `3.6x–3.8x` faster than WARMR end-to-end at `d=1` on equal pattern sets.
+- **Depth-2 Crossover and Hub Join Blowup `[Measured]` `[Interpretation]`:** At `d=2`, the ranking reverses sharply:
+  - **WARMR:** `714.91 ms` (`large_d2_s5`) -> `1,460.38 ms` (`very_large_d2_s5`).
+  - **Pattern Miner (`3` seeds only):** `2,395.26 ms` (`large_d2_s5`, `3.35x` slower than WARMR) -> `7,693.49 ms` (`very_large_d2_s5`, **`5.27x` slower than WARMR**).
+  - *Interpretation:* Pattern Miner evaluates `35` (`30`) unconstrained connected size-2 joins and enumerates up to `158,924` valuations around the `person_0000` `Friend` hub (`count-fast` still traverses every join match), whereas WARMR restricts Level 2 to `9` directed chains and checks existential key witnesses.
+
+### 22.13 Limitations and Possible Sources of Unfairness
+
+1. **Seed vs. Bias Asymmetry in `d=1` Baseline:** Running Pattern Miner with `3` seeds against WARMR's `57` (`104`) bias slots undercounts Pattern Miner's capability; the aligned `d=1` experiments correct this (`J = 1.000`).
+2. **Hardcoded `attribute` Type in WARMR `d=2`:** Because `search-loop.metta` hardcodes `(# attribute)` in `ref_l1_to_l2_ordered`, WARMR evaluates `0` Level-2 constant combinations on `large` and `very_large` (while `large_bias.metta` uses `org`, `location`, `skill`), underestimating WARMR's potential `d=2` cost if all attribute pairs were expanded.
+3. **Output Contract Difference (`d=2`):** Pattern Miner `main` emits only `size=2`, whereas WARMR emits `length=1` and `length=2` together.
+4. **Synthetic Generator Self-Loop Artifact:** `generate_datasets.py` accidentally creates `(Friend person_0000 person_0000)` in `large.metta` (`1` self-loop) and `0` in `very_large.metta`, causing `5` extra self-loop patterns on Large `d=2` that disappear on Very Large `d=2`.
+5. **Unrooted vs. Key-Rooted Equivalence:** Standard conjunctive isomorphism treats `Parent(0,1) ∧ Friend(1,2)` and `Friend(0,1) ∧ Parent(2,0)` as equivalent, whereas WARMR's key-projection distinguishes which predicate supplies root key `(var 0)`.
+
+### 22.14 Overall Findings from Small Through Very Large Datasets (`100` to `10,000` Facts)
+
+1. **Both miners run reliably up to `10,000` facts:** Every Small, Medium, Large, and Very Large configuration completed with `0` crashes, `0` timeouts, `100%` determinism across 5 repetitions, and `< 10.5 MB` peak RSS.
+2. **Pattern parity depends on configuration alignment, not dataset size:** Whenever Pattern Miner standalone is given aligned `d=1` seeds matching WARMR's `*_bias.metta`, both systems achieve **exact `SAME` (`J = 1.0000`)** across Small (`13/13`), Medium (`28/28`), Large (`57/57`), and Very Large (`104/104`).
+3. **Scaling regimes invert between depth 1 and depth 2:** At `d=1`, aligned Pattern Miner is `3.6x–3.8x` faster end-to-end than WARMR (`186.81 ms` vs. `703.30 ms` on `10,000` facts). At `d=2` on dense hub graphs, Pattern Miner becomes **`3.35x` (`5,000` facts) to `5.27x` (`10,000` facts) slower** than WARMR even with only `3` seeds (`7.69 s` vs. `1.46 s`), because unconstrained star/fan-out joins explode quadratically around high-degree nodes.
+4. **Structural bugs persist at scale:** Pattern Miner's `sort-atom`-before-$\alpha$-renaming produces the same `3` internal chain duplicates at `d=2` on both Large and Very Large, and WARMR's hardcoded `attribute` constant check blocks Level-2 attribute combinations across all four synthetic sizes.
+
+### 22.15 Extended Validation Artifacts (`results/extended-validation/`)
+
+- [`extended_runs_summary.csv`](../results/extended-validation/extended_runs_summary.csv) & [`extended_runs_summary.json`](../results/extended-validation/extended_runs_summary.json) — Individual and aggregated timings, CPU, RSS, exit status, and completeness.
+- [`unified_pattern_comparison.csv`](../results/extended-validation/unified_pattern_comparison.csv) & [`unified_pattern_comparison.json`](../results/extended-validation/unified_pattern_comparison.json) — Small-through-Very-Large comparison with the `SAME` / `PARTIALLY SAME` / `WARMR ONLY` column.
+- [`support_validation_all.json`](../results/extended-validation/support_validation_all.json) — Independent support validation for all `6` extended configurations (`0` mismatches).
+- [`pattern_outputs/`](../results/extended-validation/pattern_outputs/) — Complete raw pattern outputs for every Large and Very Large run.
+- [`pattern_comparisons/`](../results/extended-validation/pattern_comparisons/) — Per-configuration normalized pattern intersections, duplicates, and WARMR-only / PM-only lists.
+- [`raw_runs/`](../results/extended-validation/raw_runs/) — All individual `.stdout`, `.stderr`, and `.json` execution records for every repetition.
+- [`scripts/run_extended_validation.py`](../scripts/run_extended_validation.py) — Reproducible extended runner script.
+

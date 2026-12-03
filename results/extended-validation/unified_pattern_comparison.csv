@@ -1,0 +1,18 @@
+tag,scope,warmr_unique,pm_unique,pm_raw,common,warmr_only,pm_only,jaccard,classification
+parent_5facts_d2,existing_single_run,2,3,4,1,1,2,0.25,PARTIALLY SAME
+parent_5facts_d2,existing_cumulative,2,4,5,2,0,2,0.5,PARTIALLY SAME
+ugly_d1_s1,existing_single_run,5,5,5,5,0,0,1.0,SAME
+ugly_d2_s2,existing_single_run,14,9,9,9,5,0,0.6428571428571429,PARTIALLY SAME
+ugly_d2_s2,existing_cumulative,14,14,14,14,0,0,1.0,SAME
+ugly_d3_s2,existing_single_run,20,6,6,6,14,0,0.3,PARTIALLY SAME
+ugly_d3_s2,existing_cumulative,20,20,20,20,0,0,1.0,SAME
+small_d1_s2,existing_single_run,13,0,0,0,13,0,0.0,WARMR ONLY
+small_d2_s2,existing_single_run,13,0,0,0,13,0,0.0,WARMR ONLY
+small_d2_s2,existing_cumulative,13,0,0,0,13,0,0.0,WARMR ONLY
+medium_d1_s5,existing_single_run,28,3,3,3,25,0,0.10714285714285714,PARTIALLY SAME
+large_d1_s5,baseline,57,3,3,3,54,0,0.05263157894736842,PARTIALLY SAME
+large_aligned_d1_s5,aligned,57,57,57,57,0,0,1.0,SAME
+large_d2_s5,depth2_probe,66,32,35,9,57,23,0.10112359550561797,PARTIALLY SAME
+very_large_d1_s5,baseline,104,3,3,3,101,0,0.028846153846153848,PARTIALLY SAME
+very_large_aligned_d1_s5,aligned,104,104,104,104,0,0,1.0,SAME
+very_large_d2_s5,depth2_probe,113,27,30,9,104,18,0.06870229007633588,PARTIALLY SAME

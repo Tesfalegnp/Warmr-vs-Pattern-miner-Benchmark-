@@ -1,23 +1,26 @@
-# WARMR vs. Pattern Miner MM2 Benchmark
+# WARMR and Pattern Miner MM2 Benchmark
 
-A reproducible, independently validated benchmark comparing **WARMR** (ILP-style relational pattern mining) and **Pattern-miner-mm2** (Hyperon's MORK/MM2 pattern miner) across datasets from **5 facts up to 10,000 facts**.
+This project compares two systems that find patterns in relational data: **WARMR** and **Pattern-miner-MM2**. The benchmark includes six datasets, from a five-fact Parent example to a 10,000-fact synthetic dataset.
 
-In addition to runtime and peak memory measurements, this repository includes **canonical pattern normalization**, **exact pattern-identity comparison** (`SAME` / `PARTIALLY SAME` / `WARMR ONLY`), **independent relational support validation**, **aligned-seed controlled experiments**, and **8-category expressiveness verification**.
+It measures runtime and memory, compares the patterns each system finds, and independently checks the reported support counts. The goal is to show what each system does under the tested configurations, including where a comparison is not like-for-like.
+
+## Main Findings
+
+- **The systems find the same patterns when their candidate inputs are aligned.** For the Small, Medium, Large, and Very Large datasets, matching Pattern Miner seeds to WARMR's bias gives exact pattern-set agreement at depth 1 (`J = 1.000`). The Ugly-sodaDrinker results also match when Pattern Miner outputs from each depth are combined.
+- **The baseline differences mostly reflect different inputs.** For example, the baseline Pattern Miner runs use only three relational seeds, while WARMR also searches constant-based patterns. When the seed sets differ, pattern counts are not a fair measure of which miner can find more.
+- **The faster system depends on search depth and configuration.** With aligned depth-1 inputs, Pattern Miner takes about 3.6 to 3.8 times less end-to-end time than WARMR on the Medium, Large, and Very Large datasets. In the depth-2 probes, it takes 3.35 times longer on Large and 5.27 times longer on Very Large. Those probes also search different candidate spaces, so treat them as measured workload comparisons, not universal speed rankings.
+- **The systems count support differently.** WARMR counts distinct key entities that match at least once. Pattern Miner counts all complete variable assignments that match. An independently implemented evaluator checked the reported values, with zero mismatches.
+- **Pattern Miner has a specific runtime requirement and output behavior.** The tested `main` branch requires a MORK build with the `count-fast` sink. A run reports patterns at the requested maximum size, not all sizes up to it.
+
+## How to Read This Page
+
+The results table below gives representative measurements; the linked report contains individual repetitions, detailed comparisons, validation methods, and limitations. `d` means pattern depth (the number of relations in a pattern), and `s` means minimum support. `J` is the Jaccard similarity between two pattern sets: `1.000` means the sets match exactly; `0` means they have no patterns in common.
+
+“Aligned” means both systems were given equivalent candidate patterns to examine. “Baseline” means the original configurations, which can use different candidate inputs. Keep that distinction in mind when comparing pattern counts or runtimes.
 
 ---
 
-## Key Highlights & Findings
-
-1. **Validated on `main` Branches (`100` to `10,000` Facts):** Both miners run cleanly and deterministically across all 6 datasets (`Parent`, `ugly-sodaDrinker`, `Small`, `Medium`, `Large`, and `Very Large`) with `< 10.5 MB` peak RSS.
-2. **Pattern Parity Holds Once Configurations Are Aligned:** Baseline discrepancies on `Small` (`13` vs. `0`), `Medium` (`28` vs. `3`), `Large` (`57` vs. `3`), and `Very Large` (`104` vs. `3`) come from mismatched Pattern Miner seed inputs (`3` relational seeds vs. WARMR's full predicate + constant bias). Supplying aligned `d=1` seeds yields **exact `SAME` (`J = 1.0000`)** across every dataset size (`13/13`, `28/28`, `57/57`, `104/104`).
-3. **Runtime Scaling Inverts Between Depth 1 and Depth 2:**
-   - At **depth 1** (`aligned`), Pattern-miner-MM2 is **`3.6x–3.8x` faster** end-to-end (`100 ms` vs. `359 ms` on `5,000` facts; `187 ms` vs. `703 ms` on `10,000` facts).
-   - At **depth 2** on dense hub graphs, Pattern-miner-MM2 becomes **`3.35x` slower** on `Large` (`2,395 ms` vs. `715 ms`) and **`5.27x` slower** on `Very Large` (`7,693 ms` vs. `1,460 ms`)—even with only `3` seeds—because unconstrained star/fan-out joins explode around high-degree nodes (up to `158,924` valuations).
-4. **Support Semantics Are Distinct and 100% Independently Verified:**
-   - **WARMR** counts **distinct key entities** satisfying the pattern (collapsing multiple proofs per key).
-   - **Pattern-miner-mm2** counts **all complete matching valuations** (homomorphic substitutions).
-   - Across all baseline and extended runs, every reported support value matched an independent Python relational evaluator (`0` mismatches).
-5. **MORK `count-fast` Requirement & `main` Output Contract:** `Pattern-miner-mm2` `main` (`153afda`) uses MORK's `count-fast` sink (wired via `setup-mork-mm2-deps.sh`) and publishes `(expanded-conjunct ...)` **only at `MAX-SIZE`**, rather than cumulatively across depths `1..MAX-SIZE`.
+## Visual Overview
 
 ---
 

@@ -7,6 +7,41 @@
 
 > Evidence labels: **Measured** = observed by running the experiments; **Code-observed** = established from source inspection; **Validated** = independently checked against the data; **Interpretation** = a reasoned explanation; **Not verified** = outside the evidence collected here.
 
+## Start Here
+
+This report compares two programs that discover relational patterns: WARMR and Pattern Miner MM2. It first describes the original validation runs, then adds a separate set of tests for the larger 5,000- and 10,000-fact datasets. The results are specific to the tested versions, machine, and configurations; they are not a universal ranking of the two systems.
+
+### Main Takeaways
+
+- **The baseline pattern counts are not always a fair comparison.** Some Pattern Miner runs were given only three relational seeds, while WARMR was configured to search additional constant-based patterns. When the seed inputs are aligned, the depth-1 pattern sets match exactly on the Small, Medium, Large, and Very Large datasets.
+- **Support counts have different meanings in the two systems.** WARMR counts distinct key entities with a match. Pattern Miner counts every complete variable assignment that matches. An independent evaluator checked the reported values and found no mismatches.
+- **Runtime depends on the workload.** Aligned depth-1 runs were faster for Pattern Miner on the tested Medium-to-Very-Large datasets. In the depth-2 Large and Very Large probes, Pattern Miner was slower, in part because its connected joins can produce many matching assignments around highly connected people.
+- **The depth-2 results need extra context.** WARMR reports patterns from all searched levels up to depth 2; Pattern Miner `main` reports only patterns at the requested maximum size. Their depth-2 output counts therefore do not include the same levels.
+- **The larger datasets are covered below.** Sections 1–21 report the initial validation and related analysis. Section 22 reports the extended Large and Very Large benchmark runs.
+
+### Quick Definitions
+
+| Term | Meaning in this report |
+|---|---|
+| Fact | One relationship stored in a dataset, such as `Friend(Ada, Bo)`. |
+| Pattern | One or more relationships with variables, such as `Friend(X, Y)`. |
+| Depth / size | The number of relationships in a pattern. `d=2` means two relationships. |
+| Seed | A starting pattern that Pattern Miner is asked to expand or evaluate. |
+| Bias | WARMR's rules describing which patterns it may generate. |
+| Support | How often a pattern matches. The exact counting unit differs by system. |
+| Aligned run | A run where both systems are given equivalent candidate patterns. |
+| Canonical pattern | A normalized pattern used to compare structure even when variable names or relationship order differ. |
+| Jaccard similarity (`J`) | Shared patterns divided by all distinct patterns in either result set. `1.000` means an exact match; `0` means no overlap. |
+| RSS | Peak resident memory used by a process, reported here in KB. |
+
+### Report Map
+
+- **Sections 1–6:** Findings, versions, environment, methods, and datasets.
+- **Sections 7–10:** Timings, pattern overlap, and independent support checks for the initial runs.
+- **Sections 11–16:** Explanations of the Parent, Ugly-sodaDrinker, Small, and Medium results, plus expressiveness tests.
+- **Sections 17–21:** Limits, interpretation, conclusions, reproduction steps, and artifact links.
+- **Section 22:** Extended Large and Very Large results, including the detailed tables and output examples.
+
 ## 1. What this report found
 
 This report independently checks the WARMR and Pattern Miner MM2 benchmarks across the `main` branches of all three repositories. It also checks exact pattern identity and support values, rather than relying only on run counts.
@@ -358,7 +393,7 @@ The original expressiveness script was incomplete: it did not execute WARMR Test
 3. **Timer resolution.** `/usr/bin/time -v` reports CPU at 0.01-second resolution.
 4. **Hypothesis-space differences.** WARMR uses explicit modes and bias declarations. Pattern Miner standalone uses explicit seeds, while integrated Pattern Miner searches a broader space.
 5. **Canonicalization issues.** Pattern Miner has a sort-before-alpha-normalization duplicate. WARMR has symmetry issues in 4-ary branching.
-6. **Unverified scaling.** The Large and Very-Large datasets were not benchmarked in this validation.
+6. **Scope of the initial runs.** Large and Very Large were not included in the initial baseline validation described in sections 1–21. Their separate extended benchmark results are reported in section 22.
 
 ## 18. How to interpret performance
 

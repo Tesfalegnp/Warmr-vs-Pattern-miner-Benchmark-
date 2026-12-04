@@ -18,6 +18,7 @@ This report compares two programs that discover relational patterns: WARMR and P
 - **Runtime depends on the workload.** Aligned depth-1 runs were faster for Pattern Miner on the tested Medium-to-Very-Large datasets. In the depth-2 Large and Very Large probes, Pattern Miner was slower, in part because its connected joins can produce many matching assignments around highly connected people.
 - **The depth-2 results need extra context.** WARMR reports patterns from all searched levels up to depth 2; Pattern Miner `main` reports only patterns at the requested maximum size. Their depth-2 output counts therefore do not include the same levels.
 - **The larger datasets are covered below.** Sections 1–21 report the initial validation and related analysis. Section 22 reports the extended Large and Very Large benchmark runs.
+- **Correctness is verified within tested configurations, not universally proved.** Every checked emitted support matched an independent evaluator, and aligned depth-1 pattern sets matched exactly. Different biases, seeds, depth-output rules, and support definitions explain the non-identical comparisons. See the [focused correctness and pattern-set comparison](ALGORITHM_CORRECTNESS_COMPARISON.md).
 
 ### Quick Definitions
 

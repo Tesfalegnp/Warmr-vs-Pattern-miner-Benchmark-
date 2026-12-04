@@ -12,6 +12,8 @@ It measures runtime and memory, compares the patterns each system finds, and ind
 - **The systems count support differently.** WARMR counts distinct key entities that match at least once. Pattern Miner counts all complete variable assignments that match. An independently implemented evaluator checked the reported values, with zero mismatches.
 - **Pattern Miner has a specific runtime requirement and output behavior.** The tested `main` branch requires a MORK build with the `count-fast` sink. A run reports patterns at the requested maximum size, not all sizes up to it.
 
+For the detailed correctness verdict, including what was verified and why some pattern sets differ, see [Algorithm Correctness and Pattern-Set Comparison](docs/ALGORITHM_CORRECTNESS_COMPARISON.md).
+
 ## How to Read This Page
 
 The results table below gives representative measurements; the linked report contains individual repetitions, detailed comparisons, validation methods, and limitations. `d` means pattern depth (the number of relations in a pattern), and `s` means minimum support. `J` is the Jaccard similarity between two pattern sets: `1.000` means the sets match exactly; `0` means they have no patterns in common.

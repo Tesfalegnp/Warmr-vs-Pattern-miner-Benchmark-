@@ -11,6 +11,8 @@
 
 This report compares two programs that discover relational patterns: WARMR and Pattern Miner MM2. It first describes the original validation runs, then adds a separate set of tests for the larger 5,000- and 10,000-fact datasets. The results are specific to the tested versions, machine, and configurations; they are not a universal ranking of the two systems.
 
+For a quick, plain-language tour of all six benchmark charts, see the [visual benchmark guide](validated_benchmark.md).
+
 ### Main Takeaways
 
 - **The baseline pattern counts are not always a fair comparison.** Some Pattern Miner runs were given only three relational seeds, while WARMR was configured to search additional constant-based patterns. When the seed inputs are aligned, the depth-1 pattern sets match exactly on the Small, Medium, Large, and Very Large datasets.

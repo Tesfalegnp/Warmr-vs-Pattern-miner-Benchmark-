@@ -161,28 +161,56 @@ For Pattern Miner `main`, the report shows both:
 
 ## 7. Performance results
 
-The following medians are from five repetitions on `main` branches. CPU time is quantized to 0.01 seconds, so `0.00 s` means a value below the timer resolution rather than no CPU activity.
+This section combines the independent and extended validation runs. The first table shows output and identity; the second shows performance. Repeated-run metrics are medians and observed min-max across five runs. Counts are raw/unique canonical patterns by actual size. WARMR reports all sizes up to its maximum depth; Pattern Miner standalone reports only the requested size. Aligned d=1 results are shown beside baseline results where recorded.
 
-| Configuration | System | Wall median | Wall range | CPU median | CPU range | RSS median | RSS range | Raw patterns | Unique patterns |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Parent, d=2, s=1 | WARMR | 141.19 ms | 129.17–1146.66 ms | 0.12 s | 0.12–0.14 s | 8,072 KB | 8,024–8,176 KB | 2 | 2 |
-| Parent, d=2, s=1 | Pattern Miner | 37.09 ms | 35.04–39.87 ms | 0.02 s | 0.02–0.02 s | 7,144 KB | 6,868–7,352 KB | 4 | 3 |
-| Ugly, d=1, s=1 | WARMR | 128.11 ms | 120.48–299.85 ms | 0.12 s | 0.11–0.12 s | 8,088 KB | 7,976–8,216 KB | 5 | 5 |
-| Ugly, d=1, s=1 | Pattern Miner | 18.05 ms | 17.40–30.01 ms | 0.00 s | 0.00–0.01 s | 6,852 KB | 6,772–7,088 KB | 5 | 5 |
-| Ugly, d=2, s=2 | WARMR | 145.12 ms | 139.93–156.89 ms | 0.13 s | 0.13–0.14 s | 8,088 KB | 8,040–8,192 KB | 14 | 14 |
-| Ugly, d=2, s=2 | Pattern Miner | 74.10 ms | 66.09–81.69 ms | 0.06 s | 0.05–0.07 s | 7,588 KB | 7,508–7,744 KB | 9 | 9 |
-| Ugly, d=3, s=2 | WARMR | 137.96 ms | 132.59–260.92 ms | 0.13 s | 0.12–0.14 s | 8,088 KB | 7,976–8,200 KB | 20 | 20 |
-| Ugly, d=3, s=2 | Pattern Miner | 151.85 ms | 143.05–168.12 ms | 0.14 s | 0.13–0.15 s | 8,124 KB | 8,004–8,236 KB | 6 | 6 |
-| Small, d=1, s=2 | WARMR | 137.18 ms | 124.19–152.99 ms | 0.13 s | 0.12–0.13 s | 8,040 KB | 7,976–8,088 KB | 13 | 13 |
-| Small, d=1, s=2 | Pattern Miner | 12.69 ms | 11.95–17.05 ms | 0.00 s | 0.00–0.00 s | 6,880 KB | 6,756–7,172 KB | 0 | 0 |
-| Small, d=2, s=2 | WARMR | 132.32 ms | 130.90–166.47 ms | 0.13 s | 0.12–0.14 s | 8,144 KB | 8,088–8,200 KB | 13 | 13 |
-| Small, d=2, s=2 | Pattern Miner | 15.54 ms | 12.32–17.29 ms | 0.00 s | 0.00–0.00 s | 7,044 KB | 6,772–7,072 KB | 0 | 0 |
-| Medium, d=1, s=5 | WARMR | 170.96 ms | 164.31–367.56 ms | 0.17 s | 0.17–0.20 s | 8,008 KB | 7,996–8,096 KB | 28 | 28 |
-| Medium, d=1, s=5 | Pattern Miner | 19.49 ms | 18.00–23.46 ms | 0.00 s | 0.00–0.01 s | 6,960 KB | 6,852–7,108 KB | 3 | 3 |
+**Pattern Output and Identity**
 
-All seven configurations were deterministic across all five repetitions.
+| Dataset (facts / keys) | Depth, min support, mode | Generated patterns by actual size (raw / unique) | Pattern-set comparison | Maximum emitted-pattern support by size |
+|---|---|---|---|---|
+| Parent (5 / 7) | d2, s1 | W: d1 1/1, d2 1/1; PM: d2 4/3 | Single: PARTIALLY SAME, J=0.250, common/W-only/PM-only=1/1/2; cumulative: PARTIALLY SAME, J=0.500, 2/0/2 | W keys: d1 4, d2 2; PM valuations: d2 7 |
+| Ugly-sodaDrinker (60 / 20) | d1, s1 | W: d1 5/5; PM: d1 5/5 | SAME, J=1.000 (5/5) | W keys: d1 20; PM valuations: d1 20 |
+| Ugly-sodaDrinker (60 / 20) | d2, s2 | W: d1 5/5, d2 9/9; PM: d2 9/9 | Single: PARTIALLY SAME, J=0.643, 9/5/0; cumulative: SAME, J=1.000, 14/0/0 | W keys: d1 20, d2 10; PM valuations: d2 10 |
+| Ugly-sodaDrinker (60 / 20) | d3, s2 | W: d1 5/5, d2 9/9, d3 6/6; PM: d3 6/6 | Single: PARTIALLY SAME, J=0.300, 6/14/0; cumulative: SAME, J=1.000, 20/0/0 | W keys: d1 20, d2 10, d3 5; PM valuations: d3 5 |
+| Small (100 / 30) | d1, s2; baseline and aligned | W: d1 13/13; PM baseline: d1 0/0; PM aligned: d1 13/13 | Baseline: WARMR ONLY, J=0, 0/13/0; aligned: SAME, J=1.000, 13/0/0 | W keys: d1 12; PM aligned valuations: d1 12; baseline emitted none |
+| Small (100 / 30) | d2, s2, baseline | W: d1 13/13, d2 0/0; PM: d2 0/0 | Single and cumulative: WARMR ONLY, J=0, 0/13/0 | W keys: d1 12; neither miner emitted size-2 patterns |
+| Medium (1,000 / 150) | d1, s5; baseline and aligned | W: d1 28/28; PM baseline: d1 3/3; PM aligned: d1 28/28 | Baseline: PARTIALLY SAME, J=0.107, 3/25/0; aligned: SAME, J=1.000, 28/0/0 | W keys: d1 94; PM valuations: d1 198 (baseline and aligned) |
+| Large (5,000 / 400) | d1, s5; baseline and aligned | W: d1 57/57; PM baseline: d1 3/3; PM aligned: d1 57/57 | Baseline: PARTIALLY SAME, J=0.053, 3/54/0; aligned: SAME, J=1.000, 57/0/0 | W keys: d1 392; PM valuations: d1 1,604 (baseline and aligned) |
+| Large (5,000 / 400) | d2, s5, depth-2 probe | W: d1 57/57, d2 9/9; PM: d2 35/32 | PARTIALLY SAME, J=0.101, 9/57/23 | W keys: d1 392, d2 392; PM valuations: d2 44,076 |
+| Very Large (10,000 / 800) | d1, s5; baseline and aligned | W: d1 104/104; PM baseline: d1 3/3; PM aligned: d1 104/104 | Baseline: PARTIALLY SAME, J=0.029, 3/101/0; aligned: SAME, J=1.000, 104/0/0 | W keys: d1 779; PM valuations: d1 3,148 (baseline and aligned) |
+| Very Large (10,000 / 800) | d2, s5, depth-2 probe | W: d1 104/104, d2 9/9; PM: d2 30/27 | PARTIALLY SAME, J=0.069, 9/104/18 | W keys: d1 779, d2 779; PM valuations: d2 158,924 |
 
-A sanity check using `/home/hope/.local/bin/mork` showed that WARMR produces the same 2 Parent and 20 Ugly depth-3 patterns, with median wall times of 127.22 ms and 151.44 ms respectively. This confirms that WARMR was not affected by the host-MORK incompatibility.
+**Runtime and Peak Memory**
+
+| Dataset (facts) | Depth and mode | WARMR wall ms, median (min-max) | Pattern Miner wall ms, median (min-max) | WARMR RSS KiB, median (min-max) | Pattern Miner RSS KiB, median (min-max) |
+|---|---|---:|---:|---:|---:|
+| Parent (5) | d2, s1 | 141.19 (129.17-1,146.66) | 37.09 (35.04-39.87) | 8,072 (8,024-8,176) | 7,144 (6,868-7,352) |
+| Ugly-sodaDrinker (60) | d1, s1 | 128.11 (120.48-299.85) | 18.05 (17.40-30.01) | 8,088 (7,976-8,216) | 6,852 (6,772-7,088) |
+| Ugly-sodaDrinker (60) | d2, s2 | 145.12 (139.93-156.89) | 74.10 (66.09-81.69) | 8,088 (8,040-8,192) | 7,588 (7,508-7,744) |
+| Ugly-sodaDrinker (60) | d3, s2 | 137.96 (132.59-260.92) | 151.85 (143.05-168.12) | 8,088 (7,976-8,200) | 8,124 (8,004-8,236) |
+| Small (100) | d1, s2 | 137.18 (124.19-152.99) | Baseline 12.69 (11.95-17.05); aligned timing not recorded | 8,040 (7,976-8,088) | Baseline 6,880 (6,756-7,172); aligned RSS not recorded |
+| Small (100) | d2, s2, baseline | 132.32 (130.90-166.47) | 15.54 (12.32-17.29) | 8,144 (8,088-8,200) | 7,044 (6,772-7,072) |
+| Medium (1,000) | d1, s5 | 170.96 (164.31-367.56) | Baseline 19.49 (18.00-23.46); aligned 48.03 ms (one timing, no range) | 8,008 (7,996-8,096) | Baseline 6,960 (6,852-7,108); aligned RSS not recorded |
+| Large (5,000) | d1, s5 | 359.21 (357.09-863.02) | Baseline 29.35 (28.17-116.96); aligned 100.12 (92.58-108.60) | 8,136 (8,096-8,136) | Baseline 7,632 (7,556-7,680); aligned 7,752 (7,656-7,808) |
+| Large (5,000) | d2, s5, depth-2 probe | 714.91 (696.74-779.35) | 2,395.26 (2,315.36-2,551.73) | 8,124 (8,088-8,244) | 8,056 (7,944-8,088) |
+| Very Large (10,000) | d1, s5 | 703.30 (689.74-771.16) | Baseline 42.75 (40.23-49.42); aligned 186.81 (173.78-199.16) | 10,052 (10,028-10,052) | Baseline 8,268 (8,132-8,356); aligned 8,388 (8,240-8,460) |
+| Very Large (10,000) | d2, s5, depth-2 probe | 1,460.38 (1,396.11-1,519.96) | 7,693.49 (7,353.28-8,108.40) | 10,168 (9,384-10,208) | 8,460 (8,368-8,548) |
+
+`W` means WARMR and `PM` means Pattern Miner MM2. In the support column, WARMR counts distinct keys while Pattern Miner counts satisfying valuations; these are different units. The reported support maximum is the largest support attached to an emitted pattern at that size, not the total number of candidate evaluations or total work. The raw artifacts do not record a run-wide candidate/evaluation counter. Missing values are marked not recorded, never inferred. Dataset keys are 7 Parent individuals, 20 Ugly people, and 30/150/400/800 keys for Small/Medium/Large/Very Large.
+
+Source files: [baseline run summary](../results/independent-validation/baseline_runs_summary.csv), [extended run summary](../results/extended-validation/extended_runs_summary.csv), [pattern comparison summary](../results/extended-validation/unified_pattern_comparison.csv), and [controlled aligned results](../results/independent-validation/controlled_experiments/controlled_results.json). In the depth-1 aligned comparisons, the WARMR timing/RSS is the same baseline run, not an additional execution.
+
+Recorded maximum depths are Parent d2, Ugly-sodaDrinker d3, Small d2, Medium d1, Large d2, and Very Large d2. No results are recorded for Parent d3+, Small d3+, Medium d2+, or Large/Very Large d3+; these missing runs are not represented as zero-pattern results.
+
+**Why the gaps appear**
+
+- **Candidate scope explains the depth-1 baseline gaps.** WARMR receives its full bias, while baseline Pattern Miner receives only three relational seeds on Small through Very Large. Aligned depth-1 seeds recover exact pattern identity where recorded. Baseline Pattern Miner’s lower runtime therefore does not represent equal output work.
+- **Depth outputs differ.** WARMR emits patterns at all sizes up to its maximum depth; standalone Pattern Miner emits only patterns at the requested size. That is why the table gives counts by actual size and why cumulative comparisons are listed separately for Parent and Ugly.
+- **The depth-2 valuation spikes match broad joins.** Pattern Miner reports up to 44,076 valuations for a Large fan-out pattern and 158,924 for a Very Large one. The latter is the `Friend` star around the high-degree `person_0000` hub, not a run-wide evaluation total. WARMR's support is distinct key entities with an existential witness, so its support values are not directly comparable to those valuation counts.
+- **Runtime separates sharply on the measured depth-2 probes.** Pattern Miner is 3.35x slower than WARMR on Large and 5.27x slower on Very Large by median wall time. These probes also search different candidate spaces: Pattern Miner checks connected joins; WARMR checks nine directed Level-2 chains. This scope difference, plus full join-match enumeration, explains the observed direction without claiming a universal ranking.
+- **Peak memory does not track the largest support value.** The measured depth-2 RSS is similar on Large and lower for Pattern Miner on Very Large despite its larger valuation count. RSS records process peak memory, not the number of matches visited; the benchmark does not include memory profiling that would attribute this difference to a specific internal structure.
+- **Aligned depth-1 timing favors Pattern Miner in the larger measured cases.** On Large, the aligned medians are 100.12 ms vs. 359.21 ms; on Very Large, 186.81 ms vs. 703.30 ms. The Medium aligned value is one stored timing without a range, and Small has no aligned timing/RSS record, so those are not presented as repeated-run comparisons.
+
+The seven original baseline configurations were deterministic across five repetitions. A host-MORK sanity check also returned the same WARMR pattern counts for Parent and Ugly d3; see the environment and compatibility notes above.
 
 ## 8. Pattern identity results
 
@@ -219,20 +247,7 @@ For the cumulative comparisons, Jaccard similarity is 1.000 at depths 1, 2, and 
 
 ## 9. Set comparison summary
 
-The first row for depths above 1 is the single Pattern Miner `main` run. The cumulative row unions depths 1 through the target depth.
-
-| Configuration | WARMR unique | Pattern Miner unique | Common | WARMR only | PM only | Jaccard | Internal duplicate |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Parent d=2, single run | 2 | 3 (4 raw) | 1 | 1 | 2 | 0.250 = 1/4 | 1 chain duplicate |
-| Parent d=2, cumulative | 2 | 4 (5 raw) | 2 | 0 | 2 | 0.500 = 2/4 | 1 chain duplicate |
-| Ugly d=1 | 5 | 5 (5 raw) | 5 | 0 | 0 | 1.000 = 5/5 | None |
-| Ugly d=2, single run | 14 | 9 (9 raw) | 9 | 5 | 0 | 0.643 = 9/14 | None |
-| Ugly d=2, cumulative | 14 | 14 (14 raw) | 14 | 0 | 0 | 1.000 = 14/14 | None |
-| Ugly d=3, single run | 20 | 6 (6 raw) | 6 | 14 | 0 | 0.300 = 6/20 | None |
-| Ugly d=3, cumulative | 20 | 20 (20 raw) | 20 | 0 | 0 | 1.000 = 20/20 | None |
-| Small d=1 | 13 | 0 (0 raw) | 0 | 13 | 0 | 0.000 = 0/13 | None |
-| Small d=2 | 13 | 0 (0 raw) | 0 | 13 | 0 | 0.000 = 0/13 | None |
-| Medium d=1 | 28 | 3 (3 raw) | 3 | 25 | 0 | 0.107 = 3/28 | None |
+The complete set comparison for every recorded dataset, depth, and mode is included in the Section 7 matrix. The following sections focus on pattern examples, support validation, and causes of differences rather than repeating summary counts.
 
 ## 10. Independent support validation
 
@@ -504,83 +519,29 @@ All runs exited with code `0`, `0` timeouts, `100%` output completeness (`all_co
 
 ### 22.2 Large Dataset Results (`5,000` Facts)
 
-- **`large_d1_s5` (Baseline-style):** WARMR completed in `359.21 ms` median (`8,136 KB` RSS) discovering `57` patterns (`3` relational + `54` constant-grounded). Pattern-miner-MM2 completed in `29.35 ms` median (`7,632 KB` RSS) discovering `3` patterns (`Friend`, `Parent`, `WorksWith`).
-- **`large_aligned_d1_s5` (Aligned `57` seeds):** Pattern-miner-MM2 completed in `100.12 ms` median (`7,752 KB` RSS) discovering all `57` patterns (`J = 1.0000`, `SAME`).
-- **`large_d2_s5` (Depth-2 probe):** WARMR completed in `714.91 ms` median (`8,124 KB` RSS) discovering `66` patterns (`57` Level-1 + `9` Level-2 chains). Pattern-miner-MM2 completed in `2,395.26 ms` median (`8,056 KB` RSS) discovering `35` raw (`32` unique) size-2 patterns, including `3` internal isomorphic chain duplicates and `5` self-loop conjunctions anchored on `(Friend person_0000 person_0000)`.
+The consolidated Section 7 matrix contains the measured counts, comparison results, runtime, and RSS for Large d1 baseline/aligned runs and the d2 probe. Pattern structure and self-loop details remain in Sections 22.8-22.11.
 
 ### 22.3 Very Large Dataset Results (`10,000` Facts)
 
-- **`very_large_d1_s5` (Baseline-style):** WARMR completed in `703.30 ms` median (`10,052 KB` RSS) discovering `104` patterns (`3` relational + `101` constant-grounded). Pattern-miner-MM2 completed in `42.75 ms` median (`8,268 KB` RSS) discovering `3` patterns (`Friend`, `Parent`, `WorksWith`).
-- **`very_large_aligned_d1_s5` (Aligned `104` seeds):** Pattern-miner-MM2 completed in `186.81 ms` median (`8,388 KB` RSS) discovering all `104` patterns (`J = 1.0000`, `SAME`).
-- **`very_large_d2_s5` (Depth-2 probe):** WARMR completed in `1,460.38 ms` median (`10,168 KB` RSS) discovering `113` patterns (`104` Level-1 + `9` Level-2 chains). Pattern-miner-MM2 completed in `7,693.49 ms` median (`8,460 KB` RSS) discovering `30` raw (`27` unique) size-2 patterns, including `3` internal isomorphic chain duplicates (and `0` self-loop conjunctions because `very_large.metta` contains no self-loops).
+The consolidated Section 7 matrix contains the measured counts, comparison results, runtime, and RSS for Very Large d1 baseline/aligned runs and the d2 probe. The high-support d2 fan-out example is discussed below with its exact reported valuation count.
 
-### 22.4 Wall-Clock and CPU-Time Comparison (Individual + Aggregated Runs)
+### 22.4 Wall-Clock and CPU-Time Method
 
 **Methodology:** Wall-clock time was measured via Python `time.perf_counter()` around each end-to-end `/usr/bin/time -v` invocation (including shell wrapper, MORK startup, `.metta` parsing, mining, and stdout dump). CPU time (`user + sys`) and peak RSS were parsed from `/usr/bin/time -v` (`0.01 s` timer quantization).
 
-| Configuration | System | Individual Wall Times (ms) | Median Wall (ms) | Min–Max Wall (ms) | Median CPU (s) | Individual CPU Times (s) | Exit Status / Complete |
-|---|---|---|---:|---:|---:|---|---|
-| `large_d1_s5` | WARMR | `686.30, 359.21, 357.09, 358.73, 863.02` | `359.21` | `357.09–863.02` | `0.36` | `0.39, 0.36, 0.36, 0.35, 0.40` | `0` (`5/5` complete) |
-| `large_d1_s5` | Pattern-miner-mm2 | `116.96, 29.35, 28.17, 29.10, 31.27` | `29.35` | `28.17–116.96` | `0.01` | `0.02, 0.02, 0.01, 0.01, 0.01` | `0` (`5/5` complete) |
-| `large_aligned_d1_s5` | Pattern-miner-mm2 (`57` seeds) | `108.60, 100.12, 99.96, 102.52, 92.58` | `100.12` | `92.58–108.60` | `0.09` | `0.09, 0.09, 0.09, 0.09, 0.08` | `0` (`5/5` complete) |
-| `large_d2_s5` | WARMR | `719.21, 779.35, 696.74, 714.91, 712.03` | `714.91` | `696.74–779.35` | `0.72` | `0.72, 0.76, 0.70, 0.72, 0.71` | `0` (`5/5` complete) |
-| `large_d2_s5` | Pattern-miner-mm2 | `2419.10, 2551.73, 2395.26, 2335.19, 2315.36` | `2395.26` | `2315.36–2551.73` | `2.38` | `2.38, 2.51, 2.38, 2.32, 2.28` | `0` (`5/5` complete) |
-| `very_large_d1_s5` | WARMR | `703.30, 734.49, 692.44, 689.74, 771.16` | `703.30` | `689.74–771.16` | `0.72` | `0.72, 0.74, 0.72, 0.70, 0.77` | `0` (`5/5` complete) |
-| `very_large_d1_s5` | Pattern-miner-mm2 | `49.20, 42.75, 41.95, 40.23, 49.42` | `42.75` | `40.23–49.42` | `0.03` | `0.03, 0.03, 0.02, 0.02, 0.04` | `0` (`5/5` complete) |
-| `very_large_aligned_d1_s5` | Pattern-miner-mm2 (`104` seeds) | `199.16, 185.71, 187.84, 186.81, 173.78` | `186.81` | `173.78–199.16` | `0.17` | `0.17, 0.16, 0.17, 0.17, 0.16` | `0` (`5/5` complete) |
-| `very_large_d2_s5` | WARMR | `1478.14, 1519.96, 1420.79, 1460.38, 1396.11` | `1460.38` | `1396.11–1519.96` | `1.47` | `1.47, 1.51, 1.44, 1.48, 1.42` | `0` (`5/5` complete) |
-| `very_large_d2_s5` | Pattern-miner-mm2 | `7693.49, 7655.16, 8108.40, 7759.07, 7353.28` | `7693.49` | `7353.28–8108.40` | `7.63` | `7.61, 7.63, 7.92, 7.74, 7.33` | `0` (`5/5` complete) |
+The Section 7 matrix reports the median and observed min-max for each repeated-run configuration. Full individual repetition records remain in [`extended_runs_summary.json`](../results/extended-validation/extended_runs_summary.json) and [`raw_runs/`](../results/extended-validation/raw_runs/).
 
-### 22.5 Memory / RSS Comparison
+### 22.5 Memory / RSS Method
 
-| Configuration | System | Median Peak RSS (KB) | Min–Max Peak RSS (KB) | Individual Peak RSS (KB) |
-|---|---|---:|---:|---|
-| `large_d1_s5` | WARMR | `8,136` | `8,096–8,136` | `8136, 8096, 8136, 8120, 8136` |
-| `large_d1_s5` | Pattern-miner-mm2 | `7,632` | `7,556–7,680` | `7556, 7680, 7624, 7632, 7676` |
-| `large_aligned_d1_s5` | Pattern-miner-mm2 | `7,752` | `7,656–7,808` | `7752, 7664, 7808, 7656, 7784` |
-| `large_d2_s5` | WARMR | `8,124` | `8,088–8,244` | `8244, 8136, 8124, 8096, 8088` |
-| `large_d2_s5` | Pattern-miner-mm2 | `8,056` | `7,944–8,088` | `8088, 8024, 8088, 8056, 7944` |
-| `very_large_d1_s5` | WARMR | `10,052` | `10,028–10,052` | `10028, 10052, 10052, 10036, 10052` |
-| `very_large_d1_s5` | Pattern-miner-mm2 | `8,268` | `8,132–8,356` | `8268, 8132, 8356, 8248, 8352` |
-| `very_large_aligned_d1_s5` | Pattern-miner-mm2 | `8,388` | `8,240–8,460` | `8420, 8460, 8240, 8388, 8360` |
-| `very_large_d2_s5` | WARMR | `10,168` | `9,384–10,208` | `10208, 9384, 9896, 10168, 10172` |
-| `very_large_d2_s5` | Pattern-miner-mm2 | `8,460` | `8,368–8,548` | `8456, 8516, 8460, 8548, 8368` |
-
-Both implementations stay below `10.5 MB` peak RSS even on `10,000` facts.
+Peak resident set size was collected from `/usr/bin/time -v`. The Section 7 matrix reports median and observed min-max in KiB; the individual measurements are retained in the extended raw-run artifacts.
 
 ### 22.6 Number of Discovered Patterns and Support Validation
 
-Every single discovered pattern across all `6` extended runs was independently validated against `large.metta` and `very_large.metta` (`0` mismatches: `W_bad = 0`, `PM_bad = 0`):
-
-- **`large_d1_s5`:** WARMR `57` (`57/57` valid); PM baseline `3` (`3/3` valid); PM aligned `57` (`57/57` valid).
-- **`large_d2_s5`:** WARMR `66` (`66/66` valid); PM `35` raw / `32` unique (`35/35` valid, `3` chain duplicates).
-- **`very_large_d1_s5`:** WARMR `104` (`104/104` valid); PM baseline `3` (`3/3` valid); PM aligned `104` (`104/104` valid).
-- **`very_large_d2_s5`:** WARMR `113` (`113/113` valid); PM `30` raw / `27` unique (`30/30` valid, `3` chain duplicates).
+Every discovered pattern across the six extended configurations was independently checked against the Large and Very Large datasets. The validator reported no support mismatches (`W_bad = 0`, `PM_bad = 0`); the measured pattern totals and raw/unique counts are in Section 7.
 
 ### 22.7 Unified Benchmark Comparison with Discovered Pattern Comparison Column
 
-Combines all earlier configurations ([`results/independent-validation/`](../results/independent-validation/)) and the new Large / Very Large runs ([`results/extended-validation/unified_pattern_comparison.csv`](../results/extended-validation/unified_pattern_comparison.csv)):
-
-| Configuration | Scope / Mode | WARMR Unique (Raw) | PM Unique (Raw) | Common | WARMR Only | PM Only | Jaccard | Discovered Pattern Comparison |
-|---|---|---:|---:|---:|---:|---:|---:|---|
-| `parent_5facts_d2` | Existing (`main` single run) | 2 (2) | 3 (4) | 1 | 1 | 2 | `0.2500` | **PARTIALLY SAME** |
-| `parent_5facts_d2` | Existing (`main` cumulative `d=1..2`) | 2 (2) | 4 (5) | 2 | 0 | 2 | `0.5000` | **PARTIALLY SAME** |
-| `ugly_d1_s1` | Existing (`main` single run) | 5 (5) | 5 (5) | 5 | 0 | 0 | `1.0000` | **SAME** |
-| `ugly_d2_s2` | Existing (`main` single run) | 14 (14) | 9 (9) | 9 | 5 | 0 | `0.6429` | **PARTIALLY SAME** |
-| `ugly_d2_s2` | Existing (`main` cumulative `d=1..2`) | 14 (14) | 14 (14) | 14 | 0 | 0 | `1.0000` | **SAME** |
-| `ugly_d3_s2` | Existing (`main` single run) | 20 (20) | 6 (6) | 6 | 14 | 0 | `0.3000` | **PARTIALLY SAME** |
-| `ugly_d3_s2` | Existing (`main` cumulative `d=1..3`) | 20 (20) | 20 (20) | 20 | 0 | 0 | `1.0000` | **SAME** |
-| `small_d1_s2` | Existing baseline | 13 (13) | 0 (0) | 0 | 13 | 0 | `0.0000` | **WARMR ONLY** |
-| `small_d2_s2` | Existing baseline (single & cumulative) | 13 (13) | 0 (0) | 0 | 13 | 0 | `0.0000` | **WARMR ONLY** |
-| `small_aligned_d1_s2` | Controlled aligned (`14` seeds) | 13 (13) | 13 (13) | 13 | 0 | 0 | `1.0000` | **SAME** |
-| `medium_d1_s5` | Existing baseline | 28 (28) | 3 (3) | 3 | 25 | 0 | `0.1071` | **PARTIALLY SAME** |
-| `medium_aligned_d1_s5` | Controlled aligned (`28` seeds) | 28 (28) | 28 (28) | 28 | 0 | 0 | `1.0000` | **SAME** |
-| `large_d1_s5` | Extended baseline (`5,000` facts) | 57 (57) | 3 (3) | 3 | 54 | 0 | `0.0526` | **PARTIALLY SAME** |
-| `large_aligned_d1_s5` | Extended aligned (`57` seeds) | 57 (57) | 57 (57) | 57 | 0 | 0 | `1.0000` | **SAME** |
-| `large_d2_s5` | Extended depth-2 probe (`5,000` facts) | 66 (66) | 32 (35) | 9 | 57 | 23 | `0.1011` | **PARTIALLY SAME** |
-| `very_large_d1_s5` | Extended baseline (`10,000` facts) | 104 (104) | 3 (3) | 3 | 101 | 0 | `0.0288` | **PARTIALLY SAME** |
-| `very_large_aligned_d1_s5` | Extended aligned (`104` seeds) | 104 (104) | 104 (104) | 104 | 0 | 0 | `1.0000` | **SAME** |
-| `very_large_d2_s5` | Extended depth-2 probe (`10,000` facts) | 113 (113) | 27 (30) | 9 | 104 | 18 | `0.0687` | **PARTIALLY SAME** |
+The complete comparison matrix, including aligned and baseline modes, is now consolidated in Section 7. The source CSV and JSON remain available in [`results/extended-validation/`](../results/extended-validation/).
 
 ### 22.8 Actual WARMR Output Examples (Large and Very Large)
 
@@ -703,14 +664,7 @@ Complete aligned Very Large `d=1` output (`104` patterns): [`very_large_aligned_
 
 ### 22.12 Computation Cost Interpretation
 
-- **Depth-1 Linear Scaling `[Measured]`:** Moving from Medium (`1,000` facts) -> Large (`5,000` facts) -> Very Large (`10,000` facts) at `d=1, s=5`:
-  - **WARMR:** `170.96 ms` -> `359.21 ms` (`2.10x`) -> `703.30 ms` (`1.96x`), tracking the ~2x increase in facts and constant slots (`28` -> `57` -> `104` patterns).
-  - **Pattern Miner baseline (`3` seeds):** `19.49 ms` -> `29.35 ms` -> `42.75 ms`.
-  - **Pattern Miner aligned (`28` -> `57` -> `104` seeds):** `48.03 ms` -> `100.12 ms` -> `186.81 ms`—roughly `3.6x–3.8x` faster than WARMR end-to-end at `d=1` on equal pattern sets.
-- **Depth-2 Crossover and Hub Join Blowup `[Measured]` `[Interpretation]`:** At `d=2`, the ranking reverses sharply:
-  - **WARMR:** `714.91 ms` (`large_d2_s5`) -> `1,460.38 ms` (`very_large_d2_s5`).
-  - **Pattern Miner (`3` seeds only):** `2,395.26 ms` (`large_d2_s5`, `3.35x` slower than WARMR) -> `7,693.49 ms` (`very_large_d2_s5`, **`5.27x` slower than WARMR**).
-  - *Interpretation:* Pattern Miner evaluates `35` (`30`) unconstrained connected size-2 joins and enumerates up to `158,924` valuations around the `person_0000` `Friend` hub (`count-fast` still traverses every join match), whereas WARMR restricts Level 2 to `9` directed chains and checks existential key witnesses.
+Performance gaps and their measured limits are discussed immediately after the consolidated Section 7 matrix. The raw output examples and candidate-space differences are detailed in Sections 22.8-22.11.
 
 ### 22.13 Limitations and Possible Sources of Unfairness
 
@@ -722,10 +676,10 @@ Complete aligned Very Large `d=1` output (`104` patterns): [`very_large_aligned_
 
 ### 22.14 Overall Findings from Small Through Very Large Datasets (`100` to `10,000` Facts)
 
-1. **Both miners run reliably up to `10,000` facts:** Every Small, Medium, Large, and Very Large configuration completed with `0` crashes, `0` timeouts, `100%` determinism across 5 repetitions, and `< 10.5 MB` peak RSS.
-2. **Pattern parity depends on configuration alignment, not dataset size:** Whenever Pattern Miner standalone is given aligned `d=1` seeds matching WARMR's `*_bias.metta`, both systems achieve **exact `SAME` (`J = 1.0000`)** across Small (`13/13`), Medium (`28/28`), Large (`57/57`), and Very Large (`104/104`).
-3. **Scaling regimes invert between depth 1 and depth 2:** At `d=1`, aligned Pattern Miner is `3.6x–3.8x` faster end-to-end than WARMR (`186.81 ms` vs. `703.30 ms` on `10,000` facts). At `d=2` on dense hub graphs, Pattern Miner becomes **`3.35x` (`5,000` facts) to `5.27x` (`10,000` facts) slower** than WARMR even with only `3` seeds (`7.69 s` vs. `1.46 s`), because unconstrained star/fan-out joins explode quadratically around high-degree nodes.
-4. **Structural bugs persist at scale:** Pattern Miner's `sort-atom`-before-$\alpha$-renaming produces the same `3` internal chain duplicates at `d=2` on both Large and Very Large, and WARMR's hardcoded `attribute` constant check blocks Level-2 attribute combinations across all four synthetic sizes.
+1. **Both miners completed the recorded configurations through 10,000 facts.** Repetition counts, completeness, and peak RSS are available in the raw summaries.
+2. **Depth-1 pattern parity depends on aligned candidate seeds.** Exact identity is observed for the saved aligned runs; baseline mismatches reflect different input candidates.
+3. **Depth-2 runtime increases more sharply for Pattern Miner on the two recorded large-graph probes.** The measured ratios and candidate-space context are consolidated in Section 7.
+4. **Known implementation limitations remain.** See Section 22.13 for the depth-2 bias and pattern canonicalization caveats.
 
 ### 22.15 Extended Validation Artifacts (`results/extended-validation/`)
 

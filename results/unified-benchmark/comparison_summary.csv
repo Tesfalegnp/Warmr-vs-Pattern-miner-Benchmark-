@@ -33,31 +33,31 @@ small__aligned__d4_s2,exact_depth,small,Small,100,aligned,4,2,Completed,Complete
 small__aligned__d4_s2,cumulative,small,Small,100,aligned,4,2,Completed,Completed,13,13,71,71,0,13,0,58,71,0.18309859154929578,PARTIALLY SAME,warmr_hardcoded_attribute_type
 medium__baseline__d1_s5,exact_depth,medium,Medium,1000,baseline,1,5,Completed,Completed,28,28,3,3,0,3,25,0,28,0.10714285714285714,PARTIALLY SAME,seed_vs_bias_asymmetry
 medium__baseline__d1_s5,cumulative,medium,Medium,1000,baseline,1,5,Completed,Completed,28,28,3,3,0,3,25,0,28,0.10714285714285714,PARTIALLY SAME,seed_vs_bias_asymmetry
-medium__baseline__d2_s5,exact_depth,medium,Medium,1000,baseline,2,5,Completed,Completed,9,9,26,23,3,9,0,14,23,0.391304347826087,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
-medium__baseline__d2_s5,cumulative,medium,Medium,1000,baseline,2,5,Completed,Completed,37,37,29,26,3,12,25,14,51,0.23529411764705882,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
-medium__baseline__d3_s5,exact_depth,medium,Medium,1000,baseline,3,5,Completed,Completed,27,27,313,184,129,27,0,157,184,0.14673913043478262,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
-medium__baseline__d3_s5,cumulative,medium,Medium,1000,baseline,3,5,Completed,Completed,64,64,342,210,132,39,25,171,235,0.16595744680851063,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
+medium__baseline__d2_s5,exact_depth,medium,Medium,1000,baseline,2,5,Completed,Completed,9,9,26,23,3,9,0,14,23,0.391304347826087,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate
+medium__baseline__d2_s5,cumulative,medium,Medium,1000,baseline,2,5,Completed,Completed,37,37,29,26,3,12,25,14,51,0.23529411764705882,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate
+medium__baseline__d3_s5,exact_depth,medium,Medium,1000,baseline,3,5,Completed,Completed,27,27,313,184,129,27,0,157,184,0.14673913043478262,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate
+medium__baseline__d3_s5,cumulative,medium,Medium,1000,baseline,3,5,Completed,Completed,64,64,342,210,132,39,25,171,235,0.16595744680851063,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate
 medium__baseline__d4_s5,exact_depth,medium,Medium,1000,baseline,4,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 medium__baseline__d4_s5,cumulative,medium,Medium,1000,baseline,4,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 medium__aligned__d1_s5,exact_depth,medium,Medium,1000,aligned,1,5,Completed,Completed,28,28,28,28,0,28,0,0,28,1.0,SAME,aligned_equivalent_bias
 medium__aligned__d1_s5,cumulative,medium,Medium,1000,aligned,1,5,Completed,Completed,28,28,28,28,0,28,0,0,28,1.0,SAME,aligned_equivalent_bias
-medium__aligned__d2_s5,exact_depth,medium,Medium,1000,aligned,2,5,Completed,Completed,9,9,250,247,3,9,0,238,247,0.03643724696356275,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
+medium__aligned__d2_s5,exact_depth,medium,Medium,1000,aligned,2,5,Completed,Completed,9,9,250,247,3,9,0,238,247,0.03643724696356275,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate
 medium__aligned__d2_s5,cumulative,medium,Medium,1000,aligned,2,5,Completed,Completed,37,37,278,275,3,37,0,238,275,0.13454545454545455,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
-medium__aligned__d3_s5,exact_depth,medium,Medium,1000,aligned,3,5,Completed,Completed,27,27,3016,2445,571,27,0,2418,2445,0.011042944785276074,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
+medium__aligned__d3_s5,exact_depth,medium,Medium,1000,aligned,3,5,Completed,Completed,27,27,3016,2445,571,27,0,2418,2445,0.011042944785276074,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate
 medium__aligned__d3_s5,cumulative,medium,Medium,1000,aligned,3,5,Completed,Completed,64,64,3294,2720,574,64,0,2656,2720,0.023529411764705882,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
 medium__aligned__d4_s5,exact_depth,medium,Medium,1000,aligned,4,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 medium__aligned__d4_s5,cumulative,medium,Medium,1000,aligned,4,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 large__baseline__d1_s5,exact_depth,large,Large,5000,baseline,1,5,Completed,Completed,57,57,3,3,0,3,54,0,57,0.05263157894736842,PARTIALLY SAME,seed_vs_bias_asymmetry
 large__baseline__d1_s5,cumulative,large,Large,5000,baseline,1,5,Completed,Completed,57,57,3,3,0,3,54,0,57,0.05263157894736842,PARTIALLY SAME,seed_vs_bias_asymmetry
-large__baseline__d2_s5,exact_depth,large,Large,5000,baseline,2,5,Completed,Completed,9,9,35,32,3,9,0,23,32,0.28125,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
-large__baseline__d2_s5,cumulative,large,Large,5000,baseline,2,5,Completed,Completed,66,66,38,35,3,12,54,23,89,0.1348314606741573,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
+large__baseline__d2_s5,exact_depth,large,Large,5000,baseline,2,5,Completed,Completed,9,9,35,32,3,9,0,23,32,0.28125,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate
+large__baseline__d2_s5,cumulative,large,Large,5000,baseline,2,5,Completed,Completed,66,66,38,35,3,12,54,23,89,0.1348314606741573,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate
 large__baseline__d3_s5,exact_depth,large,Large,5000,baseline,3,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 large__baseline__d3_s5,cumulative,large,Large,5000,baseline,3,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 large__baseline__d4_s5,exact_depth,large,Large,5000,baseline,4,5,Timeout,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 large__baseline__d4_s5,cumulative,large,Large,5000,baseline,4,5,Timeout,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 large__aligned__d1_s5,exact_depth,large,Large,5000,aligned,1,5,Completed,Completed,57,57,57,57,0,57,0,0,57,1.0,SAME,aligned_equivalent_bias
 large__aligned__d1_s5,cumulative,large,Large,5000,aligned,1,5,Completed,Completed,57,57,57,57,0,57,0,0,57,1.0,SAME,aligned_equivalent_bias
-large__aligned__d2_s5,exact_depth,large,Large,5000,aligned,2,5,Completed,Completed,9,9,552,549,3,9,0,540,549,0.01639344262295082,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
+large__aligned__d2_s5,exact_depth,large,Large,5000,aligned,2,5,Completed,Completed,9,9,552,549,3,9,0,540,549,0.01639344262295082,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate
 large__aligned__d2_s5,cumulative,large,Large,5000,aligned,2,5,Completed,Completed,66,66,609,606,3,66,0,540,606,0.10891089108910891,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
 large__aligned__d3_s5,exact_depth,large,Large,5000,aligned,3,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 large__aligned__d3_s5,cumulative,large,Large,5000,aligned,3,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
@@ -65,15 +65,15 @@ large__aligned__d4_s5,exact_depth,large,Large,5000,aligned,4,5,Timeout,Timeout,,
 large__aligned__d4_s5,cumulative,large,Large,5000,aligned,4,5,Timeout,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 very_large__baseline__d1_s5,exact_depth,very_large,Very Large,10000,baseline,1,5,Completed,Completed,104,104,3,3,0,3,101,0,104,0.028846153846153848,PARTIALLY SAME,seed_vs_bias_asymmetry
 very_large__baseline__d1_s5,cumulative,very_large,Very Large,10000,baseline,1,5,Completed,Completed,104,104,3,3,0,3,101,0,104,0.028846153846153848,PARTIALLY SAME,seed_vs_bias_asymmetry
-very_large__baseline__d2_s5,exact_depth,very_large,Very Large,10000,baseline,2,5,Completed,Completed,9,9,30,27,3,9,0,18,27,0.3333333333333333,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
-very_large__baseline__d2_s5,cumulative,very_large,Very Large,10000,baseline,2,5,Completed,Completed,113,113,33,30,3,12,101,18,131,0.0916030534351145,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
+very_large__baseline__d2_s5,exact_depth,very_large,Very Large,10000,baseline,2,5,Completed,Completed,9,9,30,27,3,9,0,18,27,0.3333333333333333,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate
+very_large__baseline__d2_s5,cumulative,very_large,Very Large,10000,baseline,2,5,Completed,Completed,113,113,33,30,3,12,101,18,131,0.0916030534351145,PARTIALLY SAME,warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate
 very_large__baseline__d3_s5,exact_depth,very_large,Very Large,10000,baseline,3,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 very_large__baseline__d3_s5,cumulative,very_large,Very Large,10000,baseline,3,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 very_large__baseline__d4_s5,exact_depth,very_large,Very Large,10000,baseline,4,5,Timeout,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 very_large__baseline__d4_s5,cumulative,very_large,Very Large,10000,baseline,4,5,Timeout,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 very_large__aligned__d1_s5,exact_depth,very_large,Very Large,10000,aligned,1,5,Completed,Completed,104,104,104,104,0,104,0,0,104,1.0,SAME,aligned_equivalent_bias
 very_large__aligned__d1_s5,cumulative,very_large,Very Large,10000,aligned,1,5,Completed,Completed,104,104,104,104,0,104,0,0,104,1.0,SAME,aligned_equivalent_bias
-very_large__aligned__d2_s5,exact_depth,very_large,Very Large,10000,aligned,2,5,Completed,Completed,9,9,976,973,3,9,0,964,973,0.009249743062692703,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
+very_large__aligned__d2_s5,exact_depth,very_large,Very Large,10000,aligned,2,5,Completed,Completed,9,9,976,973,3,9,0,964,973,0.009249743062692703,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate
 very_large__aligned__d2_s5,cumulative,very_large,Very Large,10000,aligned,2,5,Completed,Completed,113,113,1080,1077,3,113,0,964,1077,0.10492107706592387,PARTIALLY SAME,warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate
 very_large__aligned__d3_s5,exact_depth,very_large,Very Large,10000,aligned,3,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout
 very_large__aligned__d3_s5,cumulative,very_large,Very Large,10000,aligned,3,5,Completed,Timeout,,,,,,,,,,,NOT COMPARABLE,execution_limit_or_timeout

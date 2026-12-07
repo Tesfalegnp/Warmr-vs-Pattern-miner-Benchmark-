@@ -268,18 +268,15 @@ def main() -> None:
         if ds.dataset_id == "base_parent":
             if depth == 1:
                 pass
-            if view == "single_depth" and depth >= 3:
+            if view == "exact_depth" and depth >= 3:
                 reasons.append("warmr_chain_only_vs_pm_branching")
-                notes.append(f"Longest directed chain in 5-fact parent KB is length 2, so WARMR finds 0 size-{depth} chains; PM expands fan-out/in-branch/reverse trees ({comp['pm_unique_count']} unique).")
+                notes.append(f"Longest directed chain in 5-fact parent KB is length 2, so WARMR finds 0 size-{depth} chains; PM expands fan-out, in-branch, reverse, and deeper tree structures ({comp['pm_unique_count']} unique).")
             elif depth >= 2:
                 reasons.append("warmr_chain_only_vs_pm_branching")
-                notes.append("WARMR (+ person)(- person) mode generates only directed chains; PM expands all connected slot pairings (fan-out, in-branch, reverse, and emits isomorphic duplicates).")
-            if view == "single_depth" and depth == 2:
-                reasons.append("level_output_semantics")
-                notes.append("WARMR cumulative output includes level-1 (parent 0 1) alongside level-2; PM MAX-SIZE=2 omits size-1.")
+                notes.append("Tested WARMR (+ person)(- person) refinement generates directed chains only; PM expands connected slot pairings (observed fan-out, in-branch, reverse, and isomorphic duplicates).")
 
         elif ds.dataset_id == "ugly_sodaDrinker":
-            if view == "single_depth" and depth >= 2:
+            if view == "exact_depth" and depth >= 2:
                 reasons.append("level_output_semantics")
                 notes.append(f"WARMR emits levels 1..{depth} cumulatively ({comp['warmr_unique_count']} total), whereas PM MAX-SIZE={depth} emits only size-{depth} ({comp['pm_unique_count']}); cumulative union matches exactly (J=1.000).")
 
@@ -298,12 +295,16 @@ def main() -> None:
                 else:
                     if mode == "aligned":
                         reasons.append("warmr_hardcoded_attribute_type")
-                        notes.append("WARMR fails to expand org/location/skill constants at depth>=2 due to hardcoded `(# attribute)` in search-loop.metta, whereas aligned PM expands both relational and constant conjunctions.")
+                        notes.append("WARMR search-loop.metta hardcodes (# attribute) in ref_l1_to_l2_ordered/l2_to_l3_ordered, so it expands 0 org/location/skill constant pairs at depth>=2, whereas aligned PM expands both relational and constant conjunctions.")
                     reasons.append("warmr_chain_only_vs_pm_branching")
-                    notes.append("WARMR refines binary relations strictly via linear chains; PM generates fan-out, in-branch, reverse cycles, and parallel edges (plus self-loop pairs on Large due to synthetic `(Friend person_0000 person_0000)`).")
-                    if view == "single_depth":
+                    self_loop_note = " Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta." if ds.dataset_id == "large" else ""
+                    notes.append(f"Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures.{self_loop_note}")
+                    if view == "exact_depth":
                         reasons.append("level_output_semantics")
-                        notes.append(f"WARMR emits levels 1..{depth}; PM emits only size={depth}.")
+                        notes.append(f"Compared at exact size={depth} (WARMR level-{depth} vs PM MAX-SIZE={depth}).")
+                    elif view == "cumulative" and mode == "baseline":
+                        reasons.append("seed_vs_bias_asymmetry")
+                        notes.append(f"Baseline PM also omits {comp['warmr_only_count']} level-1 constant patterns declared in WARMR bias.")
                     if comp["pm_duplicates_removed"] > 0:
                         reasons.append("pm_sort_before_alpha_duplicate")
                         notes.append(f"PM emitted {comp['pm_duplicates_removed']} isomorphic duplicate(s) due to sorting before alpha-normalization.")

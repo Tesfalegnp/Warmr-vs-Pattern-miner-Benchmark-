@@ -710,7 +710,7 @@
       "jaccard": 0.3333333333333333,
       "classification": "PARTIALLY SAME",
       "likely_cause": "warmr_chain_only_vs_pm_branching",
-      "verified_explanation": "WARMR (+ person)(- person) mode generates only directed chains; PM expands all connected slot pairings (fan-out, in-branch, reverse, and emits isomorphic duplicates)."
+      "verified_explanation": "Tested WARMR (+ person)(- person) refinement generates directed chains only; PM expands connected slot pairings (observed fan-out, in-branch, reverse, and isomorphic duplicates)."
     },
     {
       "pair_id": "base_parent__baseline__d2_s1",
@@ -735,7 +735,7 @@
       "jaccard": 0.5,
       "classification": "PARTIALLY SAME",
       "likely_cause": "warmr_chain_only_vs_pm_branching",
-      "verified_explanation": "WARMR (+ person)(- person) mode generates only directed chains; PM expands all connected slot pairings (fan-out, in-branch, reverse, and emits isomorphic duplicates)."
+      "verified_explanation": "Tested WARMR (+ person)(- person) refinement generates directed chains only; PM expands connected slot pairings (observed fan-out, in-branch, reverse, and isomorphic duplicates)."
     },
     {
       "pair_id": "base_parent__baseline__d3_s1",
@@ -760,7 +760,7 @@
       "jaccard": 0.0,
       "classification": "PATTERN-MINER-MM2 ONLY",
       "likely_cause": "warmr_chain_only_vs_pm_branching",
-      "verified_explanation": "WARMR (+ person)(- person) mode generates only directed chains; PM expands all connected slot pairings (fan-out, in-branch, reverse, and emits isomorphic duplicates)."
+      "verified_explanation": "Longest directed chain in 5-fact parent KB is length 2, so WARMR finds 0 size-3 chains; PM expands fan-out, in-branch, reverse, and deeper tree structures (6 unique)."
     },
     {
       "pair_id": "base_parent__baseline__d3_s1",
@@ -785,7 +785,7 @@
       "jaccard": 0.2,
       "classification": "PARTIALLY SAME",
       "likely_cause": "warmr_chain_only_vs_pm_branching",
-      "verified_explanation": "WARMR (+ person)(- person) mode generates only directed chains; PM expands all connected slot pairings (fan-out, in-branch, reverse, and emits isomorphic duplicates)."
+      "verified_explanation": "Tested WARMR (+ person)(- person) refinement generates directed chains only; PM expands connected slot pairings (observed fan-out, in-branch, reverse, and isomorphic duplicates)."
     },
     {
       "pair_id": "base_parent__baseline__d4_s1",
@@ -810,7 +810,7 @@
       "jaccard": 0.0,
       "classification": "PATTERN-MINER-MM2 ONLY",
       "likely_cause": "warmr_chain_only_vs_pm_branching",
-      "verified_explanation": "WARMR (+ person)(- person) mode generates only directed chains; PM expands all connected slot pairings (fan-out, in-branch, reverse, and emits isomorphic duplicates)."
+      "verified_explanation": "Longest directed chain in 5-fact parent KB is length 2, so WARMR finds 0 size-4 chains; PM expands fan-out, in-branch, reverse, and deeper tree structures (19 unique)."
     },
     {
       "pair_id": "base_parent__baseline__d4_s1",
@@ -835,7 +835,7 @@
       "jaccard": 0.06896551724137931,
       "classification": "PARTIALLY SAME",
       "likely_cause": "warmr_chain_only_vs_pm_branching",
-      "verified_explanation": "WARMR (+ person)(- person) mode generates only directed chains; PM expands all connected slot pairings (fan-out, in-branch, reverse, and emits isomorphic duplicates)."
+      "verified_explanation": "Tested WARMR (+ person)(- person) refinement generates directed chains only; PM expands connected slot pairings (observed fan-out, in-branch, reverse, and isomorphic duplicates)."
     }
   ]
 }

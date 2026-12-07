@@ -697,8 +697,8 @@
       "union": 32,
       "jaccard": 0.28125,
       "classification": "PARTIALLY SAME",
-      "likely_cause": "warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate",
-      "verified_explanation": "WARMR refines binary relations strictly via linear chains; PM generates fan-out, in-branch, reverse cycles, and parallel edges (plus self-loop pairs on Large due to synthetic `(Friend person_0000 person_0000)`). PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization."
+      "likely_cause": "warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate",
+      "verified_explanation": "Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta. Compared at exact size=2 (WARMR level-2 vs PM MAX-SIZE=2). PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization."
     },
     {
       "pair_id": "large__baseline__d2_s5",
@@ -722,8 +722,8 @@
       "union": 89,
       "jaccard": 0.1348314606741573,
       "classification": "PARTIALLY SAME",
-      "likely_cause": "warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate",
-      "verified_explanation": "WARMR refines binary relations strictly via linear chains; PM generates fan-out, in-branch, reverse cycles, and parallel edges (plus self-loop pairs on Large due to synthetic `(Friend person_0000 person_0000)`). PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization."
+      "likely_cause": "warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate",
+      "verified_explanation": "Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta. Baseline PM also omits 54 level-1 constant patterns declared in WARMR bias. PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization."
     },
     {
       "pair_id": "large__baseline__d3_s5",
@@ -897,8 +897,8 @@
       "union": 549,
       "jaccard": 0.01639344262295082,
       "classification": "PARTIALLY SAME",
-      "likely_cause": "warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate",
-      "verified_explanation": "WARMR fails to expand org/location/skill constants at depth>=2 due to hardcoded `(# attribute)` in search-loop.metta, whereas aligned PM expands both relational and constant conjunctions. WARMR refines binary relations strictly via linear chains; PM generates fan-out, in-branch, reverse cycles, and parallel edges (plus self-loop pairs on Large due to synthetic `(Friend person_0000 person_0000)`). PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization."
+      "likely_cause": "warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate",
+      "verified_explanation": "WARMR search-loop.metta hardcodes (# attribute) in ref_l1_to_l2_ordered/l2_to_l3_ordered, so it expands 0 org/location/skill constant pairs at depth>=2, whereas aligned PM expands both relational and constant conjunctions. Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta. Compared at exact size=2 (WARMR level-2 vs PM MAX-SIZE=2). PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization."
     },
     {
       "pair_id": "large__aligned__d2_s5",
@@ -923,7 +923,7 @@
       "jaccard": 0.10891089108910891,
       "classification": "PARTIALLY SAME",
       "likely_cause": "warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate",
-      "verified_explanation": "WARMR fails to expand org/location/skill constants at depth>=2 due to hardcoded `(# attribute)` in search-loop.metta, whereas aligned PM expands both relational and constant conjunctions. WARMR refines binary relations strictly via linear chains; PM generates fan-out, in-branch, reverse cycles, and parallel edges (plus self-loop pairs on Large due to synthetic `(Friend person_0000 person_0000)`). PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization."
+      "verified_explanation": "WARMR search-loop.metta hardcodes (# attribute) in ref_l1_to_l2_ordered/l2_to_l3_ordered, so it expands 0 org/location/skill constant pairs at depth>=2, whereas aligned PM expands both relational and constant conjunctions. Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta. PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization."
     },
     {
       "pair_id": "large__aligned__d3_s5",

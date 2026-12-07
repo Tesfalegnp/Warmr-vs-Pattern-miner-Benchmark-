@@ -636,7 +636,7 @@
     "support_validations": []
   },
   "exact_depth_cause": "warmr_chain_only_vs_pm_branching",
-  "exact_depth_explanation": "WARMR (+ person)(- person) mode generates only directed chains; PM expands all connected slot pairings (fan-out, in-branch, reverse, and emits isomorphic duplicates).",
+  "exact_depth_explanation": "Longest directed chain in 5-fact parent KB is length 2, so WARMR finds 0 size-3 chains; PM expands fan-out, in-branch, reverse, and deeper tree structures (6 unique).",
   "cumulative_cause": "warmr_chain_only_vs_pm_branching",
-  "cumulative_explanation": "WARMR (+ person)(- person) mode generates only directed chains; PM expands all connected slot pairings (fan-out, in-branch, reverse, and emits isomorphic duplicates)."
+  "cumulative_explanation": "Tested WARMR (+ person)(- person) refinement generates directed chains only; PM expands connected slot pairings (observed fan-out, in-branch, reverse, and isomorphic duplicates)."
 }

@@ -19,17 +19,296 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 
-BENCH_DIR = Path("/home/hope/Projects/warmr-pattern-miner-benchmark")
+BENCH_DIR = Path(__file__).resolve().parents[1]
 IND_CSV = BENCH_DIR / "results/independent-validation/baseline_runs_summary.csv"
 IND_CTRL = BENCH_DIR / "results/independent-validation/controlled_experiments/controlled_results.json"
 EXT_CSV = BENCH_DIR / "results/extended-validation/extended_runs_summary.csv"
 UNI_CSV = BENCH_DIR / "results/extended-validation/unified_pattern_comparison.csv"
 OUT_DIR = BENCH_DIR / "results/plots"
 
+DATASET_META = {
+    "data.metta": ("Parent", 5, 0),
+    "ugly-sodaDrinker.metta": ("Ugly", 60, 1),
+    "small.metta": ("Small", 100, 2),
+    "medium.metta": ("Medium", 1000, 3),
+    "large.metta": ("Large", 5000, 4),
+    "very_large.metta": ("Very Large", 10000, 5),
+}
+
+SYSTEM_STYLE = {
+    "WARMR": {"color": "#087f8c", "marker": "o", "label": "WARMR"},
+    "Pattern-miner-mm2": {"color": "#d95f02", "marker": "s", "label": "Pattern Miner MM2"},
+}
+
 
 def load_csv_map(path: Path):
     rows = list(csv.DictReader(open(path, encoding="utf-8")))
     return {(r["tag"], r["system"]): r for r in rows}
+
+
+def load_csv_rows(path: Path):
+    with path.open(encoding="utf-8", newline="") as source:
+        return list(csv.DictReader(source))
+
+
+def run_label(row):
+    dataset, fact_count, _ = DATASET_META[row["dataset"]]
+    tag = row["tag"]
+    if "aligned" in tag:
+        mode = "aligned"
+    elif "depth2_probe" in tag or (dataset in ("Large", "Very Large") and "_d2_" in tag):
+        mode = "depth-2 probe"
+    elif dataset in ("Parent", "Ugly"):
+        mode = "single-depth output"
+    else:
+        mode = "baseline"
+    return f"{dataset} ({fact_count:,}) d{row['max_depth']} s{row['min_support']} - {mode}"
+
+
+def comparison_label(tag, scope):
+    if tag.startswith("parent_"):
+        dataset, fact_count, _ = DATASET_META["data.metta"]
+    elif tag.startswith("ugly_"):
+        dataset, fact_count, _ = DATASET_META["ugly-sodaDrinker.metta"]
+    else:
+        dataset_name = next(name for name in DATASET_META if tag.startswith(name.removesuffix(".metta") + "_"))
+        dataset, fact_count, _ = DATASET_META[dataset_name]
+
+    depth = tag.split("_d", 1)[1].split("_", 1)[0]
+    min_support = 1 if tag.startswith("parent_") else int(tag.rsplit("_s", 1)[1])
+    scope_labels = {
+        "existing_single_run": "single-depth output",
+        "existing_cumulative": "cumulative",
+        "baseline": "baseline",
+        "aligned": "aligned",
+        "depth2_probe": "depth-2 probe",
+    }
+    return f"{dataset} ({fact_count:,}) d{depth} s{min_support} - {scope_labels.get(scope, scope)}"
+
+
+def generate_full_coverage_plots(ind, ext, uni, ctrl) -> None:
+    summary_rows = list(ind.values()) + list(ext.values())
+    run_tags = sorted(
+        {row["tag"] for row in summary_rows},
+        key=lambda tag: next(
+            (
+                DATASET_META[row["dataset"]][2],
+                int(row["max_depth"]),
+                row["tag"],
+            )
+            for row in summary_rows
+            if row["tag"] == tag
+        ),
+    )
+    controlled_tag = "medium_aligned_d1_s5_controlled"
+    run_tags.insert(run_tags.index("medium_d1_s5") + 1, controlled_tag)
+    run_positions = {tag: index for index, tag in enumerate(run_tags)}
+    run_labels = {
+        row["tag"]: run_label(row)
+        for row in summary_rows
+    }
+    run_labels[controlled_tag] = "Medium (1,000) d1 s5 - aligned (single timing)"
+
+    fig_height = max(7.5, len(run_tags) * 0.58)
+    fig, (runtime_ax, rss_ax) = plt.subplots(
+        1, 2, figsize=(15, fig_height), sharey=True,
+        gridspec_kw={"width_ratios": [1.25, 1]},
+    )
+    system_offsets = {"WARMR": -0.12, "Pattern-miner-mm2": 0.12}
+    for row in summary_rows:
+        system = row["system"]
+        style = SYSTEM_STYLE[system]
+        y = run_positions[row["tag"]] + system_offsets[system]
+        wall = float(row["wall_median_ms"])
+        wall_min = float(row["wall_min_ms"])
+        wall_max = float(row["wall_max_ms"])
+        runtime_ax.errorbar(
+            wall,
+            y,
+            xerr=[[wall - wall_min], [wall_max - wall]],
+            fmt=style["marker"],
+            color=style["color"],
+            capsize=2.5,
+            markersize=5,
+            linewidth=1.2,
+            label=style["label"],
+        )
+        runtime_ax.annotate(
+            f"{wall:,.1f}",
+            (wall, y),
+            textcoords="offset points",
+            xytext=(12 if system == "Pattern-miner-mm2" else -12, 5 if system == "Pattern-miner-mm2" else -5),
+            ha="left" if system == "Pattern-miner-mm2" else "right",
+            fontsize=7,
+            color=style["color"],
+            va="bottom" if system == "Pattern-miner-mm2" else "top",
+        )
+
+        rss = float(row["rss_median_kb"]) / 1024
+        rss_min = float(row["rss_min_kb"]) / 1024
+        rss_max = float(row["rss_max_kb"]) / 1024
+        rss_ax.errorbar(
+            rss,
+            y,
+            xerr=[[rss - rss_min], [rss_max - rss]],
+            fmt=style["marker"],
+            color=style["color"],
+            capsize=2.5,
+            markersize=5,
+            linewidth=1.2,
+        )
+        rss_ax.annotate(
+            f"{rss:.2f}",
+            (rss, y),
+            textcoords="offset points",
+            xytext=(12 if system == "Pattern-miner-mm2" else -12, 5 if system == "Pattern-miner-mm2" else -5),
+            ha="left" if system == "Pattern-miner-mm2" else "right",
+            fontsize=7,
+            color=style["color"],
+            va="bottom" if system == "Pattern-miner-mm2" else "top",
+        )
+
+    controlled_wall = float(ctrl["medium_aligned_d1_s5"]["pm_aligned_wall_ms"])
+    controlled_y = run_positions[controlled_tag]
+    runtime_ax.errorbar(
+        controlled_wall,
+        controlled_y,
+        fmt="D",
+        color=SYSTEM_STYLE["Pattern-miner-mm2"]["color"],
+        markersize=5.5,
+        label="Pattern Miner aligned (one timing; no range)",
+    )
+    runtime_ax.annotate(
+        f"{controlled_wall:,.1f}",
+        (controlled_wall, controlled_y),
+        textcoords="offset points",
+        xytext=(3, 2),
+        fontsize=7,
+        color=SYSTEM_STYLE["Pattern-miner-mm2"]["color"],
+        va="bottom",
+    )
+
+    y_ticks = list(range(len(run_tags)))
+    runtime_ax.set_yticks(y_ticks)
+    runtime_ax.set_yticklabels([run_labels[tag] for tag in run_tags], fontsize=8.5)
+    runtime_ax.invert_yaxis()
+    runtime_ax.set_xscale("log")
+    runtime_ax.set_xlabel("Wall-clock runtime (ms, log scale)")
+    runtime_ax.set_title("Runtime median; whiskers show observed min-max")
+    runtime_ax.grid(True, axis="x", linestyle="--", alpha=0.4)
+    handles, labels = runtime_ax.get_legend_handles_labels()
+    unique_handles = dict(zip(labels, handles))
+    runtime_ax.legend(unique_handles.values(), unique_handles.keys(), loc="upper right", fontsize=9)
+
+    rss_ax.set_xlabel("Peak resident memory RSS (MiB; 1024 KiB per MiB)")
+    rss_ax.set_title("RSS median; whiskers show observed min-max")
+    rss_ax.grid(True, axis="x", linestyle="--", alpha=0.4)
+
+    fig.suptitle(
+        "Measured Performance Across Every Recorded Dataset/Depth Run",
+        fontsize=15,
+        y=0.995,
+    )
+    fig.text(
+        0.5,
+        0.012,
+        "Summary-file configurations show medians and ranges; the controlled Medium aligned run is one timing with no RSS/range. Absent depths are unmeasured.",
+        ha="center",
+        fontsize=9,
+    )
+    fig.tight_layout(rect=(0, 0.035, 1, 0.98))
+    fig.savefig(OUT_DIR / "validated_full_performance_coverage.png", dpi=220)
+    plt.close(fig)
+
+    comparison_rows = []
+    for row in uni:
+        comparison_rows.append(
+            {
+                "tag": row["tag"],
+                "scope": row["scope"],
+                "warmr": int(row["warmr_unique"]),
+                "pm": int(row["pm_unique"]),
+                "pm_raw": int(row["pm_raw"]),
+                "common": int(row["common"]),
+                "jaccard": float(row["jaccard"]),
+            }
+        )
+
+    for tag, scope, result_key in (
+        ("small_d1_s2", "aligned", "small_aligned_d1_s2"),
+        ("medium_d1_s5", "aligned", "medium_aligned_d1_s5"),
+    ):
+        comparison = ctrl[result_key]["comparison_warmr_vs_pm_aligned" if "medium" in result_key else "comparison_warmr_vs_pm_const_seeds"]
+        comparison_rows.append(
+            {
+                "tag": tag,
+                "scope": scope,
+                "warmr": int(comparison["warmr_unique_count"]),
+                "pm": int(comparison["pm_unique_count"]),
+                "pm_raw": int(comparison["pm_raw_count"]),
+                "common": int(comparison["exact_common_count"]),
+                "jaccard": float(comparison["jaccard_similarity"]),
+            }
+        )
+
+    comparison_rows.sort(
+        key=lambda row: (
+            DATASET_META[
+                "data.metta" if row["tag"].startswith("parent_") else
+                "ugly-sodaDrinker.metta" if row["tag"].startswith("ugly_") else
+                next(name for name in DATASET_META if row["tag"].startswith(name.removesuffix(".metta") + "_"))
+            ][2],
+            int(row["tag"].split("_d", 1)[1].split("_", 1)[0]),
+            row["tag"],
+            row["scope"],
+        )
+    )
+
+    fig_height = max(8.5, len(comparison_rows) * 0.43)
+    fig, ax = plt.subplots(figsize=(15, fig_height))
+    y_positions = list(range(len(comparison_rows)))
+    status_styles = {
+        "SAME": ("#16856b", "SAME"),
+        "PARTIALLY SAME": ("#e39b25", "PARTIAL"),
+        "WARMR ONLY": ("#c7473a", "NO OVERLAP"),
+    }
+    for y, row in zip(y_positions, comparison_rows):
+        if row["jaccard"] == 1:
+            color, status = status_styles["SAME"]
+        elif row["jaccard"] == 0:
+            color, status = status_styles["WARMR ONLY"]
+        else:
+            color, status = status_styles["PARTIALLY SAME"]
+        ax.barh(y, row["jaccard"], height=0.68, color=color)
+        raw_note = f" ({row['pm_raw']} raw)" if row["pm_raw"] != row["pm"] else ""
+        detail = (
+            f"W {row['warmr']} / PM {row['pm']}{raw_note} / shared {row['common']}"
+            f" / J {row['jaccard']:.3f} / {status}"
+        )
+        ax.text(1.025, y, detail, va="center", fontsize=8.2, transform=ax.get_yaxis_transform())
+
+    labels = [comparison_label(row["tag"], row["scope"]) for row in comparison_rows]
+    ax.set_yticks(y_positions)
+    ax.set_yticklabels(labels, fontsize=8.2)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.set_xlabel("Jaccard similarity of normalized unique pattern sets")
+    ax.set_title("Every Recorded Pattern-Set Comparison\nExact match, partial overlap, or no overlap")
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.grid(True, axis="x", linestyle="--", alpha=0.4)
+    fig.subplots_adjust(left=0.29, right=0.69, top=0.96, bottom=0.05)
+    fig.text(
+        0.70,
+        0.025,
+        "W/PM are unique canonical patterns; shared is the intersection count.\n"
+        "NO OVERLAP means J=0 (the stored comparisons are WARMR-only).\n"
+        "Cumulative rows union Pattern Miner outputs from depths 1 through d.",
+        ha="left",
+        va="bottom",
+        fontsize=8.5,
+    )
+    fig.savefig(OUT_DIR / "validated_full_pattern_identity.png", dpi=220)
+    plt.close(fig)
 
 
 def main() -> None:
@@ -251,6 +530,7 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(OUT_DIR / "validated_pattern_identity_jaccard.png", dpi=200)
     plt.close(fig)
+    generate_full_coverage_plots(ind, ext, uni, ctrl)
     print("Generated validated plots in", OUT_DIR)
 
 

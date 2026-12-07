@@ -1,0 +1,11 @@
+{
+  "available": true,
+  "total_candidates": 37,
+  "candidates_by_depth": {
+    "1": 28,
+    "2": 9
+  },
+  "candidate_frequent_count": 37,
+  "candidate_infrequent_count": 0,
+  "prune_branch_count": 0
+}

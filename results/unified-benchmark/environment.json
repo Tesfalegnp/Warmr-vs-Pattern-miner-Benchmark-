@@ -1,0 +1,77 @@
+{
+  "timestamp_utc": "2026-12-07T11:00:13.560540+00:00",
+  "uname": "Linux hope-laptop 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux",
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               AuthenticAMD\nModel name:                              AMD A12-9720P RADEON R7, 12 COMPUTE CORES 4C+8G\nCPU family:                              21\nModel:                                   101\nThread(s) per core:                      1\nCore(s) per socket:                      4\nSocket(s):                               1\nStepping:                                1\nFrequency boost:                         enabled\nCPU(s) scaling MHz:                      107%\nCPU max MHz:                             2700.0000\nCPU min MHz:                             1400.0000\nBogoMIPS:                                5389.90\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good acc_power nopl nonstop_tsc cpuid extd_apicid aperfmperf pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs xop skinit wdt lwp fma4 tce nodeid_msr tbm topoext perfctr_core perfctr_nb bpext ptsc mwaitx cpb hw_pstate ssbd vmmcall fsgsbase bmi1 avx2 smep bmi2 xsaveopt arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif overflow_recov\nVirtualization:                          AMD-V\nL1d cache:                               128 KiB (4 instances)\nL1i cache:                               192 KiB (2 instances)\nL2 cache:                                2 MiB (2 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; untrained return thunk; SMT disabled\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "free_h": "total        used        free      shared  buff/cache   available\nMem:           6.2Gi       3.6Gi       1.4Gi        44Mi       1.5Gi       2.5Gi\nSwap:          4.0Gi       1.8Gi       2.2Gi",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "swipl_version": "SWI-Prolog version 11.0.0 for x86_64-linux",
+  "mork_bin": "/home/hope/.local/bin/mork",
+  "mork_resolved": "/home/hope/Projects/MORK/target/release/mork",
+  "mork_sha256": "e33e50905266185a5dedf24a4f1ced5770894c4ad95e58c7d5cee50828e0d3a0",
+  "timer_resolution_note": "Wall time uses time.perf_counter() (~nanosecond); /usr/bin/time -v reports CPU time at 0.01s resolution and peak RSS in KiB (1 MiB = 1024 KiB).",
+  "repos": {
+    "benchmark": {
+      "path": "/home/hope/Projects/warmr-pattern-miner-benchmark",
+      "branch": "main",
+      "commit": "b5a5abecdbfd09db8a32707d6a9a90084e4c8476",
+      "commit_short": "b5a5abe",
+      "commit_subject": "Consolidate validated benchmark results",
+      "status_short": "M datasets/manifest.json\n M scripts/validate_patterns.py\n?? .kilo/\n?? datasets/base-parent/parent_bias.metta\n?? datasets/ugly-sodaDrinker/\n?? results/unified-benchmark/\n?? scripts/analyze_and_report.py\n?? scripts/benchmark_config.py\n?? scripts/generate_benchmark_plots.py\n?? scripts/run_benchmark_suite.py",
+      "remote_origin": "https://github.com/Tesfalegnp/Warmr-vs-Pattern-miner-Benchmark-.git"
+    },
+    "warmr_experiment": {
+      "path": "/home/hope/Projects/warmr-experiment",
+      "branch": "main",
+      "commit": "2a599631897c75ff5ec6d9b7a503b2b17feff9f3",
+      "commit_short": "2a59963",
+      "commit_subject": "temoprary file",
+      "status_short": "?? warmr_reports.md",
+      "remote_origin": "https://github.com/Tesfalegnp/WARMR-Experimental-.git"
+    },
+    "pattern_miner_mm2": {
+      "path": "/home/hope/Projects/Pattern-miner-mm2",
+      "branch": "main",
+      "commit": "153afdae240d5235cdd045112f5d04b4bfb397a0",
+      "commit_short": "153afda",
+      "commit_subject": "Merge pull request #48 from yonayetol/main",
+      "status_short": "?? pattern-miner-mm2_reports.md",
+      "remote_origin": "https://github.com/Tesfalegnp/Pattern-miner-mm2.git"
+    },
+    "mork": {
+      "path": "/home/hope/Projects/MORK",
+      "branch": "HEAD",
+      "commit": "5464713539c1c1cb491397f4c7bb1d9cdc8b74a0",
+      "commit_short": "5464713",
+      "commit_subject": "Merge pull request #125 from ngeiswei/add-comparison",
+      "status_short": "M Cargo.toml\n M expr/src/macros.rs\n M kernel/Cargo.toml\n M kernel/src/lib.rs\n M kernel/src/sinks.rs\n M kernel/src/space.rs\n?? kernel/src/helper_ext.rs",
+      "remote_origin": "https://github.com/trueagi-io/MORK.git"
+    },
+    "pathmap": {
+      "path": "/home/hope/Projects/PathMap",
+      "branch": "HEAD",
+      "commit": "233fbbac7c7b8d8b2414b54689a2da4331d234c7",
+      "commit_short": "233fbba",
+      "commit_subject": "Rename `xor` to `sym_diff`",
+      "status_short": "",
+      "remote_origin": "https://github.com/Adam-Vandervorst/PathMap.git"
+    },
+    "mm2_helper": {
+      "path": "/home/hope/Projects/MM2-Helper",
+      "branch": "main",
+      "commit": "2e6189b60ab353960c7bc799bd738ae64bf34f33",
+      "commit_short": "2e6189b",
+      "commit_subject": "Add count-fast sink and related installation scripts",
+      "status_short": "",
+      "remote_origin": "https://github.com/iCog-Labs-Dev/MM2-Helper.git"
+    },
+    "mm2_stdlib": {
+      "path": "/home/hope/Projects/mm2-stdlib",
+      "branch": "main",
+      "commit": "6983ca3aca4a8fcf4787179b18f90c9efa06a9ad",
+      "commit_short": "6983ca3",
+      "commit_subject": "Merge branch 'abnsol:main' into main",
+      "status_short": "",
+      "remote_origin": "https://github.com/tezena/mm2-stdlib.git"
+    }
+  }
+}

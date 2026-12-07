@@ -1,0 +1,1521 @@
+{
+  "pair_id": "ugly_sodaDrinker__baseline__d3_s2",
+  "dataset": "ugly_sodaDrinker",
+  "dataset_label": "ugly-sodaDrinker",
+  "facts_count": 60,
+  "mode": "baseline",
+  "depth": 3,
+  "min_support": 2,
+  "warmr_status": "Completed",
+  "pm_status": "Completed",
+  "exact_depth_comparison": {
+    "comparison_classification": "SAME",
+    "warmr_raw_count": 6,
+    "pm_raw_count": 6,
+    "warmr_unique_count": 6,
+    "pm_unique_count": 6,
+    "warmr_duplicates_removed": 0,
+    "pm_duplicates_removed": 0,
+    "exact_common_count": 6,
+    "warmr_only_count": 0,
+    "pm_only_count": 0,
+    "union_count": 6,
+    "jaccard_similarity": 1.0,
+    "warmr_support_validation_failures": 0,
+    "pm_support_validation_failures": 0,
+    "warmr_invalid_pattern_count": 0,
+    "pm_invalid_pattern_count": 0,
+    "warmr_internal_duplicates": {},
+    "pm_internal_duplicates": {},
+    "exact_common_patterns": [
+      "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))"
+    ],
+    "warmr_only_patterns": [],
+    "pm_only_patterns": [],
+    "matching_structure_same_support": [
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      }
+    ],
+    "matching_structure_different_support": [],
+    "support_validations": [
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const man)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) man) (Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const man)) (Inheritance (var 0) (const ugly)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) man) (Inheritance (var 0) ugly) (Inheritance (var 0) human))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const ugly)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) ugly) (Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const woman)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Breonna",
+                "Jaleesa",
+                "Jassy",
+                "Jenica",
+                "Kecia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) human) (Inheritance (var 0) woman) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const woman)) (Inheritance (var 0) (const ugly)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Alaura",
+                "Emily",
+                "Lily",
+                "Lucy",
+                "Sophia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) ugly) (Inheritance (var 0) human) (Inheritance (var 0) woman))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const man)) (Inheritance (var 0) (const ugly)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) man) (Inheritance (var 0) ugly) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      }
+    ]
+  },
+  "cumulative_comparison": {
+    "comparison_classification": "SAME",
+    "warmr_raw_count": 20,
+    "pm_raw_count": 20,
+    "warmr_unique_count": 20,
+    "pm_unique_count": 20,
+    "warmr_duplicates_removed": 0,
+    "pm_duplicates_removed": 0,
+    "exact_common_count": 20,
+    "warmr_only_count": 0,
+    "pm_only_count": 0,
+    "union_count": 20,
+    "jaccard_similarity": 1.0,
+    "warmr_support_validation_failures": 0,
+    "pm_support_validation_failures": 0,
+    "warmr_invalid_pattern_count": 0,
+    "pm_invalid_pattern_count": 0,
+    "warmr_internal_duplicates": {},
+    "pm_internal_duplicates": {},
+    "exact_common_patterns": [
+      "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) man))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) human))",
+      "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) man))",
+      "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) sodaDrinker))",
+      "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) woman))"
+    ],
+    "warmr_only_patterns": [],
+    "pm_only_patterns": [],
+    "matching_structure_same_support": [
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man))",
+        "warmr_supports": [
+          10
+        ],
+        "pm_supports": [
+          10
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+        "warmr_supports": [
+          10
+        ],
+        "pm_supports": [
+          10
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          10
+        ],
+        "pm_supports": [
+          10
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) woman))",
+        "warmr_supports": [
+          10
+        ],
+        "pm_supports": [
+          10
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human))",
+        "warmr_supports": [
+          20
+        ],
+        "pm_supports": [
+          20
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man))",
+        "warmr_supports": [
+          10
+        ],
+        "pm_supports": [
+          10
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) sodaDrinker))",
+        "warmr_supports": [
+          10
+        ],
+        "pm_supports": [
+          10
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          10
+        ],
+        "pm_supports": [
+          10
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) woman))",
+        "warmr_supports": [
+          10
+        ],
+        "pm_supports": [
+          10
+        ]
+      }
+    ],
+    "matching_structure_different_support": [],
+    "support_validations": [
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const man)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) man) (Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const man)) (Inheritance (var 0) (const ugly)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) man) (Inheritance (var 0) ugly) (Inheritance (var 0) human))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 10,
+        "warmr": [
+          {
+            "reported_support": 10,
+            "relative_support": [
+              10,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const man)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 10,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Bob",
+                "Cason",
+                "Davion",
+                "Hessley",
+                "Jadrian",
+                "Mike",
+                "Rio",
+                "Zac"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 10,
+            "raw_body": "((Inheritance (var 0) man) (Inheritance (var 0) human))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 10,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const ugly)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) ugly) (Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const woman)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Breonna",
+                "Jaleesa",
+                "Jassy",
+                "Jenica",
+                "Kecia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) human) (Inheritance (var 0) woman) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 10,
+        "warmr": [
+          {
+            "reported_support": 10,
+            "relative_support": [
+              10,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 10,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Breonna",
+                "Cason",
+                "Davion",
+                "Hessley",
+                "Jaleesa",
+                "Jassy",
+                "Jenica",
+                "Kecia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 10,
+            "raw_body": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 10,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const woman)) (Inheritance (var 0) (const ugly)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Alaura",
+                "Emily",
+                "Lily",
+                "Lucy",
+                "Sophia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) ugly) (Inheritance (var 0) human) (Inheritance (var 0) woman))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 10,
+        "warmr": [
+          {
+            "reported_support": 10,
+            "relative_support": [
+              10,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const ugly)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 10,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Alaura",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Emily",
+                "Hessley",
+                "Lily",
+                "Lucy",
+                "Sophia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 10,
+            "raw_body": "((Inheritance (var 0) ugly) (Inheritance (var 0) human))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 10,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) woman))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 10,
+        "warmr": [
+          {
+            "reported_support": 10,
+            "relative_support": [
+              10,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)) (Inheritance (var 0) (const woman)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 10,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Alaura",
+                "Breonna",
+                "Emily",
+                "Jaleesa",
+                "Jassy",
+                "Jenica",
+                "Kecia",
+                "Lily",
+                "Lucy",
+                "Sophia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 10,
+            "raw_body": "((Inheritance (var 0) human) (Inheritance (var 0) woman))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 10,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 20,
+        "warmr": [
+          {
+            "reported_support": 20,
+            "relative_support": [
+              20,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const human)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 20,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Alaura",
+                "Allen",
+                "Bob",
+                "Breonna",
+                "Cason",
+                "Davion",
+                "Emily",
+                "Hessley",
+                "Jadrian"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 20,
+            "raw_body": "((Inheritance (var 0) human))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 20,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const man)) (Inheritance (var 0) (const ugly)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) man) (Inheritance (var 0) ugly) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const man)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const man)) (Inheritance (var 0) (const ugly)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 10,
+        "warmr": [
+          {
+            "reported_support": 10,
+            "relative_support": [
+              10,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const man)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 10,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Bob",
+                "Cason",
+                "Davion",
+                "Hessley",
+                "Jadrian",
+                "Mike",
+                "Rio",
+                "Zac"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 10,
+            "raw_body": "((Inheritance (var 0) man))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 10,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const ugly)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Hessley"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) ugly) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const woman)) (Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Breonna",
+                "Jaleesa",
+                "Jassy",
+                "Jenica",
+                "Kecia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) woman) (Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) sodaDrinker))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 10,
+        "warmr": [
+          {
+            "reported_support": 10,
+            "relative_support": [
+              10,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const sodaDrinker)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 10,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Allen",
+                "Breonna",
+                "Cason",
+                "Davion",
+                "Hessley",
+                "Jaleesa",
+                "Jassy",
+                "Jenica",
+                "Kecia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 10,
+            "raw_body": "((Inheritance (var 0) sodaDrinker))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 10,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 5,
+            "relative_support": [
+              5,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const woman)) (Inheritance (var 0) (const ugly)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 5,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Alaura",
+                "Emily",
+                "Lily",
+                "Lucy",
+                "Sophia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) ugly))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 10,
+        "warmr": [
+          {
+            "reported_support": 10,
+            "relative_support": [
+              10,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const ugly)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 10,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Abe",
+                "Alaura",
+                "Allen",
+                "Cason",
+                "Davion",
+                "Emily",
+                "Hessley",
+                "Lily",
+                "Lucy",
+                "Sophia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 10,
+            "raw_body": "((Inheritance (var 0) ugly))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 10,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) woman))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 10,
+        "warmr": [
+          {
+            "reported_support": 10,
+            "relative_support": [
+              10,
+              20
+            ],
+            "raw_body": "((Inheritance (var 0) (const woman)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 10,
+              "total_keys": 20,
+              "matched_keys_sample": [
+                "Alaura",
+                "Breonna",
+                "Emily",
+                "Jaleesa",
+                "Jassy",
+                "Jenica",
+                "Kecia",
+                "Lily",
+                "Lucy",
+                "Sophia"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 10,
+            "raw_body": "((Inheritance (var 0) woman))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 10,
+            "matches_expected_valuations": true
+          }
+        ]
+      }
+    ]
+  },
+  "raw_single_invocation_comparison": {
+    "comparison_classification": "PARTIALLY SAME",
+    "warmr_raw_count": 20,
+    "pm_raw_count": 6,
+    "warmr_unique_count": 20,
+    "pm_unique_count": 6,
+    "warmr_duplicates_removed": 0,
+    "pm_duplicates_removed": 0,
+    "exact_common_count": 6,
+    "warmr_only_count": 14,
+    "pm_only_count": 0,
+    "union_count": 20,
+    "jaccard_similarity": 0.3,
+    "warmr_support_validation_failures": 0,
+    "pm_support_validation_failures": 0,
+    "warmr_invalid_pattern_count": 0,
+    "pm_invalid_pattern_count": 0,
+    "warmr_internal_duplicates": {},
+    "pm_internal_duplicates": {},
+    "exact_common_patterns": [
+      "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))"
+    ],
+    "warmr_only_patterns": [
+      "((Inheritance (var 0) human) (Inheritance (var 0) man))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) human) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) human))",
+      "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) man))",
+      "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) sodaDrinker))",
+      "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "((Inheritance (var 0) ugly))",
+      "((Inheritance (var 0) woman))"
+    ],
+    "pm_only_patterns": [],
+    "matching_structure_same_support": [
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) human) (Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      },
+      {
+        "canonical_pattern": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+        "warmr_supports": [
+          5
+        ],
+        "pm_supports": [
+          5
+        ]
+      }
+    ],
+    "matching_structure_different_support": [],
+    "support_validations": []
+  },
+  "exact_depth_cause": "aligned_equivalent_bias",
+  "exact_depth_explanation": "Exact match (J=1.000) when Pattern Miner seeds are aligned to WARMR bias at depth 1.",
+  "cumulative_cause": "aligned_equivalent_bias",
+  "cumulative_explanation": "Exact pattern-set match (J=1.000) across cumulative levels 1..d after constant-wrapper stripping and atom-order canonicalization."
+}

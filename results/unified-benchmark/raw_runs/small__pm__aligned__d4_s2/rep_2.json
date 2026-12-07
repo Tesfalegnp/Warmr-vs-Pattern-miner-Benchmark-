@@ -1,0 +1,66 @@
+{
+  "experiment_id": "small__pm__aligned__d4_s2",
+  "dataset": "small",
+  "dataset_label": "Small",
+  "facts_count": 100,
+  "keys_count": 30,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "aligned",
+  "depth": 4,
+  "min_support": 2,
+  "rep": 2,
+  "status": "Completed",
+  "status_reason": null,
+  "returncode": 0,
+  "wall_time_ms": 3789.0768950019265,
+  "wall_time_s": 3.7890768950019265,
+  "user_cpu_s": 3.09,
+  "sys_cpu_s": 0.28,
+  "cpu_time_s": 3.37,
+  "max_rss_kb": 22156,
+  "max_rss_mib": 21.63671875,
+  "candidate_count": 1170,
+  "candidates_by_depth": {
+    "1": 17,
+    "2": 208,
+    "3": 609,
+    "4": 336
+  },
+  "raw_pattern_count": 3,
+  "unique_canonical_count": 3,
+  "duplicates_removed": 0,
+  "per_depth_raw_counts": {
+    "4": 3
+  },
+  "per_depth_unique_counts": {
+    "4": 3
+  },
+  "stdout_ref": "raw_runs/small__pm__aligned__d4_s2/rep_2.stdout",
+  "stderr_ref": "raw_runs/small__pm__aligned__d4_s2/rep_2.stderr",
+  "record_ref": "raw_runs/small__pm__aligned__d4_s2/rep_2.json",
+  "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/small__pm__aligned__d4_s2.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+  "seeds_count": 17,
+  "patterns": [
+    {
+      "raw_line": "(expanded-conjunct 4 ((LivesIn (var 0) city_01) (HasSkill (var 0) ai) (HasSkill (var 0) db) (HasSkill (var 0) mining)) 2)",
+      "canonical_str": "((HasSkill (var 0) ai) (HasSkill (var 0) db) (HasSkill (var 0) mining) (LivesIn (var 0) city_01))",
+      "size": 4,
+      "reported_support": 2,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 4 ((LivesIn (var 0) city_02) (HasSkill (var 0) db) (HasSkill (var 0) rust) (HasSkill (var 0) logic)) 2)",
+      "canonical_str": "((HasSkill (var 0) db) (HasSkill (var 0) logic) (HasSkill (var 0) rust) (LivesIn (var 0) city_02))",
+      "size": 4,
+      "reported_support": 2,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 4 ((LivesIn (var 0) city_02) (HasSkill (var 0) rust) (HasSkill (var 0) logic) (MemberOf (var 0) org_02)) 2)",
+      "canonical_str": "((HasSkill (var 0) logic) (HasSkill (var 0) rust) (LivesIn (var 0) city_02) (MemberOf (var 0) org_02))",
+      "size": 4,
+      "reported_support": 2,
+      "relative_support": null
+    }
+  ]
+}

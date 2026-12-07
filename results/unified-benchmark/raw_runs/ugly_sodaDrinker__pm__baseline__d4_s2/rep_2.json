@@ -1,0 +1,52 @@
+{
+  "experiment_id": "ugly_sodaDrinker__pm__baseline__d4_s2",
+  "dataset": "ugly_sodaDrinker",
+  "dataset_label": "ugly-sodaDrinker",
+  "facts_count": 60,
+  "keys_count": 20,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 4,
+  "min_support": 2,
+  "rep": 2,
+  "status": "Completed",
+  "status_reason": null,
+  "returncode": 0,
+  "wall_time_ms": 209.1934800009767,
+  "wall_time_s": 0.2091934800009767,
+  "user_cpu_s": 0.18,
+  "sys_cpu_s": 0.01,
+  "cpu_time_s": 0.19,
+  "max_rss_kb": 8592,
+  "max_rss_mib": 8.390625,
+  "candidate_count": 30,
+  "candidates_by_depth": {
+    "1": 5,
+    "2": 10,
+    "3": 10,
+    "4": 5
+  },
+  "raw_pattern_count": 1,
+  "unique_canonical_count": 1,
+  "duplicates_removed": 0,
+  "per_depth_raw_counts": {
+    "4": 1
+  },
+  "per_depth_unique_counts": {
+    "4": 1
+  },
+  "stdout_ref": "raw_runs/ugly_sodaDrinker__pm__baseline__d4_s2/rep_2.stdout",
+  "stderr_ref": "raw_runs/ugly_sodaDrinker__pm__baseline__d4_s2/rep_2.stderr",
+  "record_ref": "raw_runs/ugly_sodaDrinker__pm__baseline__d4_s2/rep_2.json",
+  "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/ugly_sodaDrinker__pm__baseline__d4_s2.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/ugly-sodaDrinker/ugly-sodaDrinker.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+  "seeds_count": 5,
+  "patterns": [
+    {
+      "raw_line": "(expanded-conjunct 4 ((Inheritance (var 0) man) (Inheritance (var 0) ugly) (Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker)) 5)",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "size": 4,
+      "reported_support": 5,
+      "relative_support": null
+    }
+  ]
+}

@@ -1,0 +1,770 @@
+{
+  "experiment_id": "very_large__pm__aligned__d1_s5",
+  "dataset": "very_large",
+  "dataset_label": "Very Large",
+  "facts_count": 10000,
+  "keys_count": 800,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "aligned",
+  "depth": 1,
+  "min_support": 5,
+  "rep": 8,
+  "status": "Completed",
+  "status_reason": null,
+  "returncode": 0,
+  "wall_time_ms": 180.9323810011847,
+  "wall_time_s": 0.1809323810011847,
+  "user_cpu_s": 0.15,
+  "sys_cpu_s": 0.01,
+  "cpu_time_s": 0.16,
+  "max_rss_kb": 8360,
+  "max_rss_mib": 8.1640625,
+  "candidate_count": 104,
+  "candidates_by_depth": {
+    "1": 104
+  },
+  "raw_pattern_count": 104,
+  "unique_canonical_count": 104,
+  "duplicates_removed": 0,
+  "per_depth_raw_counts": {
+    "1": 104
+  },
+  "per_depth_unique_counts": {
+    "1": 104
+  },
+  "stdout_ref": "raw_runs/very_large__pm__aligned__d1_s5/rep_8.stdout",
+  "stderr_ref": "raw_runs/very_large__pm__aligned__d1_s5/rep_8.stderr",
+  "record_ref": "raw_runs/very_large__pm__aligned__d1_s5/rep_8.json",
+  "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/very_large__pm__aligned__d1_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+  "seeds_count": 104,
+  "patterns": [
+    {
+      "raw_line": "(expanded-conjunct 1 ((Friend (var 0) (var 1))) 3148)",
+      "canonical_str": "((Friend (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 3148,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((Parent (var 0) (var 1))) 1478)",
+      "canonical_str": "((Parent (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 1478,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_00)) 24)",
+      "canonical_str": "((LivesIn (var 0) city_00))",
+      "size": 1,
+      "reported_support": 24,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_01)) 18)",
+      "canonical_str": "((LivesIn (var 0) city_01))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_02)) 18)",
+      "canonical_str": "((LivesIn (var 0) city_02))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_03)) 27)",
+      "canonical_str": "((LivesIn (var 0) city_03))",
+      "size": 1,
+      "reported_support": 27,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_04)) 21)",
+      "canonical_str": "((LivesIn (var 0) city_04))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_05)) 20)",
+      "canonical_str": "((LivesIn (var 0) city_05))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_06)) 20)",
+      "canonical_str": "((LivesIn (var 0) city_06))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_07)) 22)",
+      "canonical_str": "((LivesIn (var 0) city_07))",
+      "size": 1,
+      "reported_support": 22,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_08)) 18)",
+      "canonical_str": "((LivesIn (var 0) city_08))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_09)) 25)",
+      "canonical_str": "((LivesIn (var 0) city_09))",
+      "size": 1,
+      "reported_support": 25,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_10)) 20)",
+      "canonical_str": "((LivesIn (var 0) city_10))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_11)) 18)",
+      "canonical_str": "((LivesIn (var 0) city_11))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_12)) 17)",
+      "canonical_str": "((LivesIn (var 0) city_12))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_13)) 17)",
+      "canonical_str": "((LivesIn (var 0) city_13))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_14)) 16)",
+      "canonical_str": "((LivesIn (var 0) city_14))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_15)) 18)",
+      "canonical_str": "((LivesIn (var 0) city_15))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_16)) 27)",
+      "canonical_str": "((LivesIn (var 0) city_16))",
+      "size": 1,
+      "reported_support": 27,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_17)) 28)",
+      "canonical_str": "((LivesIn (var 0) city_17))",
+      "size": 1,
+      "reported_support": 28,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_18)) 20)",
+      "canonical_str": "((LivesIn (var 0) city_18))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_19)) 21)",
+      "canonical_str": "((LivesIn (var 0) city_19))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_20)) 14)",
+      "canonical_str": "((LivesIn (var 0) city_20))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_21)) 17)",
+      "canonical_str": "((LivesIn (var 0) city_21))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_22)) 18)",
+      "canonical_str": "((LivesIn (var 0) city_22))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_23)) 17)",
+      "canonical_str": "((LivesIn (var 0) city_23))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_24)) 19)",
+      "canonical_str": "((LivesIn (var 0) city_24))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_25)) 24)",
+      "canonical_str": "((LivesIn (var 0) city_25))",
+      "size": 1,
+      "reported_support": 24,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_26)) 21)",
+      "canonical_str": "((LivesIn (var 0) city_26))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_27)) 12)",
+      "canonical_str": "((LivesIn (var 0) city_27))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_28)) 15)",
+      "canonical_str": "((LivesIn (var 0) city_28))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_29)) 18)",
+      "canonical_str": "((LivesIn (var 0) city_29))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_30)) 21)",
+      "canonical_str": "((LivesIn (var 0) city_30))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_31)) 20)",
+      "canonical_str": "((LivesIn (var 0) city_31))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_32)) 25)",
+      "canonical_str": "((LivesIn (var 0) city_32))",
+      "size": 1,
+      "reported_support": 25,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_33)) 23)",
+      "canonical_str": "((LivesIn (var 0) city_33))",
+      "size": 1,
+      "reported_support": 23,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_34)) 31)",
+      "canonical_str": "((LivesIn (var 0) city_34))",
+      "size": 1,
+      "reported_support": 31,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_35)) 18)",
+      "canonical_str": "((LivesIn (var 0) city_35))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_36)) 18)",
+      "canonical_str": "((LivesIn (var 0) city_36))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_37)) 21)",
+      "canonical_str": "((LivesIn (var 0) city_37))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_38)) 19)",
+      "canonical_str": "((LivesIn (var 0) city_38))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_39)) 14)",
+      "canonical_str": "((LivesIn (var 0) city_39))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) ai)) 220)",
+      "canonical_str": "((HasSkill (var 0) ai))",
+      "size": 1,
+      "reported_support": 220,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) db)) 179)",
+      "canonical_str": "((HasSkill (var 0) db))",
+      "size": 1,
+      "reported_support": 179,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) math)) 194)",
+      "canonical_str": "((HasSkill (var 0) math))",
+      "size": 1,
+      "reported_support": 194,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) rust)) 186)",
+      "canonical_str": "((HasSkill (var 0) rust))",
+      "size": 1,
+      "reported_support": 186,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) logic)) 212)",
+      "canonical_str": "((HasSkill (var 0) logic))",
+      "size": 1,
+      "reported_support": 212,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) mining)) 194)",
+      "canonical_str": "((HasSkill (var 0) mining))",
+      "size": 1,
+      "reported_support": 194,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) prolog)) 209)",
+      "canonical_str": "((HasSkill (var 0) prolog))",
+      "size": 1,
+      "reported_support": 209,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) python)) 176)",
+      "canonical_str": "((HasSkill (var 0) python))",
+      "size": 1,
+      "reported_support": 176,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_00)) 13)",
+      "canonical_str": "((MemberOf (var 0) org_00))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_01)) 19)",
+      "canonical_str": "((MemberOf (var 0) org_01))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_02)) 16)",
+      "canonical_str": "((MemberOf (var 0) org_02))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_03)) 19)",
+      "canonical_str": "((MemberOf (var 0) org_03))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_04)) 16)",
+      "canonical_str": "((MemberOf (var 0) org_04))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_05)) 12)",
+      "canonical_str": "((MemberOf (var 0) org_05))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_06)) 12)",
+      "canonical_str": "((MemberOf (var 0) org_06))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_07)) 14)",
+      "canonical_str": "((MemberOf (var 0) org_07))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_08)) 14)",
+      "canonical_str": "((MemberOf (var 0) org_08))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_09)) 12)",
+      "canonical_str": "((MemberOf (var 0) org_09))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_10)) 14)",
+      "canonical_str": "((MemberOf (var 0) org_10))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_11)) 15)",
+      "canonical_str": "((MemberOf (var 0) org_11))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_12)) 28)",
+      "canonical_str": "((MemberOf (var 0) org_12))",
+      "size": 1,
+      "reported_support": 28,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_13)) 20)",
+      "canonical_str": "((MemberOf (var 0) org_13))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_14)) 10)",
+      "canonical_str": "((MemberOf (var 0) org_14))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_15)) 19)",
+      "canonical_str": "((MemberOf (var 0) org_15))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_16)) 15)",
+      "canonical_str": "((MemberOf (var 0) org_16))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_17)) 14)",
+      "canonical_str": "((MemberOf (var 0) org_17))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_18)) 13)",
+      "canonical_str": "((MemberOf (var 0) org_18))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_19)) 21)",
+      "canonical_str": "((MemberOf (var 0) org_19))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_20)) 12)",
+      "canonical_str": "((MemberOf (var 0) org_20))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_21)) 15)",
+      "canonical_str": "((MemberOf (var 0) org_21))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_22)) 6)",
+      "canonical_str": "((MemberOf (var 0) org_22))",
+      "size": 1,
+      "reported_support": 6,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_23)) 6)",
+      "canonical_str": "((MemberOf (var 0) org_23))",
+      "size": 1,
+      "reported_support": 6,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_24)) 14)",
+      "canonical_str": "((MemberOf (var 0) org_24))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_25)) 15)",
+      "canonical_str": "((MemberOf (var 0) org_25))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_26)) 15)",
+      "canonical_str": "((MemberOf (var 0) org_26))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_27)) 19)",
+      "canonical_str": "((MemberOf (var 0) org_27))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_28)) 12)",
+      "canonical_str": "((MemberOf (var 0) org_28))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_29)) 16)",
+      "canonical_str": "((MemberOf (var 0) org_29))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_30)) 16)",
+      "canonical_str": "((MemberOf (var 0) org_30))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_31)) 13)",
+      "canonical_str": "((MemberOf (var 0) org_31))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_32)) 20)",
+      "canonical_str": "((MemberOf (var 0) org_32))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_33)) 13)",
+      "canonical_str": "((MemberOf (var 0) org_33))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_34)) 15)",
+      "canonical_str": "((MemberOf (var 0) org_34))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_35)) 15)",
+      "canonical_str": "((MemberOf (var 0) org_35))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_36)) 16)",
+      "canonical_str": "((MemberOf (var 0) org_36))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_37)) 14)",
+      "canonical_str": "((MemberOf (var 0) org_37))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_38)) 20)",
+      "canonical_str": "((MemberOf (var 0) org_38))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_39)) 14)",
+      "canonical_str": "((MemberOf (var 0) org_39))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_40)) 12)",
+      "canonical_str": "((MemberOf (var 0) org_40))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_41)) 13)",
+      "canonical_str": "((MemberOf (var 0) org_41))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_42)) 23)",
+      "canonical_str": "((MemberOf (var 0) org_42))",
+      "size": 1,
+      "reported_support": 23,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_43)) 12)",
+      "canonical_str": "((MemberOf (var 0) org_43))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_44)) 16)",
+      "canonical_str": "((MemberOf (var 0) org_44))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_45)) 16)",
+      "canonical_str": "((MemberOf (var 0) org_45))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_46)) 18)",
+      "canonical_str": "((MemberOf (var 0) org_46))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_47)) 17)",
+      "canonical_str": "((MemberOf (var 0) org_47))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_48)) 13)",
+      "canonical_str": "((MemberOf (var 0) org_48))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_49)) 8)",
+      "canonical_str": "((MemberOf (var 0) org_49))",
+      "size": 1,
+      "reported_support": 8,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_50)) 13)",
+      "canonical_str": "((MemberOf (var 0) org_50))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_51)) 20)",
+      "canonical_str": "((MemberOf (var 0) org_51))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_52)) 17)",
+      "canonical_str": "((MemberOf (var 0) org_52))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((WorksWith (var 0) (var 1))) 2204)",
+      "canonical_str": "((WorksWith (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 2204,
+      "relative_support": null
+    }
+  ]
+}

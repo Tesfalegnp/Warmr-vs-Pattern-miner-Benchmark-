@@ -1,0 +1,92 @@
+{
+  "experiment_id": "ugly_sodaDrinker__warmr__baseline__d1_s2",
+  "dataset": "ugly_sodaDrinker",
+  "dataset_label": "ugly-sodaDrinker",
+  "facts_count": 60,
+  "keys_count": 20,
+  "algorithm": "WARMR",
+  "mode": "baseline",
+  "depth": 1,
+  "min_support": 2,
+  "rep": 4,
+  "status": "Completed",
+  "status_reason": null,
+  "returncode": 0,
+  "wall_time_ms": 124.20660600037081,
+  "wall_time_s": 0.12420660600037081,
+  "user_cpu_s": 0.04,
+  "sys_cpu_s": 0.08,
+  "cpu_time_s": 0.12,
+  "max_rss_kb": 8060,
+  "max_rss_mib": 7.87109375,
+  "candidate_count": 5,
+  "candidates_by_depth": {
+    "1": 5
+  },
+  "raw_pattern_count": 5,
+  "unique_canonical_count": 5,
+  "duplicates_removed": 0,
+  "per_depth_raw_counts": {
+    "1": 5
+  },
+  "per_depth_unique_counts": {
+    "1": 5
+  },
+  "stdout_ref": "raw_runs/ugly_sodaDrinker__warmr__baseline__d1_s2/rep_4.stdout",
+  "stderr_ref": "raw_runs/ugly_sodaDrinker__warmr__baseline__d1_s2/rep_4.stderr",
+  "record_ref": "raw_runs/ugly_sodaDrinker__warmr__baseline__d1_s2/rep_4.json",
+  "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/ugly-sodaDrinker/ugly-sodaDrinker.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/ugly-sodaDrinker/ugly-sodaDrinker_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/ugly-sodaDrinker/ugly-sodaDrinker_bias.metta --min-support 2 --max-length 1 --dataset-id ugly_sodaDrinker__warmr__baseline__d1_s2",
+  "seeds_count": null,
+  "patterns": [
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 man)) (length 1) (body ((Inheritance (var 0) (const man)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_sodaDrinker__warmr__baseline__d1_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) man))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 ugly)) (length 1) (body ((Inheritance (var 0) (const ugly)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_sodaDrinker__warmr__baseline__d1_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) ugly))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 human)) (length 1) (body ((Inheritance (var 0) (const human)))) (absolute_support 20) (relative_support 20 20) (classification frequent) (dataset ugly_sodaDrinker__warmr__baseline__d1_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) human))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 woman)) (length 1) (body ((Inheritance (var 0) (const woman)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_sodaDrinker__warmr__baseline__d1_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) woman))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 sodaDrinker)) (length 1) (body ((Inheritance (var 0) (const sodaDrinker)))) (absolute_support 10) (relative_support 10 20) (classification frequent) (dataset ugly_sodaDrinker__warmr__baseline__d1_s2) (min_support 2))",
+      "canonical_str": "((Inheritance (var 0) sodaDrinker))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    }
+  ]
+}

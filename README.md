@@ -1,220 +1,112 @@
-# WARMR and Pattern Miner MM2 Benchmark
+# WARMR vs Pattern-miner-mm2 Benchmark
 
-This project compares two systems that find patterns in relational data: **WARMR** and **Pattern-miner-MM2**. The benchmark includes six datasets, from a five-fact Parent example to a 10,000-fact synthetic dataset.
+A reproducible, scientifically aligned benchmark comparing **WARMR** (`warmr-experiment`) and **Pattern-miner-mm2** (`conjunction-expansion-triplet.metta` & `frequent-pattern-miner.metta`) on the MORK/MM2 engine across **6 datasets** (`5` to `10,000` facts), **depths 1–4**, **Baseline and Aligned** modes, and **8 independent repetitions** per configuration.
 
-It measures runtime and memory, compares the patterns each system finds, and independently checks the reported support counts. The goal is to show what each system does under the tested configurations, including where a comparison is not like-for-like.
+> **Full Technical Report:** [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md)  
+> **Copy-Paste Demo Commands:** [`DEMO_RUN_COMMANDS.md`](DEMO_RUN_COMMANDS.md)
 
-## Main Findings
+## Key Findings
 
-- **The systems find the same patterns when their candidate inputs are aligned.** For the Small, Medium, Large, and Very Large datasets, matching Pattern Miner seeds to WARMR's bias gives exact pattern-set agreement at depth 1 (`J = 1.000`). The Ugly-sodaDrinker results also match when Pattern Miner outputs from each depth are combined.
-- **The baseline differences mostly reflect different inputs.** For example, the baseline Pattern Miner runs use only three relational seeds, while WARMR also searches constant-based patterns. When the seed sets differ, pattern counts are not a fair measure of which miner can find more.
-- **The faster system depends on search depth and configuration.** With aligned depth-1 inputs, Pattern Miner takes about 3.6 to 3.8 times less end-to-end time than WARMR on the Medium, Large, and Very Large datasets. In the depth-2 probes, it takes 3.35 times longer on Large and 5.27 times longer on Very Large. Those probes also search different candidate spaces, so treat them as measured workload comparisons, not universal speed rankings.
-- **The systems count support differently.** WARMR counts distinct key entities that match at least once. Pattern Miner counts all complete variable assignments that match. An independently implemented evaluator checked the reported values, with zero mismatches.
-- **Pattern Miner has a specific runtime requirement and output behavior.** The tested `main` branch requires a MORK build with the `count-fast` sink. A run reports patterns at the requested maximum size, not all sizes up to it.
-
-For the detailed correctness verdict, including what was verified and why some pattern sets differ, see [Algorithm Correctness and Pattern-Set Comparison](docs/ALGORITHM_CORRECTNESS_COMPARISON.md).
-
-## How to Read This Page
-
-The results table below gives representative measurements; the linked report contains individual repetitions, detailed comparisons, validation methods, and limitations. `d` means pattern depth (the number of relations in a pattern), and `s` means minimum support. `J` is the Jaccard similarity between two pattern sets: `1.000` means the sets match exactly; `0` means they have no patterns in common.
-
-“Aligned” means both systems were given equivalent candidate patterns to examine. “Baseline” means the original configurations, which can use different candidate inputs. Keep that distinction in mind when comparing pattern counts or runtimes.
-
----
+- **Independent Correctness Verification:** All `6538` emitted pattern instances across `52` completed 8-repetition configurations passed independent relational validation (`0` support mismatches, `0` invalid patterns).
+- **Exact Parity When Aligned at Depth 1 (`J = 1.000`):** Aligning Pattern-miner-mm2's seeds to WARMR's `*_bias.metta` yields exact canonical pattern agreement on `Small` (13/13), `Medium` (28/28), `Large` (57/57), and `Very Large` (104/104). On `ugly-sodaDrinker`, cumulative pattern sets match **100% across all four depths `1..4`** (`5`, `14`, `20`, `21` patterns).
+- **Why Deeper Relational Outputs Diverge:** At `d >= 2`, WARMR only generates directed linear chains (plus hardcoded `attribute` constants), whereas Pattern-miner-mm2 generates all connected graph motifs (fan-out stars, in-branches, reverse cycles, parallel edges, and constant-relational combinations) and retains occasional isomorphic duplicates caused by sorting atoms before alpha-renaming.
+- **Runtime & Memory Crossover:** Pattern-miner-mm2 is faster at `d=1` across all dataset sizes, but WARMR scales far better at `d >= 2` on dense graphs: WARMR keeps peak RSS between `7.9–10.4 MiB` and completes `Medium d=4` (`763 ms`), `Large d=3` (`5.31 s`), and `Very Large d=3` (`10.29 s`), whereas Pattern-miner-mm2 hits `145.4 MiB` / `31.13 s` at `Very Large d=2` aligned and times out (>60 s) at `d=3` on `Large` and `Very Large`.
+- **Distinct Support Definitions:** WARMR counts distinct `positive_example` keys with at least one matching proof; Pattern-miner-mm2 counts all complete homomorphic variable assignments (`count-fast`).
 
 ## Visual Overview
 
----
+### 1. Unified Experimental Matrix (6 Datasets × Depths 1–4 × Baseline & Aligned)
 
-## Visual Overview
+![Unified Experimental Matrix](results/plots/01_experimental_matrix_status.png)
 
-### 1. Depth-1 Scaling Across Small → Medium → Large → Very Large (`100` to `10,000` Facts)
+### 2. Runtime & Peak Memory Scaling vs Dataset Size (`d=1` and `d=2`)
 
-Pattern-miner-MM2 scales near-linearly at `d=1` even when aligned to all `57` (`Large`) and `104` (`Very Large`) bias patterns, while both miners stay under `10.5 MB` peak RSS.
+![Runtime and Memory vs Dataset Size](results/plots/02_runtime_memory_vs_dataset_size.png)
 
-![Depth-1 Runtime and Memory Scaling](results/plots/validated_scaling_d1_small_to_very_large.png)
+### 3. Shared vs Algorithm-Specific Patterns & Jaccard Overlap
 
-### 2. Depth-2 Runtime Crossover on Large (`5k`) and Very Large (`10k`) Graphs
+![Shared vs Algorithm-Specific Patterns](results/plots/05b_shared_vs_specific_patterns.png)
 
-Unconstrained connected joins at `d=2` cause Pattern-miner-MM2 runtime to overtake WARMR as graph density and hub degree grow (`158,924` valuations for `((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))` on `Very Large`).
+## Summary Results (8 Repetitions, 60 s Timeout)
 
-![Depth-2 Runtime Crossover](results/plots/validated_depth2_crossover_large_vs_very_large.png)
+| Dataset (`Facts`) | Depth | Mode | WARMR Median Wall (RSS) | PM Median Wall (RSS) | Exact-Depth Uniq (W / PM / Shared) | Exact-Depth Jaccard | Cumulative Jaccard (`1..d`) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| **Base Parent** (`5`) | 1 | baseline | 116.7 ms (7.96 MiB) | 11.7 ms (6.78 MiB) | 1 / 1 / 1 | 1.000 | 1.000 |
+| **Base Parent** (`5`) | 2 | baseline | 119.5 ms (7.94 MiB) | 35.5 ms (7.07 MiB) | 1 / 3 / 1 | 0.333 | 0.500 |
+| **Base Parent** (`5`) | 3 | baseline | 117.3 ms (7.91 MiB) | 146.3 ms (7.21 MiB) | 0 / 6 / 0 | 0.000 | 0.200 |
+| **Base Parent** (`5`) | 4 | baseline | 117.5 ms (7.94 MiB) | 737.5 ms (7.71 MiB) | 0 / 19 / 0 | 0.000 | 0.069 |
+| **ugly-sodaDrinker** (`60`) | 1 | baseline | 125.5 ms (7.94 MiB) | 17.3 ms (6.85 MiB) | 5 / 5 / 5 | 1.000 | 1.000 |
+| **ugly-sodaDrinker** (`60`) | 2 | baseline | 132.2 ms (8.00 MiB) | 69.2 ms (7.55 MiB) | 9 / 9 / 9 | 1.000 | 1.000 |
+| **ugly-sodaDrinker** (`60`) | 3 | baseline | 133.7 ms (7.94 MiB) | 154.9 ms (7.92 MiB) | 6 / 6 / 6 | 1.000 | 1.000 |
+| **ugly-sodaDrinker** (`60`) | 4 | baseline | 135.8 ms (7.99 MiB) | 216.3 ms (8.29 MiB) | 1 / 1 / 1 | 1.000 | 1.000 |
+| **Small** (`100`) | 1 | baseline | 135.0 ms (7.95 MiB) | 12.2 ms (6.78 MiB) | 13 / 0 / 0 | 0.000 | 0.000 |
+| **Small** (`100`) | 2 | baseline | 126.4 ms (7.91 MiB) | 13.8 ms (6.80 MiB) | 0 / 0 / 0 | undefined | 0.000 |
+| **Small** (`100`) | 3 | baseline | 129.2 ms (7.93 MiB) | 13.6 ms (6.83 MiB) | 0 / 0 / 0 | undefined | 0.000 |
+| **Small** (`100`) | 4 | baseline | 128.0 ms (7.97 MiB) | 12.3 ms (6.86 MiB) | 0 / 0 / 0 | undefined | 0.000 |
+| **Small** (`100`) | 1 | aligned | 135.0 ms (7.95 MiB) | 30.6 ms (6.97 MiB) | 13 / 13 / 13 | 1.000 | 1.000 |
+| **Small** (`100`) | 2 | aligned | 126.4 ms (7.91 MiB) | 530.4 ms (9.98 MiB) | 0 / 37 / 0 | 0.000 | 0.260 |
+| **Small** (`100`) | 3 | aligned | 129.2 ms (7.93 MiB) | 2.13 s (18.10 MiB) | 0 / 18 / 0 | 0.000 | 0.191 |
+| **Small** (`100`) | 4 | aligned | 128.0 ms (7.97 MiB) | 3.32 s (21.79 MiB) | 0 / 3 / 0 | 0.000 | 0.183 |
+| **Medium** (`1,000`) | 1 | baseline | 168.0 ms (7.99 MiB) | 15.6 ms (7.01 MiB) | 28 / 3 / 3 | 0.107 | 0.107 |
+| **Medium** (`1,000`) | 2 | baseline | 191.6 ms (7.95 MiB) | 212.4 ms (7.36 MiB) | 9 / 23 / 9 | 0.391 | 0.235 |
+| **Medium** (`1,000`) | 3 | baseline | 315.8 ms (8.00 MiB) | 6.98 s (9.26 MiB) | 27 / 184 / 27 | 0.147 | 0.166 |
+| **Medium** (`1,000`) | 4 | baseline | 763.0 ms (7.93 MiB) | Timeout (>60s) | Not comparable | — | — |
+| **Medium** (`1,000`) | 1 | aligned | 168.0 ms (7.99 MiB) | 47.5 ms (7.16 MiB) | 28 / 28 / 28 | 1.000 | 1.000 |
+| **Medium** (`1,000`) | 2 | aligned | 191.6 ms (7.95 MiB) | 1.83 s (17.37 MiB) | 9 / 247 / 9 | 0.036 | 0.135 |
+| **Medium** (`1,000`) | 3 | aligned | 315.8 ms (8.00 MiB) | 44.76 s (114.03 MiB) | 27 / 2445 / 27 | 0.011 | 0.024 |
+| **Medium** (`1,000`) | 4 | aligned | 763.0 ms (7.93 MiB) | Timeout (>60s) | Not comparable | — | — |
+| **Large** (`5,000`) | 1 | baseline | 376.7 ms (7.94 MiB) | 28.6 ms (7.43 MiB) | 57 / 3 / 3 | 0.053 | 0.053 |
+| **Large** (`5,000`) | 2 | baseline | 712.4 ms (8.00 MiB) | 2.48 s (7.79 MiB) | 9 / 32 / 9 | 0.281 | 0.135 |
+| **Large** (`5,000`) | 3 | baseline | 5.31 s (8.13 MiB) | Timeout (>60s) | Not comparable | — | — |
+| **Large** (`5,000`) | 4 | baseline | Timeout (>60s) | Timeout (>60s) | Not comparable | — | — |
+| **Large** (`5,000`) | 1 | aligned | 376.7 ms (7.94 MiB) | 103.0 ms (7.61 MiB) | 57 / 57 / 57 | 1.000 | 1.000 |
+| **Large** (`5,000`) | 2 | aligned | 712.4 ms (8.00 MiB) | 9.64 s (48.94 MiB) | 9 / 549 / 9 | 0.016 | 0.109 |
+| **Large** (`5,000`) | 3 | aligned | 5.31 s (8.13 MiB) | Timeout (>60s) | Not comparable | — | — |
+| **Large** (`5,000`) | 4 | aligned | Timeout (>60s) | Timeout (>60s) | Not comparable | — | — |
+| **Very Large** (`10,000`) | 1 | baseline | 759.3 ms (9.83 MiB) | 46.6 ms (8.17 MiB) | 104 / 3 / 3 | 0.029 | 0.029 |
+| **Very Large** (`10,000`) | 2 | baseline | 1.47 s (9.92 MiB) | 8.30 s (8.29 MiB) | 9 / 27 / 9 | 0.333 | 0.092 |
+| **Very Large** (`10,000`) | 3 | baseline | 10.29 s (10.36 MiB) | Timeout (>60s) | Not comparable | — | — |
+| **Very Large** (`10,000`) | 4 | baseline | Timeout (>60s) | Timeout (>60s) | Not comparable | — | — |
+| **Very Large** (`10,000`) | 1 | aligned | 759.3 ms (9.83 MiB) | 181.9 ms (8.16 MiB) | 104 / 104 / 104 | 1.000 | 1.000 |
+| **Very Large** (`10,000`) | 2 | aligned | 1.47 s (9.92 MiB) | 31.13 s (145.36 MiB) | 9 / 973 / 9 | 0.009 | 0.105 |
+| **Very Large** (`10,000`) | 3 | aligned | 10.29 s (10.36 MiB) | Timeout (>60s) | Not comparable | — | — |
+| **Very Large** (`10,000`) | 4 | aligned | Timeout (>60s) | Timeout (>60s) | Not comparable | — | — |
 
-### 3. Normalized Pattern Identity Similarity (`SAME` / `PARTIALLY SAME` / `WARMR ONLY`)
-
-Rather than comparing raw counts alone, every output is alpha-normalized and atom-order canonicalized to measure true structural overlap (`Jaccard = |Intersection| / |Union|`).
-
-![Normalized Pattern Identity Similarity](results/plots/validated_pattern_identity_jaccard.png)
-
----
-
-## Summary Results Table (`main` Branches, 5 Repetitions Each)
-
-| Dataset (`Facts`) | Config / Mode | WARMR Wall Median | PM Wall Median | WARMR RSS | PM RSS | WARMR Patterns (Unique) | PM Patterns (Unique / Raw) | Discovered Pattern Comparison (Jaccard) |
-|---|---|---:|---:|---:|---:|---:|---:|---|
-| **Parent** (`5`) | `d=2, s=1` *(single run)* | `141.19 ms` | `37.09 ms` | `8,072 KB` | `7,144 KB` | `2` | `3` (`4` raw) | **PARTIALLY SAME** (`0.250`) |
-| **Parent** (`5`) | `d=2, s=1` *(cumulative `d=1..2`)* | — | — | — | — | `2` | `4` (`5` raw) | **PARTIALLY SAME** (`0.500`) |
-| **Ugly** (`60`) | `d=1, s=1` | `128.11 ms` | `18.05 ms` | `8,088 KB` | `6,852 KB` | `5` | `5` (`5` raw) | **SAME** (`1.000`) |
-| **Ugly** (`60`) | `d=2, s=2` *(cumulative `d=1..2`)* | `145.12 ms` | `74.10 ms` *(d=2)* | `8,088 KB` | `7,588 KB` | `14` | `14` (`14` raw) | **SAME** (`1.000`) |
-| **Ugly** (`60`) | `d=3, s=2` *(cumulative `d=1..3`)* | `137.96 ms` | `151.85 ms` *(d=3)* | `8,088 KB` | `8,124 KB` | `20` | `20` (`20` raw) | **SAME** (`1.000`) |
-| **Small** (`100`) | `d=1, s=2` *(baseline)* | `137.18 ms` | `12.69 ms` | `8,040 KB` | `6,880 KB` | `13` | `0` (`0` raw) | **WARMR ONLY** (`0.000`) |
-| **Small** (`100`) | `d=1, s=2` *(aligned `14` seeds)* | `137.18 ms` | — *(single ctrl)* | `8,040 KB` | — | `13` | `13` (`13` raw) | **SAME** (`1.000`) |
-| **Medium** (`1,000`) | `d=1, s=5` *(baseline)* | `170.96 ms` | `19.49 ms` | `8,008 KB` | `6,960 KB` | `28` | `3` (`3` raw) | **PARTIALLY SAME** (`0.107`) |
-| **Medium** (`1,000`) | `d=1, s=5` *(aligned `28` seeds)* | `170.96 ms` | `48.03 ms` *(ctrl)* | `8,008 KB` | — | `28` | `28` (`28` raw) | **SAME** (`1.000`) |
-| **Large** (`5,000`) | `d=1, s=5` *(baseline)* | `359.21 ms` | `29.35 ms` | `8,136 KB` | `7,632 KB` | `57` | `3` (`3` raw) | **PARTIALLY SAME** (`0.053`) |
-| **Large** (`5,000`) | `d=1, s=5` *(aligned `57` seeds)* | `359.21 ms` | `100.12 ms` | `8,136 KB` | `7,752 KB` | `57` | `57` (`57` raw) | **SAME** (`1.000`) |
-| **Large** (`5,000`) | `d=2, s=5` *(depth-2 probe)* | `714.91 ms` | `2,395.26 ms` | `8,124 KB` | `8,056 KB` | `66` | `32` (`35` raw) | **PARTIALLY SAME** (`0.101`) |
-| **Very Large** (`10,000`) | `d=1, s=5` *(baseline)* | `703.30 ms` | `42.75 ms` | `10,052 KB` | `8,268 KB` | `104` | `3` (`3` raw) | **PARTIALLY SAME** (`0.029`) |
-| **Very Large** (`10,000`) | `d=1, s=5` *(aligned `104` seeds)* | `703.30 ms` | `186.81 ms` | `10,052 KB` | `8,388 KB` | `104` | `104` (`104` raw) | **SAME** (`1.000`) |
-| **Very Large** (`10,000`) | `d=2, s=5` *(depth-2 probe)* | `1,460.38 ms` | `7,693.49 ms` | `10,168 KB` | `8,460 KB` | `113` | `27` (`30` raw) | **PARTIALLY SAME** (`0.069`) |
-
-*Full individual run metrics, min/max ranges, CPU times, and raw logs are archived in [`docs/VALIDATED_BENCHMARK_RESULTS.md`](docs/VALIDATED_BENCHMARK_RESULTS.md), [`results/independent-validation/`](results/independent-validation/), and [`results/extended-validation/`](results/extended-validation/).*
-
----
-
-## Systems & Support Semantics
-
-| System | Implementation Role | Support Semantics |
-|---|---|---|
-| **WARMR** | Independent MeTTa/MM2 implementation of Dehaspe–Toivonen-style relational mining using a key domain, declarative language bias (`modeh`/`modeb`/`type_constant`), typed argument modes (`+`, `-`, `#`), and BFS specialization. | **Key-projected:** counts distinct `positive_example` keys with at least one matching proof (multi-proofs collapse to `1`). |
-| **Pattern-miner-mm2** | Hyperon MORK/MM2 miner (`conjunction-expansion-triplet.metta` standalone + `frequent-pattern-miner.metta` integrated) expanding connected binary triplet conjunctions with `support-cache`. | **Valuation-based:** counts all complete matching homomorphic variable substitutions (`count-fast`). |
-
-### Concrete Output Examples
-
-**5-fact Parent chain (`Parent(X,Y) AND Parent(Y,Z)`):**
-
-```text
-# WARMR (2 distinct ancestor keys: abel, bereket out of 7 individuals)
-(warmr_pattern (id (cand_l2_chain parent parent)) (length 2) (body ((parent (var 0) (var 1)) (parent (var 1) (var 2)))) (absolute_support 2) (relative_support 2 7) (classification frequent) (dataset parent_5facts_d2) (min_support 1))
-
-# Pattern-miner-mm2 (3 complete valuations; also emits isomorphic ((parent (var 0) (var 1)) (parent (var 2) (var 0))) duplicate)
-(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 1) (var 2))) 3)
-```
-
-**Very Large `d=1` (`10,000` facts, `800` people):**
-
-```text
-# WARMR (key-projected prevalence: 779 distinct people have at least one Friend)
-(warmr_pattern (id (cand_l1 Friend var1)) (length 1) (body ((Friend (var 0) (var 1)))) (absolute_support 779) (relative_support 779 800) (classification frequent) (dataset very_large_d1_s5) (min_support 5))
-
-# Pattern-miner-mm2 (valuation count: 3,148 total Friend edges)
-(expanded-conjunct 1 ((Friend (var 0) (var 1))) 3148)
-```
-
----
-
-## Repository Layout
+## Repository Structure
 
 ```text
 .
-├── datasets/
-│   ├── manifest.json                         # Dataset metadata and SHA-256 checksums
-│   ├── base-parent/                          # 5-fact parent dataset + individual/tuple keys
-│   ├── small/                                # 100 facts (HasSkill, LivesIn, MemberOf)
-│   ├── medium/                               # 1,000 facts (all 6 predicates)
-│   ├── large/                                # 5,000 facts (all 6 predicates)
-│   └── very_large/                           # 10,000 facts (all 6 predicates)
+├── datasets/                              # All 6 centralized datasets + SHA-256 manifest.json
 ├── docs/
-│   └── VALIDATED_BENCHMARK_RESULTS.md        # Full independent + Large/Very Large validation report
+│   └── BENCHMARK_REPORT.md                # Full 11-section validated benchmark report
 ├── scripts/
-│   ├── generate_datasets.py                  # Deterministic synthetic dataset generator
-│   ├── validate_patterns.py                  # Independent S-expr parser, canonicalizer, comparator & support oracle
-│   ├── run_independent_validation.py         # 5-rep main-branch baseline validation runner
-│   ├── run_controlled_and_expressiveness.py  # Controlled alignment, Prolog oracle & 8 expressiveness tests
-│   ├── run_extended_validation.py            # Large (5k) & Very Large (10k) benchmark + d=2 probe runner
-│   ├── generate_validated_plots.py           # Generates validated scaling, crossover & Jaccard charts
-│   ├── run_benchmarks.py                     # Original baseline runner
-│   ├── run_expressiveness_tests.sh           # Original expressiveness script
-│   ├── generate_plots.py                     # Original ugly-sodaDrinker plots
-│   └── md_to_pdf.py / txt_to_pdf.py
+│   ├── benchmark_config.py                # Single source of truth for datasets, depths, reps, timeout
+│   ├── validate_patterns.py               # Canonicalizer, comparator & Tree-DP/MRV support validator
+│   ├── run_benchmark_suite.py             # Unified 8-repetition runner (raw logs + per-run JSON)
+│   ├── analyze_and_report.py              # Post-hoc validation, summaries & discovery-gap analysis
+│   ├── generate_benchmark_plots.py        # Generates all 9 charts & architecture diagram
+│   ├── run_controlled_and_expressiveness.py # SWI-Prolog oracle, integrated PM & 8 expressiveness tests
+│   ├── generate_datasets.py               # Deterministic synthetic KB generator
+│   └── generate_docs.py                   # Generates report, README, and demo commands from results
 ├── results/
-│   ├── independent-validation/               # 5-rep baseline logs, comparisons, controlled & expressiveness results
-│   ├── extended-validation/                  # Large & Very Large logs, raw outputs, support checks & unified CSV/JSON
-│   ├── plots/                                # Original + validated scaling/crossover/Jaccard PNG charts
-│   ├── benchmark-summary.csv / .json         # Original historical benchmark summary (preserved)
-│   └── representation_tests.txt              # Original expressiveness output (preserved)
-├── report/
-│   ├── experimental-comparison-report.md     # Initial experimental comparison report (preserved)
-│   └── experimental-comparison-report.pdf
-└── LICENSE
+│   ├── unified-benchmark/                 # Complete 8-rep raw runs, summaries, comparisons & validations
+│   ├── plots/                             # 9 verified PNG charts & architecture diagram
+│   ├── benchmark-summary.csv / .json      # Historical initial study output (preserved)
+│   └── representation_tests.txt           # Historical initial expressiveness output (preserved)
+└── report/                                # Historical initial report (preserved)
 ```
 
----
+## Quick Reproduction
 
-## Datasets
-
-| Dataset | Facts | People | Distinct Symbols | Predicates |
-|---|---:|---:|---:|---|
-| **Base Parent** | `5` | `7` | `7` | `parent` (`5`) |
-| **ugly-sodaDrinker** | `60` *(WARMR)* / `59` *(PM repo)* | `20` | `25` | `Inheritance` (`60` / `59`) |
-| **Small** | `100` | `30` | `43` | `HasSkill` (`64`), `LivesIn` (`30`), `MemberOf` (`6`) |
-| **Medium** | `1,000` | `150` | `175` | `HasSkill` (`284`), `Parent` (`198`), `LivesIn` (`150`), `MemberOf` (`150`), `Friend` (`146`), `WorksWith` (`72`) |
-| **Large** | `5,000` | `400` | `454` | `Friend` (`1,604`), `WorksWith` (`1,040`), `HasSkill` (`817`), `Parent` (`739`), `LivesIn` (`400`), `MemberOf` (`400`) |
-| **Very Large** | `10,000` | `800` | `901` | `Friend` (`3,148`), `WorksWith` (`2,204`), `HasSkill` (`1,570`), `Parent` (`1,478`), `LivesIn` (`800`), `MemberOf` (`800`) |
-
----
-
-## Prerequisites & Reproducing the Validated Benchmarks
-
-The validation scripts expect:
-- `~/Projects/warmr-experiment` on `main` (`2a59963`)
-- `~/Projects/Pattern-miner-mm2` on `main` (`153afda`)
-- `~/Projects/warmr-pattern-miner-benchmark` on `main`
-- A **MORK binary wired with `MM2-Helper` `count-fast` and `mm2-stdlib`** (using `Pattern-miner-mm2/scripts/setup-mork-mm2-deps.sh`). Note that a host MORK build lacking `install_fast_count_sink.sh` panics on `Pattern-miner-mm2` `main` (`unrecognized sink` for `count-fast`).
-- GNU `/usr/bin/time`, Python 3 (`pandas`, `matplotlib`), and optionally `swipl` (SWI-Prolog) for the Prolog oracle.
+Prerequisites: `~/Projects/warmr-experiment`, `~/Projects/Pattern-miner-mm2`, `/home/hope/.local/bin/mork` (with `count-fast`), `/usr/bin/time`, Python 3 (`matplotlib`), and `swipl`.
 
 ```bash
-# 1. Build an isolated count-fast-enabled MORK binary (without altering ~/Projects/MORK)
-mkdir -p /tmp/mork-build && cp -a ~/Projects/MORK /tmp/mork-build/MORK
-rm -rf /tmp/mork-build/MORK/target && git -C /tmp/mork-build/MORK checkout -- .
-rm -f /tmp/mork-build/MORK/kernel/src/helper_ext.rs
-ln -s ~/Projects/PathMap /tmp/mork-build/PathMap
-bash ~/Projects/Pattern-miner-mm2/scripts/setup-mork-mm2-deps.sh \
-  /tmp/mork-build/MORK ~/Projects/MM2-Helper ~/Projects/mm2-stdlib
-(cd /tmp/mork-build/MORK/kernel && cargo +nightly build --release --offline)
-
-# 2. Run 5-rep baseline validation, controlled aligned tests, and expressiveness suite
-python3 scripts/run_independent_validation.py
+python3 scripts/run_benchmark_suite.py --reps 8 --timeout 60
+python3 scripts/analyze_and_report.py
 python3 scripts/run_controlled_and_expressiveness.py
-
-# 3. Run extended Large (5k) & Very Large (10k) benchmarks + d=2 probes
-python3 scripts/run_extended_validation.py
-
-# 4. Generate validated scaling, crossover, and pattern-identity plots
-MPLCONFIGDIR=/tmp/mpl python3 scripts/generate_validated_plots.py
+MPLCONFIGDIR=/tmp/mpl python3 scripts/generate_benchmark_plots.py
+python3 scripts/generate_docs.py
 ```
-
----
-
-## Expressiveness & Capability Summary (Experimentally Verified)
-
-| Capability / Test Case | WARMR (`run-warmr.sh`) | Pattern-miner-MM2 (`main`) |
-|---|---|---|
-| **Relational chains** `parent(X,Y), parent(Y,Z)` | Supported (`support = 2` keys) | Supported (`support = 3` valuations; emits 1 isomorphic duplicate) |
-| **Branching / fan-out** `parent(X,Y), parent(X,Z)` | Omitted (redundant under key-projection) | Supported (`support = 7` homomorphic valuations) |
-| **Slot-2 constants** `Inheritance(X, man)` | Supported via `#` mode + `type_constant` | Supported via explicit seed or integrated mode |
-| **Slot-1 constants** `parent(abel, Y)` | `0` patterns (`search-loop` lacks `(#, -)` rule) | Supported (`(parent abel (var 0))`, support `2`) |
-| **Repeated variables** `parent(X, X)` | `0` patterns (`search-loop` lacks `(+, +)` rule) | Supported in standalone seed mode (`support = 1`) |
-| **Reverse edges** `parent(X,Y), parent(Y,X)` | `0` reverse cycles (generates chain only) | Supported (`support = 2`) |
-| **Nested MeTTa terms** `(Relation (Person A) (Person H))` | Treated as opaque keys only | Integrated mode abstracts nested subterms (`14` patterns) |
-| **Higher-arity relations** (`3-ary`, `4-ary`) | Supported at L1+L2 (`4-ary` L2 emits 2 duplicates) | Counts 3/4-ary seeds at `d=1`; `0` patterns at `d=2` (triplet expander) |
-
----
-
-## Historical Study Charts (`ugly-sodaDrinker`, Initial Study)
-
-The original study charts generated by `scripts/generate_plots.py` from `results/benchmark-summary.csv` are preserved under `results/plots/`:
-
-- [`results/plots/runtime_vs_depth_ugly.png`](results/plots/runtime_vs_depth_ugly.png)
-- [`results/plots/memory_vs_depth_ugly.png`](results/plots/memory_vs_depth_ugly.png)
-- [`results/plots/patterns_count_comparison.png`](results/plots/patterns_count_comparison.png)
-
-## Full Reports & Presentation Cheatsheet
-
-- **Six-chart Visual Benchmark Guide:** [`docs/validated_benchmark.md`](docs/validated_benchmark.md)
-- **Live Presentation Copy-Paste Commands:** [`DEMO_RUN_COMMANDS.md`](DEMO_RUN_COMMANDS.md)
-- **Primary Validated & Extended Report (Small → Very Large):** [`docs/VALIDATED_BENCHMARK_RESULTS.md`](docs/VALIDATED_BENCHMARK_RESULTS.md)
-- **Initial Comparison Report (Historical):** [`report/experimental-comparison-report.md`](report/experimental-comparison-report.md) ([PDF](report/experimental-comparison-report.pdf))
 
 ## License
 

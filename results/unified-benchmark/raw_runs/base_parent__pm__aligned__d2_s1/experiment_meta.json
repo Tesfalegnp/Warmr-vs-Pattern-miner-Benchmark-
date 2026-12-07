@@ -1,0 +1,17 @@
+{
+  "experiment_id": "base_parent__pm__aligned__d2_s1",
+  "dataset": "base_parent",
+  "dataset_label": "Base Parent",
+  "facts_count": 5,
+  "keys_count": 7,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "aligned",
+  "depth": 2,
+  "min_support": 1,
+  "planned_reps": 8,
+  "executed_reps": 0,
+  "status": "Not applicable",
+  "status_reason": "Single relation parent/2 without constants; baseline seeds already equal the full WARMR bias.",
+  "finalized": true,
+  "rep_records": []
+}

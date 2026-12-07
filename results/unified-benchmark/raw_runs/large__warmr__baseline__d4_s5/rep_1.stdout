@@ -1,0 +1,11 @@
+================================================================================
+WARMR Relational Pattern Miner (MORK Engine)
+================================================================================
+Dataset:     /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta
+Keys:        /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta
+Bias:        /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta
+Min Support: 5
+Max Length:  4
+Dataset ID:  large__warmr__baseline__d4_s5
+MORK Binary: /home/hope/.local/bin/mork
+--------------------------------------------------------------------------------

@@ -1,0 +1,106 @@
+{
+  "experiment_id": "ugly_sodaDrinker__pm__baseline__d2_s2",
+  "dataset": "ugly_sodaDrinker",
+  "dataset_label": "ugly-sodaDrinker",
+  "facts_count": 60,
+  "keys_count": 20,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 2,
+  "min_support": 2,
+  "rep": 5,
+  "status": "Completed",
+  "status_reason": null,
+  "returncode": 0,
+  "wall_time_ms": 67.68902600015281,
+  "wall_time_s": 0.06768902600015281,
+  "user_cpu_s": 0.05,
+  "sys_cpu_s": 0.01,
+  "cpu_time_s": 0.060000000000000005,
+  "max_rss_kb": 7764,
+  "max_rss_mib": 7.58203125,
+  "candidate_count": 15,
+  "candidates_by_depth": {
+    "1": 5,
+    "2": 10
+  },
+  "raw_pattern_count": 9,
+  "unique_canonical_count": 9,
+  "duplicates_removed": 0,
+  "per_depth_raw_counts": {
+    "2": 9
+  },
+  "per_depth_unique_counts": {
+    "2": 9
+  },
+  "stdout_ref": "raw_runs/ugly_sodaDrinker__pm__baseline__d2_s2/rep_5.stdout",
+  "stderr_ref": "raw_runs/ugly_sodaDrinker__pm__baseline__d2_s2/rep_5.stderr",
+  "record_ref": "raw_runs/ugly_sodaDrinker__pm__baseline__d2_s2/rep_5.json",
+  "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/ugly_sodaDrinker__pm__baseline__d2_s2.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/ugly-sodaDrinker/ugly-sodaDrinker.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+  "seeds_count": 5,
+  "patterns": [
+    {
+      "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) man) (Inheritance (var 0) ugly)) 5)",
+      "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) man) (Inheritance (var 0) human)) 10)",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) man))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker)) 5)",
+      "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) ugly) (Inheritance (var 0) human)) 10)",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) ugly) (Inheritance (var 0) woman)) 5)",
+      "canonical_str": "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) ugly) (Inheritance (var 0) sodaDrinker)) 5)",
+      "canonical_str": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) human) (Inheritance (var 0) woman)) 10)",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker)) 10)",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) woman) (Inheritance (var 0) sodaDrinker)) 5)",
+      "canonical_str": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    }
+  ]
+}

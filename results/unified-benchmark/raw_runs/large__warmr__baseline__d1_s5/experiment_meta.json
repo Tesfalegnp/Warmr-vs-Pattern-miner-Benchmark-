@@ -1,0 +1,349 @@
+{
+  "experiment_id": "large__warmr__baseline__d1_s5",
+  "dataset": "large",
+  "dataset_label": "Large",
+  "facts_count": 5000,
+  "keys_count": 400,
+  "algorithm": "WARMR",
+  "mode": "baseline",
+  "depth": 1,
+  "min_support": 5,
+  "planned_reps": 8,
+  "executed_reps": 8,
+  "status": "Completed",
+  "status_reason": null,
+  "seeds_count": null,
+  "warmr_candidate_stats": {
+    "available": true,
+    "total_candidates": 57,
+    "candidates_by_depth": {
+      "1": 57
+    },
+    "candidate_frequent_count": 57,
+    "candidate_infrequent_count": 0,
+    "prune_branch_count": 0
+  },
+  "finalized": true,
+  "rep_records": [
+    {
+      "experiment_id": "large__warmr__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "WARMR",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 1,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 368.7589389992354,
+      "wall_time_s": 0.3687589389992354,
+      "user_cpu_s": 0.26,
+      "sys_cpu_s": 0.11,
+      "cpu_time_s": 0.37,
+      "max_rss_kb": 8168,
+      "max_rss_mib": 7.9765625,
+      "candidate_count": 57,
+      "candidates_by_depth": {
+        "1": 57
+      },
+      "raw_pattern_count": 57,
+      "unique_canonical_count": 57,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 57
+      },
+      "per_depth_unique_counts": {
+        "1": 57
+      },
+      "stdout_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_1.stdout",
+      "stderr_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_1.stderr",
+      "record_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_1.json",
+      "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta --min-support 5 --max-length 1 --dataset-id large__warmr__baseline__d1_s5",
+      "seeds_count": null
+    },
+    {
+      "experiment_id": "large__warmr__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "WARMR",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 2,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 387.06307300162734,
+      "wall_time_s": 0.38706307300162734,
+      "user_cpu_s": 0.27,
+      "sys_cpu_s": 0.11,
+      "cpu_time_s": 0.38,
+      "max_rss_kb": 8064,
+      "max_rss_mib": 7.875,
+      "candidate_count": 57,
+      "candidates_by_depth": {
+        "1": 57
+      },
+      "raw_pattern_count": 57,
+      "unique_canonical_count": 57,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 57
+      },
+      "per_depth_unique_counts": {
+        "1": 57
+      },
+      "stdout_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_2.stdout",
+      "stderr_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_2.stderr",
+      "record_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_2.json",
+      "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta --min-support 5 --max-length 1 --dataset-id large__warmr__baseline__d1_s5",
+      "seeds_count": null
+    },
+    {
+      "experiment_id": "large__warmr__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "WARMR",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 3,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 379.7842740023043,
+      "wall_time_s": 0.3797842740023043,
+      "user_cpu_s": 0.27,
+      "sys_cpu_s": 0.1,
+      "cpu_time_s": 0.37,
+      "max_rss_kb": 8116,
+      "max_rss_mib": 7.92578125,
+      "candidate_count": 57,
+      "candidates_by_depth": {
+        "1": 57
+      },
+      "raw_pattern_count": 57,
+      "unique_canonical_count": 57,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 57
+      },
+      "per_depth_unique_counts": {
+        "1": 57
+      },
+      "stdout_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_3.stdout",
+      "stderr_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_3.stderr",
+      "record_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_3.json",
+      "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta --min-support 5 --max-length 1 --dataset-id large__warmr__baseline__d1_s5",
+      "seeds_count": null
+    },
+    {
+      "experiment_id": "large__warmr__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "WARMR",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 4,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 528.6106169987761,
+      "wall_time_s": 0.5286106169987761,
+      "user_cpu_s": 0.28,
+      "sys_cpu_s": 0.09,
+      "cpu_time_s": 0.37,
+      "max_rss_kb": 8132,
+      "max_rss_mib": 7.94140625,
+      "candidate_count": 57,
+      "candidates_by_depth": {
+        "1": 57
+      },
+      "raw_pattern_count": 57,
+      "unique_canonical_count": 57,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 57
+      },
+      "per_depth_unique_counts": {
+        "1": 57
+      },
+      "stdout_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_4.stdout",
+      "stderr_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_4.stderr",
+      "record_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_4.json",
+      "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta --min-support 5 --max-length 1 --dataset-id large__warmr__baseline__d1_s5",
+      "seeds_count": null
+    },
+    {
+      "experiment_id": "large__warmr__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "WARMR",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 5,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 483.0021560010209,
+      "wall_time_s": 0.4830021560010209,
+      "user_cpu_s": 0.29,
+      "sys_cpu_s": 0.11,
+      "cpu_time_s": 0.39999999999999997,
+      "max_rss_kb": 8016,
+      "max_rss_mib": 7.828125,
+      "candidate_count": 57,
+      "candidates_by_depth": {
+        "1": 57
+      },
+      "raw_pattern_count": 57,
+      "unique_canonical_count": 57,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 57
+      },
+      "per_depth_unique_counts": {
+        "1": 57
+      },
+      "stdout_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_5.stdout",
+      "stderr_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_5.stderr",
+      "record_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_5.json",
+      "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta --min-support 5 --max-length 1 --dataset-id large__warmr__baseline__d1_s5",
+      "seeds_count": null
+    },
+    {
+      "experiment_id": "large__warmr__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "WARMR",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 6,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 354.9036750009691,
+      "wall_time_s": 0.3549036750009691,
+      "user_cpu_s": 0.25,
+      "sys_cpu_s": 0.11,
+      "cpu_time_s": 0.36,
+      "max_rss_kb": 8120,
+      "max_rss_mib": 7.9296875,
+      "candidate_count": 57,
+      "candidates_by_depth": {
+        "1": 57
+      },
+      "raw_pattern_count": 57,
+      "unique_canonical_count": 57,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 57
+      },
+      "per_depth_unique_counts": {
+        "1": 57
+      },
+      "stdout_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_6.stdout",
+      "stderr_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_6.stderr",
+      "record_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_6.json",
+      "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta --min-support 5 --max-length 1 --dataset-id large__warmr__baseline__d1_s5",
+      "seeds_count": null
+    },
+    {
+      "experiment_id": "large__warmr__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "WARMR",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 7,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 368.631268000172,
+      "wall_time_s": 0.368631268000172,
+      "user_cpu_s": 0.27,
+      "sys_cpu_s": 0.1,
+      "cpu_time_s": 0.37,
+      "max_rss_kb": 8296,
+      "max_rss_mib": 8.1015625,
+      "candidate_count": 57,
+      "candidates_by_depth": {
+        "1": 57
+      },
+      "raw_pattern_count": 57,
+      "unique_canonical_count": 57,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 57
+      },
+      "per_depth_unique_counts": {
+        "1": 57
+      },
+      "stdout_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_7.stdout",
+      "stderr_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_7.stderr",
+      "record_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_7.json",
+      "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta --min-support 5 --max-length 1 --dataset-id large__warmr__baseline__d1_s5",
+      "seeds_count": null
+    },
+    {
+      "experiment_id": "large__warmr__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "WARMR",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 8,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 373.5960599988175,
+      "wall_time_s": 0.3735960599988175,
+      "user_cpu_s": 0.28,
+      "sys_cpu_s": 0.09,
+      "cpu_time_s": 0.37,
+      "max_rss_kb": 8180,
+      "max_rss_mib": 7.98828125,
+      "candidate_count": 57,
+      "candidates_by_depth": {
+        "1": 57
+      },
+      "raw_pattern_count": 57,
+      "unique_canonical_count": 57,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 57
+      },
+      "per_depth_unique_counts": {
+        "1": 57
+      },
+      "stdout_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_8.stdout",
+      "stderr_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_8.stderr",
+      "record_ref": "raw_runs/large__warmr__baseline__d1_s5/rep_8.json",
+      "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta --min-support 5 --max-length 1 --dataset-id large__warmr__baseline__d1_s5",
+      "seeds_count": null
+    }
+  ]
+}

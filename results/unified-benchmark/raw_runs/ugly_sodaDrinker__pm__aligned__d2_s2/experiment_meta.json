@@ -1,0 +1,17 @@
+{
+  "experiment_id": "ugly_sodaDrinker__pm__aligned__d2_s2",
+  "dataset": "ugly_sodaDrinker",
+  "dataset_label": "ugly-sodaDrinker",
+  "facts_count": 60,
+  "keys_count": 20,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "aligned",
+  "depth": 2,
+  "min_support": 2,
+  "planned_reps": 8,
+  "executed_reps": 0,
+  "status": "Not applicable",
+  "status_reason": "Baseline seeds already enumerate all 5 attribute constants from ugly-sodaDrinker_bias.metta.",
+  "finalized": true,
+  "rep_records": []
+}

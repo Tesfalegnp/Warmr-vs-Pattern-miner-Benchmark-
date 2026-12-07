@@ -1,0 +1,172 @@
+{
+  "experiment_id": "small__warmr__baseline__d2_s2",
+  "dataset": "small",
+  "dataset_label": "Small",
+  "facts_count": 100,
+  "keys_count": 30,
+  "algorithm": "WARMR",
+  "mode": "baseline",
+  "depth": 2,
+  "min_support": 2,
+  "rep": 1,
+  "status": "Completed",
+  "status_reason": null,
+  "returncode": 0,
+  "wall_time_ms": 123.60519600042608,
+  "wall_time_s": 0.12360519600042608,
+  "user_cpu_s": 0.05,
+  "sys_cpu_s": 0.07,
+  "cpu_time_s": 0.12000000000000001,
+  "max_rss_kb": 8060,
+  "max_rss_mib": 7.87109375,
+  "candidate_count": 17,
+  "candidates_by_depth": {
+    "1": 17
+  },
+  "raw_pattern_count": 13,
+  "unique_canonical_count": 13,
+  "duplicates_removed": 0,
+  "per_depth_raw_counts": {
+    "1": 13
+  },
+  "per_depth_unique_counts": {
+    "1": 13
+  },
+  "stdout_ref": "raw_runs/small__warmr__baseline__d2_s2/rep_1.stdout",
+  "stderr_ref": "raw_runs/small__warmr__baseline__d2_s2/rep_1.stderr",
+  "record_ref": "raw_runs/small__warmr__baseline__d2_s2/rep_1.json",
+  "cmd": "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small_bias.metta --min-support 2 --max-length 2 --dataset-id small__warmr__baseline__d2_s2",
+  "seeds_count": null,
+  "patterns": [
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 ai)) (length 1) (body ((HasSkill (var 0) (const ai)))) (absolute_support 11) (relative_support 11 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((HasSkill (var 0) ai))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": [
+        11,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 db)) (length 1) (body ((HasSkill (var 0) (const db)))) (absolute_support 7) (relative_support 7 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((HasSkill (var 0) db))",
+      "size": 1,
+      "reported_support": 7,
+      "relative_support": [
+        7,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 math)) (length 1) (body ((HasSkill (var 0) (const math)))) (absolute_support 4) (relative_support 4 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((HasSkill (var 0) math))",
+      "size": 1,
+      "reported_support": 4,
+      "relative_support": [
+        4,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 rust)) (length 1) (body ((HasSkill (var 0) (const rust)))) (absolute_support 11) (relative_support 11 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((HasSkill (var 0) rust))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": [
+        11,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 logic)) (length 1) (body ((HasSkill (var 0) (const logic)))) (absolute_support 8) (relative_support 8 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((HasSkill (var 0) logic))",
+      "size": 1,
+      "reported_support": 8,
+      "relative_support": [
+        8,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 mining)) (length 1) (body ((HasSkill (var 0) (const mining)))) (absolute_support 12) (relative_support 12 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((HasSkill (var 0) mining))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_00)) (length 1) (body ((MemberOf (var 0) (const org_00)))) (absolute_support 3) (relative_support 3 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((MemberOf (var 0) org_00))",
+      "size": 1,
+      "reported_support": 3,
+      "relative_support": [
+        3,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 org_02)) (length 1) (body ((MemberOf (var 0) (const org_02)))) (absolute_support 3) (relative_support 3 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((MemberOf (var 0) org_02))",
+      "size": 1,
+      "reported_support": 3,
+      "relative_support": [
+        3,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 prolog)) (length 1) (body ((HasSkill (var 0) (const prolog)))) (absolute_support 7) (relative_support 7 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((HasSkill (var 0) prolog))",
+      "size": 1,
+      "reported_support": 7,
+      "relative_support": [
+        7,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 python)) (length 1) (body ((HasSkill (var 0) (const python)))) (absolute_support 4) (relative_support 4 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((HasSkill (var 0) python))",
+      "size": 1,
+      "reported_support": 4,
+      "relative_support": [
+        4,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_00)) (length 1) (body ((LivesIn (var 0) (const city_00)))) (absolute_support 11) (relative_support 11 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((LivesIn (var 0) city_00))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": [
+        11,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_01)) (length 1) (body ((LivesIn (var 0) (const city_01)))) (absolute_support 8) (relative_support 8 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((LivesIn (var 0) city_01))",
+      "size": 1,
+      "reported_support": 8,
+      "relative_support": [
+        8,
+        30
+      ]
+    },
+    {
+      "raw_line": "(warmr_pattern (id (cand_l1 city_02)) (length 1) (body ((LivesIn (var 0) (const city_02)))) (absolute_support 11) (relative_support 11 30) (classification frequent) (dataset small__warmr__baseline__d2_s2) (min_support 2))",
+      "canonical_str": "((LivesIn (var 0) city_02))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": [
+        11,
+        30
+      ]
+    }
+  ]
+}

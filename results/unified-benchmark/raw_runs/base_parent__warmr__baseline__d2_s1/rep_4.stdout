@@ -1,0 +1,19 @@
+================================================================================
+WARMR Relational Pattern Miner (MORK Engine)
+================================================================================
+Dataset:     /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/base-parent/parent_lowercase.metta
+Keys:        /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/base-parent/parent_keys_individuals.metta
+Bias:        /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/base-parent/parent_bias.metta
+Min Support: 1
+Max Length:  2
+Dataset ID:  base_parent__warmr__baseline__d2_s1
+MORK Binary: /home/hope/.local/bin/mork
+--------------------------------------------------------------------------------
+Discovered Frequent Patterns:
+(warmr_pattern (id (cand_l1 parent var1)) (length 1) (body ((parent (var 0) (var 1)))) (absolute_support 4) (relative_support 4 7) (classification frequent) (dataset base_parent__warmr__baseline__d2_s1) (min_support 1))
+(warmr_pattern (id (cand_l2_chain parent parent)) (length 2) (body ((parent (var 0) (var 1)) (parent (var 1) (var 2)))) (absolute_support 2) (relative_support 2 7) (classification frequent) (dataset base_parent__warmr__baseline__d2_s1) (min_support 1))
+--------------------------------------------------------------------------------
+Search Status:       (warmr_search_status completed 2)
+Total Domain Keys:   (total_positive_keys 7)
+Frequent Patterns:   2
+================================================================================

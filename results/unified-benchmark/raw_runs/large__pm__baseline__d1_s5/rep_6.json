@@ -1,0 +1,63 @@
+{
+  "experiment_id": "large__pm__baseline__d1_s5",
+  "dataset": "large",
+  "dataset_label": "Large",
+  "facts_count": 5000,
+  "keys_count": 400,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 1,
+  "min_support": 5,
+  "rep": 6,
+  "status": "Completed",
+  "status_reason": null,
+  "returncode": 0,
+  "wall_time_ms": 26.084886001626728,
+  "wall_time_s": 0.026084886001626728,
+  "user_cpu_s": 0.01,
+  "sys_cpu_s": 0.0,
+  "cpu_time_s": 0.01,
+  "max_rss_kb": 7524,
+  "max_rss_mib": 7.34765625,
+  "candidate_count": 3,
+  "candidates_by_depth": {
+    "1": 3
+  },
+  "raw_pattern_count": 3,
+  "unique_canonical_count": 3,
+  "duplicates_removed": 0,
+  "per_depth_raw_counts": {
+    "1": 3
+  },
+  "per_depth_unique_counts": {
+    "1": 3
+  },
+  "stdout_ref": "raw_runs/large__pm__baseline__d1_s5/rep_6.stdout",
+  "stderr_ref": "raw_runs/large__pm__baseline__d1_s5/rep_6.stderr",
+  "record_ref": "raw_runs/large__pm__baseline__d1_s5/rep_6.json",
+  "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/large__pm__baseline__d1_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+  "seeds_count": 3,
+  "patterns": [
+    {
+      "raw_line": "(expanded-conjunct 1 ((Friend (var 0) (var 1))) 1604)",
+      "canonical_str": "((Friend (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 1604,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((Parent (var 0) (var 1))) 739)",
+      "canonical_str": "((Parent (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 739,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((WorksWith (var 0) (var 1))) 1040)",
+      "canonical_str": "((WorksWith (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 1040,
+      "relative_support": null
+    }
+  ]
+}

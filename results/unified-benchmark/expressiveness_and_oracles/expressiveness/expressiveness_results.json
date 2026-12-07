@@ -1,0 +1,531 @@
+[
+  {
+    "test_case": "1. Simple relational chain: parent(X,Y), parent(Y,Z)",
+    "warmr_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)))",
+        "support": 4
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 2
+      }
+    ],
+    "pm_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+        "support": 7
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+        "support": 5
+      }
+    ]
+  },
+  {
+    "test_case": "2a. Branching variable fan-out: parent(X,Y), parent(X,Z)",
+    "warmr_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)))",
+        "support": 4
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 2
+      }
+    ],
+    "pm_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+        "support": 7
+      }
+    ]
+  },
+  {
+    "test_case": "2b. Branching constant attributes: Inheritance(X,man), Inheritance(X,ugly)",
+    "warmr_patterns": [
+      {
+        "canon": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "support": 5
+      },
+      {
+        "canon": "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+        "support": 10
+      },
+      {
+        "canon": "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+        "support": 5
+      }
+    ],
+    "pm_patterns": [
+      {
+        "canon": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+        "support": 5
+      }
+    ]
+  },
+  {
+    "test_case": "3. Slot-1 constant: parent(abel, Y)",
+    "warmr_patterns": [],
+    "pm_patterns_standalone": [
+      {
+        "canon": "((parent abel (var 0)))",
+        "support": 2
+      }
+    ],
+    "pm_patterns_integrated": [
+      {
+        "canon": "((parent (var 0) (var 1)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) hana))",
+        "support": 1
+      },
+      {
+        "canon": "((parent (var 0) sami))",
+        "support": 1
+      },
+      {
+        "canon": "((parent (var 0) sara))",
+        "support": 1
+      },
+      {
+        "canon": "((parent abel (var 0)))",
+        "support": 2
+      },
+      {
+        "canon": "((parent abel hana))",
+        "support": 1
+      },
+      {
+        "canon": "((parent abel sara))",
+        "support": 1
+      },
+      {
+        "canon": "((parent hana (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((parent hana sami))",
+        "support": 1
+      }
+    ]
+  },
+  {
+    "test_case": "4. Repeated variables: parent(X, X)",
+    "warmr_patterns": [],
+    "pm_patterns_standalone": [
+      {
+        "canon": "((parent (var 0) (var 0)))",
+        "support": 1
+      }
+    ],
+    "pm_patterns_integrated": [
+      {
+        "canon": "((parent (var 0) (var 1)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) abel))",
+        "support": 1
+      },
+      {
+        "canon": "((parent (var 0) hana))",
+        "support": 1
+      },
+      {
+        "canon": "((parent (var 0) sami))",
+        "support": 1
+      },
+      {
+        "canon": "((parent abel (var 0)))",
+        "support": 2
+      },
+      {
+        "canon": "((parent abel abel))",
+        "support": 1
+      },
+      {
+        "canon": "((parent abel hana))",
+        "support": 1
+      },
+      {
+        "canon": "((parent hana (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((parent hana sami))",
+        "support": 1
+      }
+    ]
+  },
+  {
+    "test_case": "5. Reverse relationship: parent(X,Y), parent(Y,X)",
+    "warmr_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 2
+      }
+    ],
+    "pm_patterns": [
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+        "support": 3
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 0)))",
+        "support": 2
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 2
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "support": 2
+      },
+      {
+        "canon": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+        "support": 3
+      }
+    ]
+  },
+  {
+    "test_case": "6. Shared variables across predicates: Parent(X,Y), Friend(Y,Z)",
+    "warmr_patterns": [
+      {
+        "canon": "((Friend (var 0) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Parent (var 0) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+        "support": 2
+      }
+    ],
+    "pm_patterns": [
+      {
+        "canon": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+        "support": 2
+      },
+      {
+        "canon": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+        "support": 2
+      },
+      {
+        "canon": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+        "support": 2
+      },
+      {
+        "canon": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+        "support": 2
+      }
+    ]
+  },
+  {
+    "test_case": "7. Nested terms: (Relation (Person Abel) (Person Hana))",
+    "warmr_patterns": [
+      {
+        "canon": "((Relation (var 0) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (var 0) (var 1)) (Relation (var 1) (var 2)))",
+        "support": 1
+      }
+    ],
+    "pm_sa_patterns": [
+      {
+        "canon": "((Relation (var 0) (var 1)))",
+        "support": 2
+      }
+    ],
+    "pm_integ_iterative": [
+      {
+        "canon": "((Relation (Person (var 0)) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person Abel) (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (var 0) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (var 0) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (var 0) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (var 0) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (var 0) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person (var 1))))",
+        "support": 2
+      }
+    ],
+    "pm_integ_expanded": [
+      {
+        "canon": "((Relation (var 0) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (var 0) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (var 0) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (var 0) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (var 1)))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person (var 1))))",
+        "support": 2
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person (var 0)) (Person Sami)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Abel) (Person Hana)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (var 0)))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person (var 0))))",
+        "support": 1
+      },
+      {
+        "canon": "((Relation (Person Hana) (Person Sami)))",
+        "support": 1
+      }
+    ]
+  },
+  {
+    "test_case": "8. Higher-arity predicates: 3-ary transfer and 4-ary audit_log",
+    "warmr_3ary_patterns": [
+      {
+        "canon": "((transfer (var 0) (var 1) citi))",
+        "support": 2
+      },
+      {
+        "canon": "((transfer (var 0) (var 1) chase))",
+        "support": 2
+      },
+      {
+        "canon": "((transfer (var 0) (var 1) wells))",
+        "support": 1
+      },
+      {
+        "canon": "((transfer (var 0) (var 1) citi) (transfer (var 1) (var 2) wells))",
+        "support": 1
+      },
+      {
+        "canon": "((transfer (var 0) (var 1) chase) (transfer (var 1) (var 2) citi))",
+        "support": 2
+      },
+      {
+        "canon": "((transfer (var 0) (var 1) chase) (transfer (var 1) (var 2) chase))",
+        "support": 1
+      }
+    ],
+    "warmr_4ary_patterns": [
+      {
+        "canon": "((audit_log (var 0) login web success))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile failure))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile success))",
+        "support": 2
+      },
+      {
+        "canon": "((audit_log (var 0) query web success))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) query mobile failure))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) logout web success))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile success) (audit_log (var 0) query web success))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile success) (audit_log (var 0) query mobile failure))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile success) (audit_log (var 0) query web success))",
+        "support": 1
+      },
+      {
+        "canon": "((audit_log (var 0) login mobile success) (audit_log (var 0) query mobile failure))",
+        "support": 1
+      }
+    ],
+    "pm_3ary_patterns": [
+      {
+        "canon": "((transfer (var 0) (var 1) (var 2)))",
+        "support": 6
+      }
+    ],
+    "pm_4ary_patterns": [
+      {
+        "canon": "((audit_log (var 0) (var 1) (var 2) (var 3)))",
+        "support": 7
+      }
+    ]
+  }
+]

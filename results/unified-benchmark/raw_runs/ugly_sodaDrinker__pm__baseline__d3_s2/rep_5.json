@@ -1,0 +1,86 @@
+{
+  "experiment_id": "ugly_sodaDrinker__pm__baseline__d3_s2",
+  "dataset": "ugly_sodaDrinker",
+  "dataset_label": "ugly-sodaDrinker",
+  "facts_count": 60,
+  "keys_count": 20,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 3,
+  "min_support": 2,
+  "rep": 5,
+  "status": "Completed",
+  "status_reason": null,
+  "returncode": 0,
+  "wall_time_ms": 155.9026030008681,
+  "wall_time_s": 0.1559026030008681,
+  "user_cpu_s": 0.12,
+  "sys_cpu_s": 0.02,
+  "cpu_time_s": 0.13999999999999999,
+  "max_rss_kb": 8096,
+  "max_rss_mib": 7.90625,
+  "candidate_count": 25,
+  "candidates_by_depth": {
+    "1": 5,
+    "2": 10,
+    "3": 10
+  },
+  "raw_pattern_count": 6,
+  "unique_canonical_count": 6,
+  "duplicates_removed": 0,
+  "per_depth_raw_counts": {
+    "3": 6
+  },
+  "per_depth_unique_counts": {
+    "3": 6
+  },
+  "stdout_ref": "raw_runs/ugly_sodaDrinker__pm__baseline__d3_s2/rep_5.stdout",
+  "stderr_ref": "raw_runs/ugly_sodaDrinker__pm__baseline__d3_s2/rep_5.stderr",
+  "record_ref": "raw_runs/ugly_sodaDrinker__pm__baseline__d3_s2/rep_5.json",
+  "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/ugly_sodaDrinker__pm__baseline__d3_s2.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/ugly-sodaDrinker/ugly-sodaDrinker.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+  "seeds_count": 5,
+  "patterns": [
+    {
+      "raw_line": "(expanded-conjunct 3 ((Inheritance (var 0) man) (Inheritance (var 0) ugly) (Inheritance (var 0) human)) 5)",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 3 ((Inheritance (var 0) man) (Inheritance (var 0) ugly) (Inheritance (var 0) sodaDrinker)) 5)",
+      "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 3 ((Inheritance (var 0) man) (Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker)) 5)",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 3 ((Inheritance (var 0) ugly) (Inheritance (var 0) human) (Inheritance (var 0) woman)) 5)",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 3 ((Inheritance (var 0) ugly) (Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker)) 5)",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 3 ((Inheritance (var 0) human) (Inheritance (var 0) woman) (Inheritance (var 0) sodaDrinker)) 5)",
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": null
+    }
+  ]
+}

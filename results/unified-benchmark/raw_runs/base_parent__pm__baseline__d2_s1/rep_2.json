@@ -1,0 +1,71 @@
+{
+  "experiment_id": "base_parent__pm__baseline__d2_s1",
+  "dataset": "base_parent",
+  "dataset_label": "Base Parent",
+  "facts_count": 5,
+  "keys_count": 7,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 2,
+  "min_support": 1,
+  "rep": 2,
+  "status": "Completed",
+  "status_reason": null,
+  "returncode": 0,
+  "wall_time_ms": 35.35243700025603,
+  "wall_time_s": 0.03535243700025603,
+  "user_cpu_s": 0.02,
+  "sys_cpu_s": 0.0,
+  "cpu_time_s": 0.02,
+  "max_rss_kb": 7272,
+  "max_rss_mib": 7.1015625,
+  "candidate_count": 7,
+  "candidates_by_depth": {
+    "1": 1,
+    "2": 6
+  },
+  "raw_pattern_count": 4,
+  "unique_canonical_count": 3,
+  "duplicates_removed": 1,
+  "per_depth_raw_counts": {
+    "2": 4
+  },
+  "per_depth_unique_counts": {
+    "2": 3
+  },
+  "stdout_ref": "raw_runs/base_parent__pm__baseline__d2_s1/rep_2.stdout",
+  "stderr_ref": "raw_runs/base_parent__pm__baseline__d2_s1/rep_2.stderr",
+  "record_ref": "raw_runs/base_parent__pm__baseline__d2_s1/rep_2.json",
+  "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/base_parent__pm__baseline__d2_s1.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/base-parent/parent_lowercase.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+  "seeds_count": 1,
+  "patterns": [
+    {
+      "raw_line": "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 0) (var 2))) 7)",
+      "canonical_str": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 7,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 1) (var 2))) 3)",
+      "canonical_str": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 3,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 2) (var 0))) 3)",
+      "canonical_str": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 3,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 2) (var 1))) 5)",
+      "canonical_str": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    }
+  ]
+}

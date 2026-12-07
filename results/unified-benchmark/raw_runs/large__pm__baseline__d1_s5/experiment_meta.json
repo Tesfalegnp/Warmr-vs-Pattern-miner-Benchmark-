@@ -1,0 +1,340 @@
+{
+  "experiment_id": "large__pm__baseline__d1_s5",
+  "dataset": "large",
+  "dataset_label": "Large",
+  "facts_count": 5000,
+  "keys_count": 400,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 1,
+  "min_support": 5,
+  "planned_reps": 8,
+  "executed_reps": 8,
+  "status": "Completed",
+  "status_reason": null,
+  "seeds_count": 3,
+  "warmr_candidate_stats": null,
+  "finalized": true,
+  "rep_records": [
+    {
+      "experiment_id": "large__pm__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "Pattern-miner-mm2",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 1,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 30.16540799944778,
+      "wall_time_s": 0.03016540799944778,
+      "user_cpu_s": 0.02,
+      "sys_cpu_s": 0.0,
+      "cpu_time_s": 0.02,
+      "max_rss_kb": 7696,
+      "max_rss_mib": 7.515625,
+      "candidate_count": 3,
+      "candidates_by_depth": {
+        "1": 3
+      },
+      "raw_pattern_count": 3,
+      "unique_canonical_count": 3,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 3
+      },
+      "per_depth_unique_counts": {
+        "1": 3
+      },
+      "stdout_ref": "raw_runs/large__pm__baseline__d1_s5/rep_1.stdout",
+      "stderr_ref": "raw_runs/large__pm__baseline__d1_s5/rep_1.stderr",
+      "record_ref": "raw_runs/large__pm__baseline__d1_s5/rep_1.json",
+      "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/large__pm__baseline__d1_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+      "seeds_count": 3
+    },
+    {
+      "experiment_id": "large__pm__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "Pattern-miner-mm2",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 2,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 30.418795002333354,
+      "wall_time_s": 0.030418795002333354,
+      "user_cpu_s": 0.02,
+      "sys_cpu_s": 0.0,
+      "cpu_time_s": 0.02,
+      "max_rss_kb": 7580,
+      "max_rss_mib": 7.40234375,
+      "candidate_count": 3,
+      "candidates_by_depth": {
+        "1": 3
+      },
+      "raw_pattern_count": 3,
+      "unique_canonical_count": 3,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 3
+      },
+      "per_depth_unique_counts": {
+        "1": 3
+      },
+      "stdout_ref": "raw_runs/large__pm__baseline__d1_s5/rep_2.stdout",
+      "stderr_ref": "raw_runs/large__pm__baseline__d1_s5/rep_2.stderr",
+      "record_ref": "raw_runs/large__pm__baseline__d1_s5/rep_2.json",
+      "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/large__pm__baseline__d1_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+      "seeds_count": 3
+    },
+    {
+      "experiment_id": "large__pm__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "Pattern-miner-mm2",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 3,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 27.90832199752913,
+      "wall_time_s": 0.02790832199752913,
+      "user_cpu_s": 0.02,
+      "sys_cpu_s": 0.0,
+      "cpu_time_s": 0.02,
+      "max_rss_kb": 7712,
+      "max_rss_mib": 7.53125,
+      "candidate_count": 3,
+      "candidates_by_depth": {
+        "1": 3
+      },
+      "raw_pattern_count": 3,
+      "unique_canonical_count": 3,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 3
+      },
+      "per_depth_unique_counts": {
+        "1": 3
+      },
+      "stdout_ref": "raw_runs/large__pm__baseline__d1_s5/rep_3.stdout",
+      "stderr_ref": "raw_runs/large__pm__baseline__d1_s5/rep_3.stderr",
+      "record_ref": "raw_runs/large__pm__baseline__d1_s5/rep_3.json",
+      "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/large__pm__baseline__d1_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+      "seeds_count": 3
+    },
+    {
+      "experiment_id": "large__pm__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "Pattern-miner-mm2",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 4,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 27.465314000437502,
+      "wall_time_s": 0.027465314000437502,
+      "user_cpu_s": 0.01,
+      "sys_cpu_s": 0.0,
+      "cpu_time_s": 0.01,
+      "max_rss_kb": 7524,
+      "max_rss_mib": 7.34765625,
+      "candidate_count": 3,
+      "candidates_by_depth": {
+        "1": 3
+      },
+      "raw_pattern_count": 3,
+      "unique_canonical_count": 3,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 3
+      },
+      "per_depth_unique_counts": {
+        "1": 3
+      },
+      "stdout_ref": "raw_runs/large__pm__baseline__d1_s5/rep_4.stdout",
+      "stderr_ref": "raw_runs/large__pm__baseline__d1_s5/rep_4.stderr",
+      "record_ref": "raw_runs/large__pm__baseline__d1_s5/rep_4.json",
+      "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/large__pm__baseline__d1_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+      "seeds_count": 3
+    },
+    {
+      "experiment_id": "large__pm__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "Pattern-miner-mm2",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 5,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 28.42606100239209,
+      "wall_time_s": 0.02842606100239209,
+      "user_cpu_s": 0.01,
+      "sys_cpu_s": 0.0,
+      "cpu_time_s": 0.01,
+      "max_rss_kb": 7568,
+      "max_rss_mib": 7.390625,
+      "candidate_count": 3,
+      "candidates_by_depth": {
+        "1": 3
+      },
+      "raw_pattern_count": 3,
+      "unique_canonical_count": 3,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 3
+      },
+      "per_depth_unique_counts": {
+        "1": 3
+      },
+      "stdout_ref": "raw_runs/large__pm__baseline__d1_s5/rep_5.stdout",
+      "stderr_ref": "raw_runs/large__pm__baseline__d1_s5/rep_5.stderr",
+      "record_ref": "raw_runs/large__pm__baseline__d1_s5/rep_5.json",
+      "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/large__pm__baseline__d1_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+      "seeds_count": 3
+    },
+    {
+      "experiment_id": "large__pm__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "Pattern-miner-mm2",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 6,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 26.084886001626728,
+      "wall_time_s": 0.026084886001626728,
+      "user_cpu_s": 0.01,
+      "sys_cpu_s": 0.0,
+      "cpu_time_s": 0.01,
+      "max_rss_kb": 7524,
+      "max_rss_mib": 7.34765625,
+      "candidate_count": 3,
+      "candidates_by_depth": {
+        "1": 3
+      },
+      "raw_pattern_count": 3,
+      "unique_canonical_count": 3,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 3
+      },
+      "per_depth_unique_counts": {
+        "1": 3
+      },
+      "stdout_ref": "raw_runs/large__pm__baseline__d1_s5/rep_6.stdout",
+      "stderr_ref": "raw_runs/large__pm__baseline__d1_s5/rep_6.stderr",
+      "record_ref": "raw_runs/large__pm__baseline__d1_s5/rep_6.json",
+      "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/large__pm__baseline__d1_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+      "seeds_count": 3
+    },
+    {
+      "experiment_id": "large__pm__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "Pattern-miner-mm2",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 7,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 28.855798998847604,
+      "wall_time_s": 0.028855798998847604,
+      "user_cpu_s": 0.01,
+      "sys_cpu_s": 0.0,
+      "cpu_time_s": 0.01,
+      "max_rss_kb": 7840,
+      "max_rss_mib": 7.65625,
+      "candidate_count": 3,
+      "candidates_by_depth": {
+        "1": 3
+      },
+      "raw_pattern_count": 3,
+      "unique_canonical_count": 3,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 3
+      },
+      "per_depth_unique_counts": {
+        "1": 3
+      },
+      "stdout_ref": "raw_runs/large__pm__baseline__d1_s5/rep_7.stdout",
+      "stderr_ref": "raw_runs/large__pm__baseline__d1_s5/rep_7.stderr",
+      "record_ref": "raw_runs/large__pm__baseline__d1_s5/rep_7.json",
+      "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/large__pm__baseline__d1_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+      "seeds_count": 3
+    },
+    {
+      "experiment_id": "large__pm__baseline__d1_s5",
+      "dataset": "large",
+      "dataset_label": "Large",
+      "facts_count": 5000,
+      "keys_count": 400,
+      "algorithm": "Pattern-miner-mm2",
+      "mode": "baseline",
+      "depth": 1,
+      "min_support": 5,
+      "rep": 8,
+      "status": "Completed",
+      "status_reason": null,
+      "returncode": 0,
+      "wall_time_ms": 28.91013699991163,
+      "wall_time_s": 0.02891013699991163,
+      "user_cpu_s": 0.01,
+      "sys_cpu_s": 0.0,
+      "cpu_time_s": 0.01,
+      "max_rss_kb": 7640,
+      "max_rss_mib": 7.4609375,
+      "candidate_count": 3,
+      "candidates_by_depth": {
+        "1": 3
+      },
+      "raw_pattern_count": 3,
+      "unique_canonical_count": 3,
+      "duplicates_removed": 0,
+      "per_depth_raw_counts": {
+        "1": 3
+      },
+      "per_depth_unique_counts": {
+        "1": 3
+      },
+      "stdout_ref": "raw_runs/large__pm__baseline__d1_s5/rep_8.stdout",
+      "stderr_ref": "raw_runs/large__pm__baseline__d1_s5/rep_8.stderr",
+      "record_ref": "raw_runs/large__pm__baseline__d1_s5/rep_8.json",
+      "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/large__pm__baseline__d1_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+      "seeds_count": 3
+    }
+  ]
+}

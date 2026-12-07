@@ -1,0 +1,133 @@
+{
+  "experiment_id": "small__pm__aligned__d1_s2",
+  "dataset": "small",
+  "dataset_label": "Small",
+  "facts_count": 100,
+  "keys_count": 30,
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "aligned",
+  "depth": 1,
+  "min_support": 2,
+  "rep": 2,
+  "status": "Completed",
+  "status_reason": null,
+  "returncode": 0,
+  "wall_time_ms": 29.408111000520876,
+  "wall_time_s": 0.029408111000520876,
+  "user_cpu_s": 0.01,
+  "sys_cpu_s": 0.0,
+  "cpu_time_s": 0.01,
+  "max_rss_kb": 7232,
+  "max_rss_mib": 7.0625,
+  "candidate_count": 17,
+  "candidates_by_depth": {
+    "1": 17
+  },
+  "raw_pattern_count": 13,
+  "unique_canonical_count": 13,
+  "duplicates_removed": 0,
+  "per_depth_raw_counts": {
+    "1": 13
+  },
+  "per_depth_unique_counts": {
+    "1": 13
+  },
+  "stdout_ref": "raw_runs/small__pm__aligned__d1_s2/rep_2.stdout",
+  "stderr_ref": "raw_runs/small__pm__aligned__d1_s2/rep_2.stderr",
+  "record_ref": "raw_runs/small__pm__aligned__d1_s2/rep_2.json",
+  "cmd": "/home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/unified-benchmark/runners/small__pm__aligned__d1_s2.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta",
+  "seeds_count": 17,
+  "patterns": [
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_00)) 11)",
+      "canonical_str": "((LivesIn (var 0) city_00))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_01)) 8)",
+      "canonical_str": "((LivesIn (var 0) city_01))",
+      "size": 1,
+      "reported_support": 8,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((LivesIn (var 0) city_02)) 11)",
+      "canonical_str": "((LivesIn (var 0) city_02))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) ai)) 11)",
+      "canonical_str": "((HasSkill (var 0) ai))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) db)) 7)",
+      "canonical_str": "((HasSkill (var 0) db))",
+      "size": 1,
+      "reported_support": 7,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) math)) 4)",
+      "canonical_str": "((HasSkill (var 0) math))",
+      "size": 1,
+      "reported_support": 4,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) rust)) 11)",
+      "canonical_str": "((HasSkill (var 0) rust))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) logic)) 8)",
+      "canonical_str": "((HasSkill (var 0) logic))",
+      "size": 1,
+      "reported_support": 8,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) mining)) 12)",
+      "canonical_str": "((HasSkill (var 0) mining))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) prolog)) 7)",
+      "canonical_str": "((HasSkill (var 0) prolog))",
+      "size": 1,
+      "reported_support": 7,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((HasSkill (var 0) python)) 4)",
+      "canonical_str": "((HasSkill (var 0) python))",
+      "size": 1,
+      "reported_support": 4,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_00)) 3)",
+      "canonical_str": "((MemberOf (var 0) org_00))",
+      "size": 1,
+      "reported_support": 3,
+      "relative_support": null
+    },
+    {
+      "raw_line": "(expanded-conjunct 1 ((MemberOf (var 0) org_02)) 3)",
+      "canonical_str": "((MemberOf (var 0) org_02))",
+      "size": 1,
+      "reported_support": 3,
+      "relative_support": null
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "pair_id": "parent__baseline__d2_s1",
+  "dataset": "parent",
+  "dataset_label": "Parent",
+  "facts_count": 5,
+  "mode": "baseline",
+  "depth": 2,
+  "min_support": 1,
+  "warmr_status": "Completed",
+  "pm_status": "Completed",
+  "exact_depth_comparison": {
+    "comparison_classification": "PARTIALLY SAME",
+    "warmr_raw_count": 1,
+    "pm_raw_count": 4,
+    "warmr_unique_count": 1,
+    "pm_unique_count": 3,
+    "warmr_duplicates_removed": 0,
+    "pm_duplicates_removed": 1,
+    "exact_common_count": 1,
+    "warmr_only_count": 0,
+    "pm_only_count": 2,
+    "union_count": 3,
+    "jaccard_similarity": 0.3333333333333333,
+    "warmr_support_validation_failures": 0,
+    "pm_support_validation_failures": 0,
+    "warmr_invalid_pattern_count": 0,
+    "pm_invalid_pattern_count": 0,
+    "warmr_internal_duplicates": {},
+    "pm_internal_duplicates": {
+      "((parent (var 0) (var 1)) (parent (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 1) (var 2))) 3)",
+        "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 2) (var 0))) 3)"
+      ]
+    },
+    "exact_common_patterns": [
+      "((parent (var 0) (var 1)) (parent (var 1) (var 2)))"
+    ],
+    "warmr_only_patterns": [],
+    "pm_only_patterns": [
+      "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+      "((parent (var 0) (var 1)) (parent (var 2) (var 1)))"
+    ],
+    "matching_structure_same_support": [],
+    "matching_structure_different_support": [
+      {
+        "canonical_pattern": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "warmr_supports": [
+          2
+        ],
+        "pm_supports": [
+          3,
+          3
+        ]
+      }
+    ],
+    "support_validations": [
+      {
+        "canonical_pattern": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 7,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 7,
+            "raw_body": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 7,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 3,
+        "warmr": [
+          {
+            "reported_support": 2,
+            "relative_support": [
+              2,
+              7
+            ],
+            "raw_body": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 2,
+              "total_keys": 7,
+              "matched_keys_sample": [
+                "abel",
+                "bereket"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 3,
+            "raw_body": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3,
+            "matches_expected_valuations": true
+          },
+          {
+            "reported_support": 3,
+            "raw_body": "((parent (var 0) (var 1)) (parent (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      }
+    ]
+  },
+  "cumulative_comparison": {
+    "comparison_classification": "PARTIALLY SAME",
+    "warmr_raw_count": 2,
+    "pm_raw_count": 5,
+    "warmr_unique_count": 2,
+    "pm_unique_count": 4,
+    "warmr_duplicates_removed": 0,
+    "pm_duplicates_removed": 1,
+    "exact_common_count": 2,
+    "warmr_only_count": 0,
+    "pm_only_count": 2,
+    "union_count": 4,
+    "jaccard_similarity": 0.5,
+    "warmr_support_validation_failures": 0,
+    "pm_support_validation_failures": 0,
+    "warmr_invalid_pattern_count": 0,
+    "pm_invalid_pattern_count": 0,
+    "warmr_internal_duplicates": {},
+    "pm_internal_duplicates": {
+      "((parent (var 0) (var 1)) (parent (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 1) (var 2))) 3)",
+        "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 2) (var 0))) 3)"
+      ]
+    },
+    "exact_common_patterns": [
+      "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+      "((parent (var 0) (var 1)))"
+    ],
+    "warmr_only_patterns": [],
+    "pm_only_patterns": [
+      "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+      "((parent (var 0) (var 1)) (parent (var 2) (var 1)))"
+    ],
+    "matching_structure_same_support": [],
+    "matching_structure_different_support": [
+      {
+        "canonical_pattern": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "warmr_supports": [
+          2
+        ],
+        "pm_supports": [
+          3,
+          3
+        ]
+      },
+      {
+        "canonical_pattern": "((parent (var 0) (var 1)))",
+        "warmr_supports": [
+          4
+        ],
+        "pm_supports": [
+          5
+        ]
+      }
+    ],
+    "support_validations": [
+      {
+        "canonical_pattern": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 7,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 7,
+            "raw_body": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 7,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 3,
+        "warmr": [
+          {
+            "reported_support": 2,
+            "relative_support": [
+              2,
+              7
+            ],
+            "raw_body": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 2,
+              "total_keys": 7,
+              "matched_keys_sample": [
+                "abel",
+                "bereket"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 3,
+            "raw_body": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3,
+            "matches_expected_valuations": true
+          },
+          {
+            "reported_support": 3,
+            "raw_body": "((parent (var 0) (var 1)) (parent (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((parent (var 0) (var 1)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 5,
+        "warmr": [
+          {
+            "reported_support": 4,
+            "relative_support": [
+              4,
+              7
+            ],
+            "raw_body": "((parent (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 4,
+              "total_keys": 7,
+              "matched_keys_sample": [
+                "abel",
+                "bereket",
+                "hana",
+                "sara"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 5,
+            "raw_body": "((parent (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 5,
+            "matches_expected_valuations": true
+          }
+        ]
+      }
+    ]
+  },
+  "exact_depth_cause": "warmr_chain_only_vs_pm_branching",
+  "exact_depth_explanation": "Tested WARMR (+ person)(- person) refinement generates directed chains only; PM expands connected slot pairings (observed fan-out, in-branch, reverse, and isomorphic duplicates).",
+  "cumulative_cause": "warmr_chain_only_vs_pm_branching",
+  "cumulative_explanation": "Tested WARMR (+ person)(- person) refinement generates directed chains only; PM expands connected slot pairings (observed fan-out, in-branch, reverse, and isomorphic duplicates)."
+}

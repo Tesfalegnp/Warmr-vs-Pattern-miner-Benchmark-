@@ -1,0 +1,66 @@
+{
+  "experiment_id": "ugly_soda_drinker__pm__baseline__d2_s2",
+  "dataset": "ugly_soda_drinker",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 2,
+  "min_support": 2,
+  "deterministic_across_completed_reps": true,
+  "completed_reps": 5,
+  "unique_patterns": [
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) man))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    }
+  ]
+}

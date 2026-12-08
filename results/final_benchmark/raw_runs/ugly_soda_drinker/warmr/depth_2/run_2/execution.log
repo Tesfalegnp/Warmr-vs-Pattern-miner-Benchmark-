@@ -1,0 +1,10 @@
+run_id: ugly_soda_drinker__warmr__native__d2_s2__run_2
+timestamp_utc: 2026-12-08T09:13:06.052057+00:00
+cmd: /home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/ugly-sodaDrinker/ugly-sodaDrinker.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/ugly-sodaDrinker/ugly-sodaDrinker_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/ugly-sodaDrinker/ugly-sodaDrinker_bias.metta --min-support 2 --max-length 2 --dataset-id ugly_soda_drinker__warmr__native__d2_s2
+timeout_seconds: 180
+status: Completed
+status_reason: None
+returncode: 0
+wall_time_ms: 118.005
+cpu_time_s: 0.11000000000000001
+max_rss_kb: 8120

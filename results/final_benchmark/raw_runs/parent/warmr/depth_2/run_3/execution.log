@@ -1,0 +1,10 @@
+run_id: parent__warmr__native__d2_s1__run_3
+timestamp_utc: 2026-12-08T09:13:04.087440+00:00
+cmd: /home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/base-parent/parent_lowercase.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/base-parent/parent_keys_individuals.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/base-parent/parent_bias.metta --min-support 1 --max-length 2 --dataset-id parent__warmr__native__d2_s1
+timeout_seconds: 180
+status: Completed
+status_reason: None
+returncode: 0
+wall_time_ms: 253.639
+cpu_time_s: 0.12
+max_rss_kb: 8184

@@ -1,0 +1,6 @@
+(positive_example abel)
+(positive_example bereket)
+(positive_example hana)
+(positive_example sara)
+(positive_example sami)
+(positive_example noah)

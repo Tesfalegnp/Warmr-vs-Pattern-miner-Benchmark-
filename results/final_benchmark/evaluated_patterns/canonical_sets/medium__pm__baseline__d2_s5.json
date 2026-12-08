@@ -1,0 +1,150 @@
+{
+  "experiment_id": "medium__pm__baseline__d2_s5",
+  "dataset": "medium",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 2,
+  "min_support": 5,
+  "deterministic_across_completed_reps": true,
+  "completed_reps": 5,
+  "unique_patterns": [
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 492,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+      "size": 2,
+      "reported_support": 130,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 248,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 276,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 275,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 187,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 163,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 185,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 47,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 53,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 47,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 53,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 670,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 247,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 312,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 92,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 105,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 92,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 105,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 100,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+      "size": 2,
+      "reported_support": 72,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 100,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 100,
+      "relative_support": null
+    }
+  ]
+}

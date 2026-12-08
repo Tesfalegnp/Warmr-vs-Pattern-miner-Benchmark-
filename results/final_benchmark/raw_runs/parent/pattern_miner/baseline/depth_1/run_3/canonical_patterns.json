@@ -1,0 +1,9 @@
+[
+  {
+    "raw_line": "(expanded-conjunct 1 ((parent (var 0) (var 1))) 5)",
+    "canonical_str": "((parent (var 0) (var 1)))",
+    "size": 1,
+    "reported_support": 5,
+    "relative_support": null
+  }
+]

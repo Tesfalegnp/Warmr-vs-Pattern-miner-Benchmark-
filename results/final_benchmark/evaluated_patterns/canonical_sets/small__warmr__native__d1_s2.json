@@ -1,0 +1,129 @@
+{
+  "experiment_id": "small__warmr__native__d1_s2",
+  "dataset": "small",
+  "algorithm": "WARMR",
+  "mode": "native",
+  "depth": 1,
+  "min_support": 2,
+  "deterministic_across_completed_reps": true,
+  "completed_reps": 5,
+  "unique_patterns": [
+    {
+      "canonical_str": "((HasSkill (var 0) ai))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": [
+        11,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) db))",
+      "size": 1,
+      "reported_support": 7,
+      "relative_support": [
+        7,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) logic))",
+      "size": 1,
+      "reported_support": 8,
+      "relative_support": [
+        8,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) math))",
+      "size": 1,
+      "reported_support": 4,
+      "relative_support": [
+        4,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) mining))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) prolog))",
+      "size": 1,
+      "reported_support": 7,
+      "relative_support": [
+        7,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) python))",
+      "size": 1,
+      "reported_support": 4,
+      "relative_support": [
+        4,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) rust))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": [
+        11,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_00))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": [
+        11,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_01))",
+      "size": 1,
+      "reported_support": 8,
+      "relative_support": [
+        8,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_02))",
+      "size": 1,
+      "reported_support": 11,
+      "relative_support": [
+        11,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_00))",
+      "size": 1,
+      "reported_support": 3,
+      "relative_support": [
+        3,
+        30
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_02))",
+      "size": 1,
+      "reported_support": 3,
+      "relative_support": [
+        3,
+        30
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "raw_line": "(expanded-conjunct 1 ((Inheritance (var 0) man)) 10)",
+    "canonical_str": "((Inheritance (var 0) man))",
+    "size": 1,
+    "reported_support": 10,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 1 ((Inheritance (var 0) ugly)) 10)",
+    "canonical_str": "((Inheritance (var 0) ugly))",
+    "size": 1,
+    "reported_support": 10,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 1 ((Inheritance (var 0) human)) 20)",
+    "canonical_str": "((Inheritance (var 0) human))",
+    "size": 1,
+    "reported_support": 20,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 1 ((Inheritance (var 0) woman)) 10)",
+    "canonical_str": "((Inheritance (var 0) woman))",
+    "size": 1,
+    "reported_support": 10,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 1 ((Inheritance (var 0) sodaDrinker)) 10)",
+    "canonical_str": "((Inheritance (var 0) sodaDrinker))",
+    "size": 1,
+    "reported_support": 10,
+    "relative_support": null
+  }
+]

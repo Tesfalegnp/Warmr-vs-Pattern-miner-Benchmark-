@@ -1,0 +1,47 @@
+{
+  "experiment_id": "parent__warmr__native__d1_s1",
+  "dataset": "parent",
+  "algorithm": "WARMR",
+  "mode": "native",
+  "depth": 1,
+  "min_support": 1,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 1,
+  "unique_checked": 1,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((parent (var 0) (var 1)))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 5,
+      "warmr": [
+        {
+          "reported_support": 4,
+          "relative_support": [
+            4,
+            7
+          ],
+          "raw_body": "((parent (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 4,
+            "total_keys": 7,
+            "matched_keys_sample": [
+              "abel",
+              "bereket",
+              "hana",
+              "sara"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    }
+  ]
+}

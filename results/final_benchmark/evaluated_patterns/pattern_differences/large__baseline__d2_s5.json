@@ -1,0 +1,4137 @@
+{
+  "pair_id": "large__baseline__d2_s5",
+  "dataset": "large",
+  "dataset_label": "Large",
+  "facts_count": 5000,
+  "mode": "baseline",
+  "depth": 2,
+  "min_support": 5,
+  "warmr_status": "Completed",
+  "pm_status": "Completed",
+  "exact_depth_comparison": {
+    "comparison_classification": "PARTIALLY SAME",
+    "warmr_raw_count": 9,
+    "pm_raw_count": 35,
+    "warmr_unique_count": 9,
+    "pm_unique_count": 32,
+    "warmr_duplicates_removed": 0,
+    "pm_duplicates_removed": 3,
+    "exact_common_count": 9,
+    "warmr_only_count": 0,
+    "pm_only_count": 23,
+    "union_count": 32,
+    "jaccard_similarity": 0.28125,
+    "warmr_support_validation_failures": 0,
+    "pm_support_validation_failures": 0,
+    "warmr_invalid_pattern_count": 0,
+    "pm_invalid_pattern_count": 0,
+    "warmr_internal_duplicates": {},
+    "pm_internal_duplicates": {
+      "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 1) (var 2))) 8461)",
+        "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 2) (var 0))) 8461)"
+      ],
+      "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 1) (var 2))) 1334)",
+        "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 2) (var 0))) 1334)"
+      ],
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2))) 3680)",
+        "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0))) 3680)"
+      ]
+    },
+    "exact_common_patterns": [
+      "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+      "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))"
+    ],
+    "warmr_only_patterns": [],
+    "pm_only_patterns": [
+      "((Friend (var 0) (var 0)) (Friend (var 0) (var 1)))",
+      "((Friend (var 0) (var 0)) (Friend (var 1) (var 0)))",
+      "((Friend (var 0) (var 0)) (Parent (var 0) (var 1)))",
+      "((Friend (var 0) (var 0)) (WorksWith (var 0) (var 1)))",
+      "((Friend (var 0) (var 0)) (WorksWith (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+      "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+      "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)))",
+      "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "((Friend (var 0) (var 1)) (Parent (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 1)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))"
+    ],
+    "matching_structure_same_support": [],
+    "matching_structure_different_support": [
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+        "warmr_supports": [
+          392
+        ],
+        "pm_supports": [
+          8461,
+          8461
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+        "warmr_supports": [
+          382
+        ],
+        "pm_supports": [
+          3079
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+        "warmr_supports": [
+          308
+        ],
+        "pm_supports": [
+          2561
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "warmr_supports": [
+          391
+        ],
+        "pm_supports": [
+          4094
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+        "warmr_supports": [
+          369
+        ],
+        "pm_supports": [
+          4749
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+        "warmr_supports": [
+          279
+        ],
+        "pm_supports": [
+          1334,
+          1334
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "warmr_supports": [
+          302
+        ],
+        "pm_supports": [
+          1930
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+        "warmr_supports": [
+          350
+        ],
+        "pm_supports": [
+          1876
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "warmr_supports": [
+          370
+        ],
+        "pm_supports": [
+          3680,
+          3680
+        ]
+      }
+    ],
+    "support_validations": [
+      {
+        "canonical_pattern": "((Friend (var 0) (var 0)) (Friend (var 0) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 194,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 194,
+            "raw_body": "((Friend (var 0) (var 0)) (Friend (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 194,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 0)) (Friend (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 7,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 7,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 7,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 0)) (Parent (var 0) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 9,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 9,
+            "raw_body": "((Friend (var 0) (var 0)) (Parent (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 9,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 0)) (WorksWith (var 0) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 6,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 6,
+            "raw_body": "((Friend (var 0) (var 0)) (WorksWith (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 6,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 0)) (WorksWith (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 6,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 6,
+            "raw_body": "((Friend (var 0) (var 0)) (WorksWith (var 1) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 6,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 44076,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 44076,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 44076,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 1417,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 1417,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1417,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 8461,
+        "warmr": [
+          {
+            "reported_support": 392,
+            "relative_support": [
+              392,
+              400
+            ],
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 392,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 8461,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 8461,
+            "matches_expected_valuations": true
+          },
+          {
+            "reported_support": 8461,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 8461,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 8002,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 8002,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 8002,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 13,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 13,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 13,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 4439,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 4439,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 4439,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 9,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 9,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 9,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 3079,
+        "warmr": [
+          {
+            "reported_support": 382,
+            "relative_support": [
+              382,
+              400
+            ],
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 382,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 3079,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3079,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 2561,
+        "warmr": [
+          {
+            "reported_support": 308,
+            "relative_support": [
+              308,
+              400
+            ],
+            "raw_body": "((Parent (var 0) (var 1)) (Friend (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 308,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 2561,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 2561,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 2918,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 2918,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 2918,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 7,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 7,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 7,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 4749,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 4749,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 4749,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 7,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 7,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 7,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 4094,
+        "warmr": [
+          {
+            "reported_support": 391,
+            "relative_support": [
+              391,
+              400
+            ],
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 391,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 4094,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 4094,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 4749,
+        "warmr": [
+          {
+            "reported_support": 369,
+            "relative_support": [
+              369,
+              400
+            ],
+            "raw_body": "((WorksWith (var 0) (var 1)) (Friend (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 369,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 4749,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 4749,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 4094,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 4094,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 4094,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 2521,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 2521,
+            "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 2521,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 1334,
+        "warmr": [
+          {
+            "reported_support": 279,
+            "relative_support": [
+              279,
+              400
+            ],
+            "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 279,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 1334,
+            "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1334,
+            "matches_expected_valuations": true
+          },
+          {
+            "reported_support": 1334,
+            "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1334,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 1713,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 1713,
+            "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1713,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 1876,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 1876,
+            "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1876,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 1930,
+        "warmr": [
+          {
+            "reported_support": 302,
+            "relative_support": [
+              302,
+              400
+            ],
+            "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 302,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 1930,
+            "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1930,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 1876,
+        "warmr": [
+          {
+            "reported_support": 350,
+            "relative_support": [
+              350,
+              400
+            ],
+            "raw_body": "((WorksWith (var 0) (var 1)) (Parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 350,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 1876,
+            "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1876,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 1930,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 1930,
+            "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1930,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 3680,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 3680,
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3680,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 1040,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 1040,
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1040,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 3680,
+        "warmr": [
+          {
+            "reported_support": 370,
+            "relative_support": [
+              370,
+              400
+            ],
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 370,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 3680,
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3680,
+            "matches_expected_valuations": true
+          },
+          {
+            "reported_support": 3680,
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3680,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 3680,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 3680,
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3680,
+            "matches_expected_valuations": true
+          }
+        ]
+      }
+    ]
+  },
+  "cumulative_comparison": {
+    "comparison_classification": "PARTIALLY SAME",
+    "warmr_raw_count": 66,
+    "pm_raw_count": 38,
+    "warmr_unique_count": 66,
+    "pm_unique_count": 35,
+    "warmr_duplicates_removed": 0,
+    "pm_duplicates_removed": 3,
+    "exact_common_count": 12,
+    "warmr_only_count": 54,
+    "pm_only_count": 23,
+    "union_count": 89,
+    "jaccard_similarity": 0.1348314606741573,
+    "warmr_support_validation_failures": 0,
+    "pm_support_validation_failures": 0,
+    "warmr_invalid_pattern_count": 0,
+    "pm_invalid_pattern_count": 0,
+    "warmr_internal_duplicates": {},
+    "pm_internal_duplicates": {
+      "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 1) (var 2))) 8461)",
+        "(expanded-conjunct 2 ((Friend (var 0) (var 1)) (Friend (var 2) (var 0))) 8461)"
+      ],
+      "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 1) (var 2))) 1334)",
+        "(expanded-conjunct 2 ((Parent (var 0) (var 1)) (Parent (var 2) (var 0))) 1334)"
+      ],
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))": [
+        "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2))) 3680)",
+        "(expanded-conjunct 2 ((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0))) 3680)"
+      ]
+    },
+    "exact_common_patterns": [
+      "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+      "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "((Friend (var 0) (var 1)))",
+      "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "((Parent (var 0) (var 1)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "((WorksWith (var 0) (var 1)))"
+    ],
+    "warmr_only_patterns": [
+      "((HasSkill (var 0) ai))",
+      "((HasSkill (var 0) db))",
+      "((HasSkill (var 0) logic))",
+      "((HasSkill (var 0) math))",
+      "((HasSkill (var 0) mining))",
+      "((HasSkill (var 0) prolog))",
+      "((HasSkill (var 0) python))",
+      "((HasSkill (var 0) rust))",
+      "((LivesIn (var 0) city_00))",
+      "((LivesIn (var 0) city_01))",
+      "((LivesIn (var 0) city_02))",
+      "((LivesIn (var 0) city_03))",
+      "((LivesIn (var 0) city_04))",
+      "((LivesIn (var 0) city_05))",
+      "((LivesIn (var 0) city_06))",
+      "((LivesIn (var 0) city_07))",
+      "((LivesIn (var 0) city_08))",
+      "((LivesIn (var 0) city_09))",
+      "((LivesIn (var 0) city_10))",
+      "((LivesIn (var 0) city_11))",
+      "((LivesIn (var 0) city_12))",
+      "((LivesIn (var 0) city_13))",
+      "((LivesIn (var 0) city_14))",
+      "((LivesIn (var 0) city_15))",
+      "((LivesIn (var 0) city_16))",
+      "((LivesIn (var 0) city_17))",
+      "((LivesIn (var 0) city_18))",
+      "((LivesIn (var 0) city_19))",
+      "((MemberOf (var 0) org_00))",
+      "((MemberOf (var 0) org_01))",
+      "((MemberOf (var 0) org_02))",
+      "((MemberOf (var 0) org_03))",
+      "((MemberOf (var 0) org_04))",
+      "((MemberOf (var 0) org_05))",
+      "((MemberOf (var 0) org_06))",
+      "((MemberOf (var 0) org_07))",
+      "((MemberOf (var 0) org_08))",
+      "((MemberOf (var 0) org_09))",
+      "((MemberOf (var 0) org_10))",
+      "((MemberOf (var 0) org_11))",
+      "((MemberOf (var 0) org_12))",
+      "((MemberOf (var 0) org_13))",
+      "((MemberOf (var 0) org_14))",
+      "((MemberOf (var 0) org_15))",
+      "((MemberOf (var 0) org_16))",
+      "((MemberOf (var 0) org_17))",
+      "((MemberOf (var 0) org_18))",
+      "((MemberOf (var 0) org_19))",
+      "((MemberOf (var 0) org_20))",
+      "((MemberOf (var 0) org_21))",
+      "((MemberOf (var 0) org_22))",
+      "((MemberOf (var 0) org_23))",
+      "((MemberOf (var 0) org_24))",
+      "((MemberOf (var 0) org_25))"
+    ],
+    "pm_only_patterns": [
+      "((Friend (var 0) (var 0)) (Friend (var 0) (var 1)))",
+      "((Friend (var 0) (var 0)) (Friend (var 1) (var 0)))",
+      "((Friend (var 0) (var 0)) (Parent (var 0) (var 1)))",
+      "((Friend (var 0) (var 0)) (WorksWith (var 0) (var 1)))",
+      "((Friend (var 0) (var 0)) (WorksWith (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+      "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+      "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)))",
+      "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "((Friend (var 0) (var 1)) (Parent (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 1)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+      "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+      "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))"
+    ],
+    "matching_structure_same_support": [],
+    "matching_structure_different_support": [
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+        "warmr_supports": [
+          392
+        ],
+        "pm_supports": [
+          8461,
+          8461
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+        "warmr_supports": [
+          382
+        ],
+        "pm_supports": [
+          3079
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+        "warmr_supports": [
+          308
+        ],
+        "pm_supports": [
+          2561
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "warmr_supports": [
+          391
+        ],
+        "pm_supports": [
+          4094
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+        "warmr_supports": [
+          369
+        ],
+        "pm_supports": [
+          4749
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)))",
+        "warmr_supports": [
+          392
+        ],
+        "pm_supports": [
+          1604
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+        "warmr_supports": [
+          279
+        ],
+        "pm_supports": [
+          1334,
+          1334
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "warmr_supports": [
+          302
+        ],
+        "pm_supports": [
+          1930
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+        "warmr_supports": [
+          350
+        ],
+        "pm_supports": [
+          1876
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)))",
+        "warmr_supports": [
+          313
+        ],
+        "pm_supports": [
+          739
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "warmr_supports": [
+          370
+        ],
+        "pm_supports": [
+          3680,
+          3680
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)))",
+        "warmr_supports": [
+          370
+        ],
+        "pm_supports": [
+          1040
+        ]
+      }
+    ],
+    "support_validations": [
+      {
+        "canonical_pattern": "((Friend (var 0) (var 0)) (Friend (var 0) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 194,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 194,
+            "raw_body": "((Friend (var 0) (var 0)) (Friend (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 194,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 0)) (Friend (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 7,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 7,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 7,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 0)) (Parent (var 0) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 9,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 9,
+            "raw_body": "((Friend (var 0) (var 0)) (Parent (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 9,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 0)) (WorksWith (var 0) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 6,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 6,
+            "raw_body": "((Friend (var 0) (var 0)) (WorksWith (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 6,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 0)) (WorksWith (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 6,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 6,
+            "raw_body": "((Friend (var 0) (var 0)) (WorksWith (var 1) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 6,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 44076,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 44076,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 44076,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 1417,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 1417,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1417,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 8461,
+        "warmr": [
+          {
+            "reported_support": 392,
+            "relative_support": [
+              392,
+              400
+            ],
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 392,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 8461,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 8461,
+            "matches_expected_valuations": true
+          },
+          {
+            "reported_support": 8461,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 8461,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 8002,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 8002,
+            "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 8002,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 13,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 13,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 13,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 4439,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 4439,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 4439,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 9,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 9,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 9,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 3079,
+        "warmr": [
+          {
+            "reported_support": 382,
+            "relative_support": [
+              382,
+              400
+            ],
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 382,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 3079,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3079,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 2561,
+        "warmr": [
+          {
+            "reported_support": 308,
+            "relative_support": [
+              308,
+              400
+            ],
+            "raw_body": "((Parent (var 0) (var 1)) (Friend (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 308,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 2561,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 2561,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 2918,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 2918,
+            "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 2918,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 7,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 7,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 7,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 4749,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 4749,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 4749,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 7,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 7,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 7,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 4094,
+        "warmr": [
+          {
+            "reported_support": 391,
+            "relative_support": [
+              391,
+              400
+            ],
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 391,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 4094,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 4094,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 4749,
+        "warmr": [
+          {
+            "reported_support": 369,
+            "relative_support": [
+              369,
+              400
+            ],
+            "raw_body": "((WorksWith (var 0) (var 1)) (Friend (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 369,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 4749,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 4749,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 4094,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 4094,
+            "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 4094,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Friend (var 0) (var 1)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 1604,
+        "warmr": [
+          {
+            "reported_support": 392,
+            "relative_support": [
+              392,
+              400
+            ],
+            "raw_body": "((Friend (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 392,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 1604,
+            "raw_body": "((Friend (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1604,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((HasSkill (var 0) ai))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 92,
+        "warmr": [
+          {
+            "reported_support": 92,
+            "relative_support": [
+              92,
+              400
+            ],
+            "raw_body": "((HasSkill (var 0) (const ai)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 92,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0003",
+                "person_0004",
+                "person_0010",
+                "person_0013",
+                "person_0016",
+                "person_0026",
+                "person_0028",
+                "person_0029",
+                "person_0033",
+                "person_0041"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((HasSkill (var 0) db))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 99,
+        "warmr": [
+          {
+            "reported_support": 99,
+            "relative_support": [
+              99,
+              400
+            ],
+            "raw_body": "((HasSkill (var 0) (const db)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 99,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0003",
+                "person_0006",
+                "person_0009",
+                "person_0010",
+                "person_0022",
+                "person_0025",
+                "person_0035",
+                "person_0048",
+                "person_0052",
+                "person_0053"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((HasSkill (var 0) logic))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 110,
+        "warmr": [
+          {
+            "reported_support": 110,
+            "relative_support": [
+              110,
+              400
+            ],
+            "raw_body": "((HasSkill (var 0) (const logic)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 110,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0009",
+                "person_0022",
+                "person_0028",
+                "person_0030",
+                "person_0032",
+                "person_0035",
+                "person_0036",
+                "person_0038"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((HasSkill (var 0) math))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 93,
+        "warmr": [
+          {
+            "reported_support": 93,
+            "relative_support": [
+              93,
+              400
+            ],
+            "raw_body": "((HasSkill (var 0) (const math)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 93,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0008",
+                "person_0011",
+                "person_0012",
+                "person_0013",
+                "person_0015",
+                "person_0018",
+                "person_0024",
+                "person_0029",
+                "person_0032"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((HasSkill (var 0) mining))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 105,
+        "warmr": [
+          {
+            "reported_support": 105,
+            "relative_support": [
+              105,
+              400
+            ],
+            "raw_body": "((HasSkill (var 0) (const mining)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 105,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0003",
+                "person_0011",
+                "person_0013",
+                "person_0015",
+                "person_0021",
+                "person_0023",
+                "person_0031",
+                "person_0033",
+                "person_0035",
+                "person_0044"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((HasSkill (var 0) prolog))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 105,
+        "warmr": [
+          {
+            "reported_support": 105,
+            "relative_support": [
+              105,
+              400
+            ],
+            "raw_body": "((HasSkill (var 0) (const prolog)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 105,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0015",
+                "person_0020",
+                "person_0024",
+                "person_0025",
+                "person_0027",
+                "person_0029"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((HasSkill (var 0) python))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 118,
+        "warmr": [
+          {
+            "reported_support": 118,
+            "relative_support": [
+              118,
+              400
+            ],
+            "raw_body": "((HasSkill (var 0) (const python)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 118,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0005",
+                "person_0007",
+                "person_0010",
+                "person_0014",
+                "person_0017",
+                "person_0019",
+                "person_0022",
+                "person_0024",
+                "person_0030",
+                "person_0033"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((HasSkill (var 0) rust))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 95,
+        "warmr": [
+          {
+            "reported_support": 95,
+            "relative_support": [
+              95,
+              400
+            ],
+            "raw_body": "((HasSkill (var 0) (const rust)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 95,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0002",
+                "person_0006",
+                "person_0008",
+                "person_0020",
+                "person_0021",
+                "person_0023",
+                "person_0031",
+                "person_0040",
+                "person_0045"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_00))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 21,
+        "warmr": [
+          {
+            "reported_support": 21,
+            "relative_support": [
+              21,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_00)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 21,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0064",
+                "person_0069",
+                "person_0072",
+                "person_0080",
+                "person_0081",
+                "person_0107",
+                "person_0110",
+                "person_0119",
+                "person_0133",
+                "person_0161"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_01))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 20,
+        "warmr": [
+          {
+            "reported_support": 20,
+            "relative_support": [
+              20,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_01)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 20,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0010",
+                "person_0014",
+                "person_0045",
+                "person_0096",
+                "person_0120",
+                "person_0123",
+                "person_0141",
+                "person_0146",
+                "person_0151",
+                "person_0179"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_02))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 18,
+        "warmr": [
+          {
+            "reported_support": 18,
+            "relative_support": [
+              18,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_02)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 18,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0005",
+                "person_0021",
+                "person_0028",
+                "person_0029",
+                "person_0035",
+                "person_0068",
+                "person_0089",
+                "person_0097",
+                "person_0116",
+                "person_0138"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_03))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 26,
+        "warmr": [
+          {
+            "reported_support": 26,
+            "relative_support": [
+              26,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_03)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 26,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0002",
+                "person_0007",
+                "person_0019",
+                "person_0041",
+                "person_0066",
+                "person_0073",
+                "person_0103",
+                "person_0134",
+                "person_0137",
+                "person_0139"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_04))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 14,
+        "warmr": [
+          {
+            "reported_support": 14,
+            "relative_support": [
+              14,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_04)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 14,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0033",
+                "person_0117",
+                "person_0122",
+                "person_0126",
+                "person_0155",
+                "person_0204",
+                "person_0236",
+                "person_0279",
+                "person_0307",
+                "person_0339"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_05))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 33,
+        "warmr": [
+          {
+            "reported_support": 33,
+            "relative_support": [
+              33,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_05)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 33,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0003",
+                "person_0037",
+                "person_0047",
+                "person_0051",
+                "person_0056",
+                "person_0085",
+                "person_0091",
+                "person_0099",
+                "person_0105",
+                "person_0114"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_06))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 12,
+        "warmr": [
+          {
+            "reported_support": 12,
+            "relative_support": [
+              12,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_06)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 12,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0009",
+                "person_0016",
+                "person_0046",
+                "person_0060",
+                "person_0082",
+                "person_0094",
+                "person_0104",
+                "person_0209",
+                "person_0213",
+                "person_0270"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_07))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 24,
+        "warmr": [
+          {
+            "reported_support": 24,
+            "relative_support": [
+              24,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_07)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 24,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0001",
+                "person_0015",
+                "person_0031",
+                "person_0057",
+                "person_0059",
+                "person_0063",
+                "person_0067",
+                "person_0131",
+                "person_0143",
+                "person_0147"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_08))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 17,
+        "warmr": [
+          {
+            "reported_support": 17,
+            "relative_support": [
+              17,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_08)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 17,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0023",
+                "person_0027",
+                "person_0032",
+                "person_0050",
+                "person_0058",
+                "person_0077",
+                "person_0135",
+                "person_0173",
+                "person_0176",
+                "person_0185"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_09))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 20,
+        "warmr": [
+          {
+            "reported_support": 20,
+            "relative_support": [
+              20,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_09)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 20,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0053",
+                "person_0087",
+                "person_0115",
+                "person_0129",
+                "person_0136",
+                "person_0162",
+                "person_0163",
+                "person_0183",
+                "person_0194",
+                "person_0199"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_10))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 22,
+        "warmr": [
+          {
+            "reported_support": 22,
+            "relative_support": [
+              22,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_10)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 22,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0011",
+                "person_0017",
+                "person_0034",
+                "person_0038",
+                "person_0061",
+                "person_0084",
+                "person_0109",
+                "person_0118",
+                "person_0127",
+                "person_0160"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_11))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 18,
+        "warmr": [
+          {
+            "reported_support": 18,
+            "relative_support": [
+              18,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_11)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 18,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0049",
+                "person_0121",
+                "person_0124",
+                "person_0148",
+                "person_0181",
+                "person_0182",
+                "person_0233",
+                "person_0263",
+                "person_0290",
+                "person_0304"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_12))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 14,
+        "warmr": [
+          {
+            "reported_support": 14,
+            "relative_support": [
+              14,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_12)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 14,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0004",
+                "person_0008",
+                "person_0042",
+                "person_0076",
+                "person_0095",
+                "person_0098",
+                "person_0102",
+                "person_0130",
+                "person_0142",
+                "person_0248"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_13))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 16,
+        "warmr": [
+          {
+            "reported_support": 16,
+            "relative_support": [
+              16,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_13)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 16,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0018",
+                "person_0048",
+                "person_0083",
+                "person_0106",
+                "person_0152",
+                "person_0153",
+                "person_0171",
+                "person_0210",
+                "person_0221"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_14))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 20,
+        "warmr": [
+          {
+            "reported_support": 20,
+            "relative_support": [
+              20,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_14)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 20,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0013",
+                "person_0052",
+                "person_0108",
+                "person_0172",
+                "person_0198",
+                "person_0202",
+                "person_0214",
+                "person_0223",
+                "person_0229",
+                "person_0266"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_15))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 20,
+        "warmr": [
+          {
+            "reported_support": 20,
+            "relative_support": [
+              20,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_15)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 20,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0025",
+                "person_0054",
+                "person_0065",
+                "person_0070",
+                "person_0075",
+                "person_0100",
+                "person_0180",
+                "person_0186",
+                "person_0219",
+                "person_0228"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_16))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 28,
+        "warmr": [
+          {
+            "reported_support": 28,
+            "relative_support": [
+              28,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_16)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 28,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0006",
+                "person_0022",
+                "person_0036",
+                "person_0088",
+                "person_0090",
+                "person_0111",
+                "person_0113",
+                "person_0158",
+                "person_0166",
+                "person_0167"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_17))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 16,
+        "warmr": [
+          {
+            "reported_support": 16,
+            "relative_support": [
+              16,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_17)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 16,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0012",
+                "person_0026",
+                "person_0030",
+                "person_0040",
+                "person_0044",
+                "person_0071",
+                "person_0078",
+                "person_0079",
+                "person_0092",
+                "person_0101"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_18))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 20,
+        "warmr": [
+          {
+            "reported_support": 20,
+            "relative_support": [
+              20,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_18)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 20,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0055",
+                "person_0062",
+                "person_0074",
+                "person_0149",
+                "person_0150",
+                "person_0157",
+                "person_0169",
+                "person_0193",
+                "person_0220",
+                "person_0239"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((LivesIn (var 0) city_19))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 21,
+        "warmr": [
+          {
+            "reported_support": 21,
+            "relative_support": [
+              21,
+              400
+            ],
+            "raw_body": "((LivesIn (var 0) (const city_19)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 21,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0020",
+                "person_0024",
+                "person_0039",
+                "person_0043",
+                "person_0086",
+                "person_0093",
+                "person_0112",
+                "person_0144",
+                "person_0170",
+                "person_0177"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_00))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 14,
+        "warmr": [
+          {
+            "reported_support": 14,
+            "relative_support": [
+              14,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_00)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 14,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0015",
+                "person_0021",
+                "person_0040",
+                "person_0046",
+                "person_0079",
+                "person_0099",
+                "person_0148",
+                "person_0182",
+                "person_0222",
+                "person_0254"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_01))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 14,
+        "warmr": [
+          {
+            "reported_support": 14,
+            "relative_support": [
+              14,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_01)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 14,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0010",
+                "person_0062",
+                "person_0065",
+                "person_0085",
+                "person_0116",
+                "person_0118",
+                "person_0147",
+                "person_0211",
+                "person_0223",
+                "person_0249"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_02))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 10,
+        "warmr": [
+          {
+            "reported_support": 10,
+            "relative_support": [
+              10,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_02)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 10,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0006",
+                "person_0092",
+                "person_0101",
+                "person_0174",
+                "person_0183",
+                "person_0202",
+                "person_0235",
+                "person_0244",
+                "person_0325",
+                "person_0388"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_03))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 11,
+        "warmr": [
+          {
+            "reported_support": 11,
+            "relative_support": [
+              11,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_03)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 11,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0008",
+                "person_0017",
+                "person_0070",
+                "person_0076",
+                "person_0115",
+                "person_0198",
+                "person_0218",
+                "person_0224",
+                "person_0264",
+                "person_0364"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_04))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 14,
+        "warmr": [
+          {
+            "reported_support": 14,
+            "relative_support": [
+              14,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_04)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 14,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0009",
+                "person_0012",
+                "person_0019",
+                "person_0027",
+                "person_0039",
+                "person_0042",
+                "person_0110",
+                "person_0117",
+                "person_0130",
+                "person_0185"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_05))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 11,
+        "warmr": [
+          {
+            "reported_support": 11,
+            "relative_support": [
+              11,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_05)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 11,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0066",
+                "person_0120",
+                "person_0160",
+                "person_0166",
+                "person_0173",
+                "person_0193",
+                "person_0221",
+                "person_0242",
+                "person_0258",
+                "person_0350"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_06))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 23,
+        "warmr": [
+          {
+            "reported_support": 23,
+            "relative_support": [
+              23,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_06)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 23,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0055",
+                "person_0088",
+                "person_0089",
+                "person_0132",
+                "person_0154",
+                "person_0158",
+                "person_0163",
+                "person_0179",
+                "person_0187",
+                "person_0225"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_07))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 13,
+        "warmr": [
+          {
+            "reported_support": 13,
+            "relative_support": [
+              13,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_07)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 13,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0033",
+                "person_0049",
+                "person_0087",
+                "person_0093",
+                "person_0135",
+                "person_0176",
+                "person_0227",
+                "person_0262",
+                "person_0304",
+                "person_0322"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_08))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 21,
+        "warmr": [
+          {
+            "reported_support": 21,
+            "relative_support": [
+              21,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_08)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 21,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0014",
+                "person_0029",
+                "person_0077",
+                "person_0091",
+                "person_0127",
+                "person_0133",
+                "person_0177",
+                "person_0190",
+                "person_0206",
+                "person_0208"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_09))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 15,
+        "warmr": [
+          {
+            "reported_support": 15,
+            "relative_support": [
+              15,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_09)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 15,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0001",
+                "person_0025",
+                "person_0038",
+                "person_0095",
+                "person_0104",
+                "person_0125",
+                "person_0210",
+                "person_0238",
+                "person_0261",
+                "person_0313"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_10))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 22,
+        "warmr": [
+          {
+            "reported_support": 22,
+            "relative_support": [
+              22,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_10)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 22,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0005",
+                "person_0024",
+                "person_0034",
+                "person_0078",
+                "person_0083",
+                "person_0167",
+                "person_0170",
+                "person_0171",
+                "person_0175",
+                "person_0178"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_11))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 10,
+        "warmr": [
+          {
+            "reported_support": 10,
+            "relative_support": [
+              10,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_11)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 10,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0011",
+                "person_0056",
+                "person_0064",
+                "person_0096",
+                "person_0105",
+                "person_0126",
+                "person_0196",
+                "person_0248",
+                "person_0299",
+                "person_0389"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_12))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 20,
+        "warmr": [
+          {
+            "reported_support": 20,
+            "relative_support": [
+              20,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_12)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 20,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0016",
+                "person_0035",
+                "person_0041",
+                "person_0072",
+                "person_0081",
+                "person_0108",
+                "person_0111",
+                "person_0123",
+                "person_0151",
+                "person_0162"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_13))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 18,
+        "warmr": [
+          {
+            "reported_support": 18,
+            "relative_support": [
+              18,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_13)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 18,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0032",
+                "person_0057",
+                "person_0107",
+                "person_0112",
+                "person_0113",
+                "person_0124",
+                "person_0145",
+                "person_0149",
+                "person_0152",
+                "person_0168"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_14))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 18,
+        "warmr": [
+          {
+            "reported_support": 18,
+            "relative_support": [
+              18,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_14)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 18,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0026",
+                "person_0028",
+                "person_0036",
+                "person_0054",
+                "person_0061",
+                "person_0084",
+                "person_0121",
+                "person_0165",
+                "person_0191",
+                "person_0255"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_15))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 17,
+        "warmr": [
+          {
+            "reported_support": 17,
+            "relative_support": [
+              17,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_15)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 17,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0023",
+                "person_0051",
+                "person_0052",
+                "person_0071",
+                "person_0094",
+                "person_0156",
+                "person_0157",
+                "person_0194",
+                "person_0259",
+                "person_0278"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_16))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 16,
+        "warmr": [
+          {
+            "reported_support": 16,
+            "relative_support": [
+              16,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_16)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 16,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0030",
+                "person_0067",
+                "person_0106",
+                "person_0139",
+                "person_0150",
+                "person_0155",
+                "person_0186",
+                "person_0226",
+                "person_0236"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_17))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 13,
+        "warmr": [
+          {
+            "reported_support": 13,
+            "relative_support": [
+              13,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_17)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 13,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0031",
+                "person_0047",
+                "person_0058",
+                "person_0069",
+                "person_0074",
+                "person_0097",
+                "person_0098",
+                "person_0180",
+                "person_0247",
+                "person_0275"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_18))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 16,
+        "warmr": [
+          {
+            "reported_support": 16,
+            "relative_support": [
+              16,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_18)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 16,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0002",
+                "person_0004",
+                "person_0044",
+                "person_0075",
+                "person_0129",
+                "person_0192",
+                "person_0203",
+                "person_0204",
+                "person_0209",
+                "person_0260"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_19))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 15,
+        "warmr": [
+          {
+            "reported_support": 15,
+            "relative_support": [
+              15,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_19)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 15,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0114",
+                "person_0134",
+                "person_0146",
+                "person_0159",
+                "person_0181",
+                "person_0188",
+                "person_0200",
+                "person_0215",
+                "person_0234",
+                "person_0252"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_20))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 14,
+        "warmr": [
+          {
+            "reported_support": 14,
+            "relative_support": [
+              14,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_20)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 14,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0007",
+                "person_0020",
+                "person_0022",
+                "person_0102",
+                "person_0103",
+                "person_0141",
+                "person_0195",
+                "person_0199",
+                "person_0214",
+                "person_0232"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_21))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 12,
+        "warmr": [
+          {
+            "reported_support": 12,
+            "relative_support": [
+              12,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_21)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 12,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0060",
+                "person_0086",
+                "person_0090",
+                "person_0128",
+                "person_0136",
+                "person_0212",
+                "person_0257",
+                "person_0280",
+                "person_0282",
+                "person_0298"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_22))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 15,
+        "warmr": [
+          {
+            "reported_support": 15,
+            "relative_support": [
+              15,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_22)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 15,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0037",
+                "person_0043",
+                "person_0048",
+                "person_0053",
+                "person_0080",
+                "person_0109",
+                "person_0122",
+                "person_0142",
+                "person_0153",
+                "person_0161"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_23))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 12,
+        "warmr": [
+          {
+            "reported_support": 12,
+            "relative_support": [
+              12,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_23)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 12,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0100",
+                "person_0119",
+                "person_0137",
+                "person_0140",
+                "person_0169",
+                "person_0219",
+                "person_0231",
+                "person_0256",
+                "person_0295",
+                "person_0314"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_24))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 20,
+        "warmr": [
+          {
+            "reported_support": 20,
+            "relative_support": [
+              20,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_24)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 20,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0003",
+                "person_0018",
+                "person_0050",
+                "person_0063",
+                "person_0082",
+                "person_0143",
+                "person_0144",
+                "person_0164",
+                "person_0201",
+                "person_0251"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((MemberOf (var 0) org_25))",
+        "in_warmr": true,
+        "in_pm": false,
+        "expected_valuations": 16,
+        "warmr": [
+          {
+            "reported_support": 16,
+            "relative_support": [
+              16,
+              400
+            ],
+            "raw_body": "((MemberOf (var 0) (const org_25)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 16,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0013",
+                "person_0045",
+                "person_0059",
+                "person_0068",
+                "person_0073",
+                "person_0131",
+                "person_0138",
+                "person_0229",
+                "person_0239",
+                "person_0240"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": []
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 2521,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 2521,
+            "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 2521,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 1334,
+        "warmr": [
+          {
+            "reported_support": 279,
+            "relative_support": [
+              279,
+              400
+            ],
+            "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 279,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 1334,
+            "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1334,
+            "matches_expected_valuations": true
+          },
+          {
+            "reported_support": 1334,
+            "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1334,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 1713,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 1713,
+            "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1713,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 1876,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 1876,
+            "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1876,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 1930,
+        "warmr": [
+          {
+            "reported_support": 302,
+            "relative_support": [
+              302,
+              400
+            ],
+            "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 302,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 1930,
+            "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1930,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 1876,
+        "warmr": [
+          {
+            "reported_support": 350,
+            "relative_support": [
+              350,
+              400
+            ],
+            "raw_body": "((WorksWith (var 0) (var 1)) (Parent (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 350,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 1876,
+            "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1876,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 1930,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 1930,
+            "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1930,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((Parent (var 0) (var 1)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 739,
+        "warmr": [
+          {
+            "reported_support": 313,
+            "relative_support": [
+              313,
+              400
+            ],
+            "raw_body": "((Parent (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 313,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 739,
+            "raw_body": "((Parent (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 739,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 3680,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 3680,
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3680,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 1040,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 1040,
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1040,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 3680,
+        "warmr": [
+          {
+            "reported_support": 370,
+            "relative_support": [
+              370,
+              400
+            ],
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 370,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 3680,
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3680,
+            "matches_expected_valuations": true
+          },
+          {
+            "reported_support": 3680,
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3680,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+        "in_warmr": false,
+        "in_pm": true,
+        "expected_valuations": 3680,
+        "warmr": [],
+        "pm": [
+          {
+            "reported_support": 3680,
+            "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 3680,
+            "matches_expected_valuations": true
+          }
+        ]
+      },
+      {
+        "canonical_pattern": "((WorksWith (var 0) (var 1)))",
+        "in_warmr": true,
+        "in_pm": true,
+        "expected_valuations": 1040,
+        "warmr": [
+          {
+            "reported_support": 370,
+            "relative_support": [
+              370,
+              400
+            ],
+            "raw_body": "((WorksWith (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_warmr": {
+              "expected_warmr_key_support": 370,
+              "total_keys": 400,
+              "matched_keys_sample": [
+                "person_0000",
+                "person_0001",
+                "person_0002",
+                "person_0003",
+                "person_0004",
+                "person_0005",
+                "person_0006",
+                "person_0007",
+                "person_0008",
+                "person_0009"
+              ]
+            },
+            "matches_expected_warmr": true
+          }
+        ],
+        "pm": [
+          {
+            "reported_support": 1040,
+            "raw_body": "((WorksWith (var 0) (var 1)))",
+            "meets_min_support": true,
+            "size_valid": true,
+            "expected_valuations": 1040,
+            "matches_expected_valuations": true
+          }
+        ]
+      }
+    ]
+  },
+  "exact_depth_cause": "warmr_chain_only_vs_pm_branching; level_output_semantics; pm_sort_before_alpha_duplicate",
+  "exact_depth_explanation": "Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta. Compared at exact size=2 (WARMR level-2 vs PM MAX-SIZE=2). PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization.",
+  "cumulative_cause": "warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate",
+  "cumulative_explanation": "Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta. Baseline PM also omits 54 level-1 constant patterns declared in WARMR bias. PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization."
+}

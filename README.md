@@ -1,114 +1,93 @@
 # WARMR vs Pattern-miner-mm2 Benchmark
 
-A reproducible empirical benchmark comparing **WARMR** (`warmr-experiment`) and **Pattern-miner-mm2** (standalone `conjunction-expansion-triplet.metta`, with integrated `frequent-pattern-miner.metta` diagnostics) on the MORK/MM2 engine across **6 datasets** (`5` to `10,000` facts) and planned **depths 1–4**.
+A reproducible empirical benchmark comparing **WARMR** (`warmr-experiment` `2a59963`) and **Pattern-miner-mm2** (`Pattern-miner-mm2` `153afda`, standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine across **6 datasets** (`5` to `10,000` facts), **5 independent repetitions** per configuration, and a **180-second per-run timeout**.
 
 > **Full Technical Report:** [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md)  
-> **Copy-Paste Demo Commands:** [`DEMO_RUN_COMMANDS.md`](DEMO_RUN_COMMANDS.md)
+> **Phase 1 Repository Audit:** [`docs/AUDIT_EXISTING_BENCHMARK.md`](docs/AUDIT_EXISTING_BENCHMARK.md)  
+> **Copy-Paste Reproduction Commands:** [`DEMO_RUN_COMMANDS.md`](DEMO_RUN_COMMANDS.md)
 
-## Experimental Design & Coverage
+## Benchmark Matrix & Methodology
 
-- **Reference vs. Seed Modes:** **WARMR** serves as the reference configuration, running once per `(dataset, depth)` under its native declarative `*_bias.metta`. **Pattern-miner-mm2** is evaluated in **Baseline** mode (its native/minimal seeds) on all 6 datasets and in **Aligned** mode (all relational and `type_constant` seeds derived from WARMR's `*_bias.metta`) on `Small`, `Medium`, `Large`, and `Very Large`. Aligned runs on `Base Parent` and `ugly-sodaDrinker` are marked **`Not applicable`** because their baseline seeds already match WARMR's full bias.
-- **Actual Matrix Status (`72` planned slots, `8` repetitions planned per executable slot, `60 s` timeout):** **`52` Completed (`8/8` runs each = `416` completed runs)**, **`12` Timeout (`0/8` completed at the `60 s` limit)**, and **`8` Not applicable**. Timed-out cells are never reported as zero measurements or completed medians.
-- **Independent Validation Scope:** All `6538` emitted pattern instances across the `52` completed configurations passed independent validation (`0` mismatches, `0` invalid patterns) when each algorithm's output is checked against **its own support semantics**.
+| Dataset | Facts | Keys | Min Support | Required Maximum Depths | Pattern-Miner Modes |
+|---|---:|---:|---:|---|---|
+| **Parent** | 5 | 7 | 1 | `[1, 2]` | Baseline (equiv. Aligned) |
+| **Ugly-sodaDrinker** | 60 | 20 | 2 | `[1, 2, 3]` | Baseline (equiv. Aligned) |
+| **Small** | 100 | 30 | 2 | `[1, 2, 3]` | Baseline & Aligned |
+| **Medium** | 1,000 | 150 | 5 | `[1, 2, 3, 4]` | Baseline & Aligned |
+| **Large** | 5,000 | 400 | 5 | `[1, 2, 3, 4]` | Baseline & Aligned |
+| **Very Large** | 10,000 | 800 | 5 | `[1, 2, 3, 4, 5]` | Baseline & Aligned |
 
-## Key Findings
-
-- **Parity Under Aligned Depth-1 & Attribute Conditions:** With aligned seeds at `d=1`, both miners discover identical canonical pattern sets (`J = 1.000`) on `Small` (`13/13`), `Medium` (`28/28`), `Large` (`57/57`), and `Very Large` (`104/104`). On `ugly-sodaDrinker`, cumulative pattern sets match identically across `d=1..4` (`5`, `14`, `20`, `21` patterns; `J = 1.000`). This shows parity under those tested conditions, not universal equivalence across all depths or predicates.
-- **Why Deeper Relational Outputs Diverge:** At `d >= 2`, the tested WARMR implementation (`search-loop.metta`) expands binary `(-)` relations only via directed linear chains and hardcodes `(# attribute)` for constant combinations (blocking Level-2+ constant pairs on `org`/`location`/`skill` biases). Pattern-miner-mm2 explores a broader range of connected binary-triplet structures from its supplied seeds (including observed fan-out, in-branch, reverse-edge, parallel-edge, and constant-relational combinations, though not 3-ary/4-ary expansion at `d >= 2`), and emits some isomorphic duplicates due to sorting before alpha-renaming.
-- **Qualified Performance & Memory Observations:** Under the tested hardware, MORK build, and 60 s limit, Pattern-miner-mm2 had lower median end-to-end wall time at `d=1` on all 6 datasets (`11.7–46.6 ms` baseline, `30.6–181.9 ms` aligned vs WARMR's `116.7–759.3 ms`). On `Medium`, `Large`, and `Very Large` at `d >= 2`, WARMR completed `Medium d=4` (`763.0 ms`), `Large d=3` (`5.31 s`), and `Very Large d=3` (`10.29 s`) with steady peak RSS (`7.91–10.36 MiB`), whereas Pattern-miner-mm2 reached `145.36 MiB` / `31.13 s` at `Very Large d=2` aligned and timed out (`>60 s`) at `Medium d=4` and `Large`/`Very Large` `d=3..4` (WARMR also timed out at `Large d=4` and `Very Large d=4`).
-- **Distinct Support Semantics:** **WARMR** deduplicates matching proofs by `positive_example` key (counting distinct matching entities); **Pattern-miner-mm2** counts all complete homomorphic variable assignments via `count-fast`. The two support numbers are not directly interchangeable.
+- **Execution Summary (`58` planned configurations, `290` planned runs at `5` reps × `180 s` timeout):** **`45` Completed (`5/5`)**, **`0` Partial**, **`13` Timeout (`0/5`; >180 s)** — **`225/290`** runs completed cleanly.
+- **Independent Validation:** `6812` emitted pattern instances verified across all completed configurations (`0` support mismatches, `0` invalid patterns under each miner's own support semantics).
+- **Support & Depth Semantics:** WARMR counts distinct `positive_example` keys and emits cumulative levels `1..d`; Pattern-miner-mm2 (`count-fast`) counts complete homomorphic valuations and emits exact-depth (`size == d`) patterns.
 
 ## Visual Overview
 
-1. **Matrix Status & Completion (`72` Planned Slots):**
+![Dataset Coverage Matrix](results/final_benchmark/plots/01_dataset_coverage_matrix.png)
 
-![Unified Experimental Matrix](results/plots/01_experimental_matrix_status.png)
+![Runtime by Dataset and Depth](results/final_benchmark/plots/03_runtime_by_dataset_and_depth.png)
 
-2. **Runtime & Peak Memory vs Dataset Size (`d=1` and `d=2`):**
+![Shared vs Specific Patterns](results/final_benchmark/plots/12_shared_vs_specific_patterns.png)
 
-![Runtime and Memory vs Dataset Size](results/plots/02_runtime_memory_vs_dataset_size.png)
+## Summary Results (5 Repetitions, 180 s Timeout)
 
-3. **Shared vs Algorithm-Specific Patterns (Cumulative `1..d` View):**
-
-![Shared vs Algorithm-Specific Patterns](results/plots/05b_shared_vs_specific_patterns.png)
-
-## Summary Results (8 Repetitions, 60 s Timeout)
-
-**Column Guide:** `W / PM / Shared` = unique canonical patterns at **exact depth `d`** (`WARMR length == d` vs `PM size == d`, and their intersection). **Exact-Depth Jaccard** compares `size == d` sets (`undefined` when both sets are empty); **Cumulative Jaccard (`1..d`)** compares WARMR levels `1..d` against the union of PM runs `1..d`. `Timeout (0/8)` / `Not comparable` indicate cells where one or both miners exceeded the 60 s ceiling. See [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md) for means, min–max ranges, candidate counts, and peak RSS details.
-
-| Dataset (`Facts`) | Depth | PM Mode | WARMR Median Wall (RSS) | PM Median Wall (RSS) | Exact-Depth Uniq (W / PM / Shared) | Exact-Depth Jaccard | Cumulative Jaccard (`1..d`) |
+| Dataset | Depth | PM Mode | WARMR Mean (Range; Median; Reps) | PM Mean (Range; Median; Reps) | Exact-Depth Uniq (W / PM / Shared) | Exact Jaccard | Cumulative Jaccard |
 |---|---:|---|---:|---:|---:|---:|---:|
-| **Base Parent** (`5`) | 1 | baseline | 116.7 ms (7.96 MiB) | 11.7 ms (6.78 MiB) | 1 / 1 / 1 | 1.000 | 1.000 |
-| **Base Parent** (`5`) | 2 | baseline | 119.5 ms (7.94 MiB) | 35.5 ms (7.07 MiB) | 1 / 3 / 1 | 0.333 | 0.500 |
-| **Base Parent** (`5`) | 3 | baseline | 117.3 ms (7.91 MiB) | 146.3 ms (7.21 MiB) | 0 / 6 / 0 | 0.000 | 0.200 |
-| **Base Parent** (`5`) | 4 | baseline | 117.5 ms (7.94 MiB) | 737.5 ms (7.71 MiB) | 0 / 19 / 0 | 0.000 | 0.069 |
-| **ugly-sodaDrinker** (`60`) | 1 | baseline | 125.5 ms (7.94 MiB) | 17.3 ms (6.85 MiB) | 5 / 5 / 5 | 1.000 | 1.000 |
-| **ugly-sodaDrinker** (`60`) | 2 | baseline | 132.2 ms (8.00 MiB) | 69.2 ms (7.55 MiB) | 9 / 9 / 9 | 1.000 | 1.000 |
-| **ugly-sodaDrinker** (`60`) | 3 | baseline | 133.7 ms (7.94 MiB) | 154.9 ms (7.92 MiB) | 6 / 6 / 6 | 1.000 | 1.000 |
-| **ugly-sodaDrinker** (`60`) | 4 | baseline | 135.8 ms (7.99 MiB) | 216.3 ms (8.29 MiB) | 1 / 1 / 1 | 1.000 | 1.000 |
-| **Small** (`100`) | 1 | baseline | 135.0 ms (7.95 MiB) | 12.2 ms (6.78 MiB) | 13 / 0 / 0 | 0.000 | 0.000 |
-| **Small** (`100`) | 2 | baseline | 126.4 ms (7.91 MiB) | 13.8 ms (6.80 MiB) | 0 / 0 / 0 | undefined | 0.000 |
-| **Small** (`100`) | 3 | baseline | 129.2 ms (7.93 MiB) | 13.6 ms (6.83 MiB) | 0 / 0 / 0 | undefined | 0.000 |
-| **Small** (`100`) | 4 | baseline | 128.0 ms (7.97 MiB) | 12.3 ms (6.86 MiB) | 0 / 0 / 0 | undefined | 0.000 |
-| **Small** (`100`) | 1 | aligned | 135.0 ms (7.95 MiB) | 30.6 ms (6.97 MiB) | 13 / 13 / 13 | 1.000 | 1.000 |
-| **Small** (`100`) | 2 | aligned | 126.4 ms (7.91 MiB) | 530.4 ms (9.98 MiB) | 0 / 37 / 0 | 0.000 | 0.260 |
-| **Small** (`100`) | 3 | aligned | 129.2 ms (7.93 MiB) | 2.13 s (18.10 MiB) | 0 / 18 / 0 | 0.000 | 0.191 |
-| **Small** (`100`) | 4 | aligned | 128.0 ms (7.97 MiB) | 3.32 s (21.79 MiB) | 0 / 3 / 0 | 0.000 | 0.183 |
-| **Medium** (`1,000`) | 1 | baseline | 168.0 ms (7.99 MiB) | 15.6 ms (7.01 MiB) | 28 / 3 / 3 | 0.107 | 0.107 |
-| **Medium** (`1,000`) | 2 | baseline | 191.6 ms (7.95 MiB) | 212.4 ms (7.36 MiB) | 9 / 23 / 9 | 0.391 | 0.235 |
-| **Medium** (`1,000`) | 3 | baseline | 315.8 ms (8.00 MiB) | 6.98 s (9.26 MiB) | 27 / 184 / 27 | 0.147 | 0.166 |
-| **Medium** (`1,000`) | 4 | baseline | 763.0 ms (7.93 MiB) | Timeout (0/8; >60s) | Not comparable | — | — |
-| **Medium** (`1,000`) | 1 | aligned | 168.0 ms (7.99 MiB) | 47.5 ms (7.16 MiB) | 28 / 28 / 28 | 1.000 | 1.000 |
-| **Medium** (`1,000`) | 2 | aligned | 191.6 ms (7.95 MiB) | 1.83 s (17.37 MiB) | 9 / 247 / 9 | 0.036 | 0.135 |
-| **Medium** (`1,000`) | 3 | aligned | 315.8 ms (8.00 MiB) | 44.76 s (114.03 MiB) | 27 / 2445 / 27 | 0.011 | 0.024 |
-| **Medium** (`1,000`) | 4 | aligned | 763.0 ms (7.93 MiB) | Timeout (0/8; >60s) | Not comparable | — | — |
-| **Large** (`5,000`) | 1 | baseline | 376.7 ms (7.94 MiB) | 28.6 ms (7.43 MiB) | 57 / 3 / 3 | 0.053 | 0.053 |
-| **Large** (`5,000`) | 2 | baseline | 712.4 ms (8.00 MiB) | 2.48 s (7.79 MiB) | 9 / 32 / 9 | 0.281 | 0.135 |
-| **Large** (`5,000`) | 3 | baseline | 5.31 s (8.13 MiB) | Timeout (0/8; >60s) | Not comparable | — | — |
-| **Large** (`5,000`) | 4 | baseline | Timeout (0/8; >60s) | Timeout (0/8; >60s) | Not comparable | — | — |
-| **Large** (`5,000`) | 1 | aligned | 376.7 ms (7.94 MiB) | 103.0 ms (7.61 MiB) | 57 / 57 / 57 | 1.000 | 1.000 |
-| **Large** (`5,000`) | 2 | aligned | 712.4 ms (8.00 MiB) | 9.64 s (48.94 MiB) | 9 / 549 / 9 | 0.016 | 0.109 |
-| **Large** (`5,000`) | 3 | aligned | 5.31 s (8.13 MiB) | Timeout (0/8; >60s) | Not comparable | — | — |
-| **Large** (`5,000`) | 4 | aligned | Timeout (0/8; >60s) | Timeout (0/8; >60s) | Not comparable | — | — |
-| **Very Large** (`10,000`) | 1 | baseline | 759.3 ms (9.83 MiB) | 46.6 ms (8.17 MiB) | 104 / 3 / 3 | 0.029 | 0.029 |
-| **Very Large** (`10,000`) | 2 | baseline | 1.47 s (9.92 MiB) | 8.30 s (8.29 MiB) | 9 / 27 / 9 | 0.333 | 0.092 |
-| **Very Large** (`10,000`) | 3 | baseline | 10.29 s (10.36 MiB) | Timeout (0/8; >60s) | Not comparable | — | — |
-| **Very Large** (`10,000`) | 4 | baseline | Timeout (0/8; >60s) | Timeout (0/8; >60s) | Not comparable | — | — |
-| **Very Large** (`10,000`) | 1 | aligned | 759.3 ms (9.83 MiB) | 181.9 ms (8.16 MiB) | 104 / 104 / 104 | 1.000 | 1.000 |
-| **Very Large** (`10,000`) | 2 | aligned | 1.47 s (9.92 MiB) | 31.13 s (145.36 MiB) | 9 / 973 / 9 | 0.009 | 0.105 |
-| **Very Large** (`10,000`) | 3 | aligned | 10.29 s (10.36 MiB) | Timeout (0/8; >60s) | Not comparable | — | — |
-| **Very Large** (`10,000`) | 4 | aligned | Timeout (0/8; >60s) | Timeout (0/8; >60s) | Not comparable | — | — |
+| **Parent** | 1 | baseline | 191.3 ms (110.7 ms–323.4 ms; med 183.9 ms; 5/5) | 70.6 ms (12.2 ms–303.5 ms; med 12.4 ms; 5/5) | 1 / 1 / 1 | 1.000 | 1.000 |
+| **Parent** | 2 | baseline | 165.2 ms (122.3 ms–253.6 ms; med 136.7 ms; 5/5) | 43.4 ms (31.9 ms–54.4 ms; med 45.5 ms; 5/5) | 1 / 3 / 1 | 0.333 | 0.500 |
+| **Ugly-sodaDrinker** | 1 | baseline | 162.8 ms (116.3 ms–336.2 ms; med 121.7 ms; 5/5) | 15.9 ms (14.7 ms–19.2 ms; med 15.2 ms; 5/5) | 5 / 5 / 5 | 1.000 | 1.000 |
+| **Ugly-sodaDrinker** | 2 | baseline | 124.8 ms (118.0 ms–140.2 ms; med 121.7 ms; 5/5) | 63.5 ms (60.0 ms–67.2 ms; med 64.1 ms; 5/5) | 9 / 9 / 9 | 1.000 | 1.000 |
+| **Ugly-sodaDrinker** | 3 | baseline | 136.9 ms (130.8 ms–150.2 ms; med 134.8 ms; 5/5) | 186.9 ms (159.0 ms–227.0 ms; med 184.7 ms; 5/5) | 6 / 6 / 6 | 1.000 | 1.000 |
+| **Small** | 1 | baseline | 126.8 ms (122.3 ms–130.2 ms; med 128.7 ms; 5/5) | 12.9 ms (12.3 ms–14.1 ms; med 12.6 ms; 5/5) | 13 / 0 / 0 | 0.000 | 0.000 |
+| **Small** | 2 | baseline | 132.7 ms (122.6 ms–160.0 ms; med 126.2 ms; 5/5) | 13.4 ms (11.8 ms–16.1 ms; med 13.0 ms; 5/5) | 0 / 0 / 0 | undefined | 0.000 |
+| **Small** | 3 | baseline | 123.7 ms (120.1 ms–128.2 ms; med 122.6 ms; 5/5) | 12.4 ms (11.6 ms–13.3 ms; med 12.1 ms; 5/5) | 0 / 0 / 0 | undefined | 0.000 |
+| **Small** | 1 | aligned | 126.8 ms (122.3 ms–130.2 ms; med 128.7 ms; 5/5) | 29.2 ms (27.5 ms–31.3 ms; med 29.0 ms; 5/5) | 13 / 13 / 13 | 1.000 | 1.000 |
+| **Small** | 2 | aligned | 132.7 ms (122.6 ms–160.0 ms; med 126.2 ms; 5/5) | 547.8 ms (486.3 ms–618.7 ms; med 560.1 ms; 5/5) | 0 / 37 / 0 | 0.000 | 0.260 |
+| **Small** | 3 | aligned | 123.7 ms (120.1 ms–128.2 ms; med 122.6 ms; 5/5) | 2.44 s (2.07 s–2.93 s; med 2.41 s; 5/5) | 0 / 18 / 0 | 0.000 | 0.191 |
+| **Medium** | 1 | baseline | 191.3 ms (176.9 ms–213.6 ms; med 184.8 ms; 5/5) | 19.6 ms (17.3 ms–22.9 ms; med 18.6 ms; 5/5) | 28 / 3 / 3 | 0.107 | 0.107 |
+| **Medium** | 2 | baseline | 233.1 ms (198.8 ms–294.7 ms; med 228.1 ms; 5/5) | 238.0 ms (205.1 ms–326.5 ms; med 218.6 ms; 5/5) | 9 / 23 / 9 | 0.391 | 0.235 |
+| **Medium** | 3 | baseline | 274.3 ms (257.1 ms–288.9 ms; med 269.4 ms; 5/5) | 6.37 s (6.26 s–6.56 s; med 6.29 s; 5/5) | 27 / 184 / 27 | 0.147 | 0.166 |
+| **Medium** | 4 | baseline | 859.1 ms (752.3 ms–1.24 s; med 757.3 ms; 5/5) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Medium** | 1 | aligned | 191.3 ms (176.9 ms–213.6 ms; med 184.8 ms; 5/5) | 52.8 ms (48.3 ms–62.0 ms; med 51.3 ms; 5/5) | 28 / 28 / 28 | 1.000 | 1.000 |
+| **Medium** | 2 | aligned | 233.1 ms (198.8 ms–294.7 ms; med 228.1 ms; 5/5) | 1.92 s (1.86 s–2.02 s; med 1.89 s; 5/5) | 9 / 247 / 9 | 0.036 | 0.135 |
+| **Medium** | 3 | aligned | 274.3 ms (257.1 ms–288.9 ms; med 269.4 ms; 5/5) | 47.90 s (42.71 s–56.34 s; med 45.44 s; 5/5) | 27 / 2445 / 27 | 0.011 | 0.024 |
+| **Medium** | 4 | aligned | 859.1 ms (752.3 ms–1.24 s; med 757.3 ms; 5/5) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Large** | 1 | baseline | 614.5 ms (500.5 ms–743.2 ms; med 612.3 ms; 5/5) | 51.7 ms (36.7 ms–63.8 ms; med 52.7 ms; 5/5) | 57 / 3 / 3 | 0.053 | 0.053 |
+| **Large** | 2 | baseline | 808.9 ms (682.2 ms–1.10 s; med 690.2 ms; 5/5) | 2.32 s (2.26 s–2.44 s; med 2.29 s; 5/5) | 9 / 32 / 9 | 0.281 | 0.135 |
+| **Large** | 3 | baseline | 5.46 s (5.29 s–5.57 s; med 5.52 s; 5/5) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Large** | 4 | baseline | 56.29 s (51.29 s–64.19 s; med 54.00 s; 5/5) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Large** | 1 | aligned | 614.5 ms (500.5 ms–743.2 ms; med 612.3 ms; 5/5) | 178.6 ms (150.4 ms–248.2 ms; med 158.5 ms; 5/5) | 57 / 57 / 57 | 1.000 | 1.000 |
+| **Large** | 2 | aligned | 808.9 ms (682.2 ms–1.10 s; med 690.2 ms; 5/5) | 9.20 s (8.71 s–9.61 s; med 9.31 s; 5/5) | 9 / 549 / 9 | 0.016 | 0.109 |
+| **Large** | 3 | aligned | 5.46 s (5.29 s–5.57 s; med 5.52 s; 5/5) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Large** | 4 | aligned | 56.29 s (51.29 s–64.19 s; med 54.00 s; 5/5) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Very Large** | 1 | baseline | 850.8 ms (740.1 ms–962.2 ms; med 898.1 ms; 5/5) | 103.4 ms (38.1 ms–355.9 ms; med 41.3 ms; 5/5) | 104 / 3 / 3 | 0.029 | 0.029 |
+| **Very Large** | 2 | baseline | 1.48 s (1.41 s–1.59 s; med 1.46 s; 5/5) | 8.35 s (7.95 s–9.11 s; med 8.25 s; 5/5) | 9 / 27 / 9 | 0.333 | 0.092 |
+| **Very Large** | 3 | baseline | 10.34 s (10.10 s–10.63 s; med 10.31 s; 5/5) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Very Large** | 4 | baseline | 106.77 s (103.75 s–109.82 s; med 107.66 s; 5/5) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Very Large** | 5 | baseline | Timeout (0/5; >180s) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Very Large** | 1 | aligned | 850.8 ms (740.1 ms–962.2 ms; med 898.1 ms; 5/5) | 181.2 ms (178.8 ms–183.9 ms; med 181.7 ms; 5/5) | 104 / 104 / 104 | 1.000 | 1.000 |
+| **Very Large** | 2 | aligned | 1.48 s (1.41 s–1.59 s; med 1.46 s; 5/5) | 33.96 s (31.63 s–36.82 s; med 34.32 s; 5/5) | 9 / 973 / 9 | 0.009 | 0.105 |
+| **Very Large** | 3 | aligned | 10.34 s (10.10 s–10.63 s; med 10.31 s; 5/5) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Very Large** | 4 | aligned | 106.77 s (103.75 s–109.82 s; med 107.66 s; 5/5) | Timeout (0/5; >180s) | Not comparable | — | — |
+| **Very Large** | 5 | aligned | Timeout (0/5; >180s) | Timeout (0/5; >180s) | Not comparable | — | — |
 
-## Repository Structure
+## Main Discovery Differences
 
-```text
-.
-├── datasets/                              # All 6 centralized datasets + SHA-256 manifest.json
-├── docs/
-│   └── BENCHMARK_REPORT.md                # Full 11-section validated benchmark report
-├── scripts/
-│   ├── benchmark_config.py                # Single source of truth for datasets, depths, reps, timeout
-│   ├── validate_patterns.py               # Canonicalizer, comparator & Tree-DP/MRV support validator
-│   ├── run_benchmark_suite.py             # Unified 8-repetition runner (raw logs + per-run JSON)
-│   ├── analyze_and_report.py              # Post-hoc validation, summaries & discovery-gap analysis
-│   ├── generate_benchmark_plots.py        # Generates all 9 charts & architecture diagram
-│   ├── run_controlled_and_expressiveness.py # SWI-Prolog oracle, integrated PM & 8 expressiveness tests
-│   ├── generate_datasets.py               # Deterministic synthetic KB generator
-│   └── generate_docs.py                   # Generates report, README, and demo commands from results
-├── results/
-│   ├── unified-benchmark/                 # Complete 8-rep raw runs, summaries, comparisons & validations
-│   ├── plots/                             # 9 verified PNG charts & architecture diagram
-│   ├── benchmark-summary.csv / .json      # Historical initial study output (preserved)
-│   └── representation_tests.txt           # Historical initial expressiveness output (preserved)
-└── report/                                # Historical initial report (preserved)
-```
+- **Aligned Depth-1 & Attribute Parity:** Aligned depth-1 runs (`Small`–`Very Large`) and all `Ugly-sodaDrinker` depths (`1–3`) yield identical canonical pattern sets (`J = 1.000`).
+- **Relational Depth Divergence (`d >= 2`):** Tested WARMR expands binary relations via directed chains only and hardcodes `(# attribute)` for constant branching, whereas Pattern-miner-mm2 expands connected binary-triplet structures (fan-out, in-branch, reverse, parallel, and constant-relational conjunctions) with occasional isomorphic duplicates from pre-alpha sorting.
 
-## Quick Reproduction
+## Raw Records & Directory Structure
 
-Prerequisites: `~/Projects/warmr-experiment`, `~/Projects/Pattern-miner-mm2`, `/home/hope/.local/bin/mork` (with `count-fast`), `/usr/bin/time`, Python 3 (`matplotlib`), and `swipl`.
+- **Raw Per-Run Records:** [`results/final_benchmark/raw_runs/`](results/final_benchmark/raw_runs/)
+- **Summary Tables:** [`results/final_benchmark/summary/`](results/final_benchmark/summary/) (`configuration_summary.csv`, `dataset_summary.csv`, `depth_summary.csv`, `comparison_summary.csv`, `run_summary.json`)
+- **Pattern Validation & Comparisons:** [`results/final_benchmark/evaluated_patterns/`](results/final_benchmark/evaluated_patterns/)
+- **All 13 Charts:** [`results/final_benchmark/plots/`](results/final_benchmark/plots/)
+- **Archived Historical Runs:** [`results/archive/`](results/archive/)
+
+## Reproduction
 
 ```bash
-python3 scripts/run_benchmark_suite.py --reps 8 --timeout 60
+python3 scripts/run_benchmark_suite.py --reps 5 --timeout 180
 python3 scripts/analyze_and_report.py
 python3 scripts/run_controlled_and_expressiveness.py
 MPLCONFIGDIR=/tmp/mpl python3 scripts/generate_benchmark_plots.py
@@ -117,4 +96,4 @@ python3 scripts/generate_docs.py
 
 ## License
 
-This project is licensed under the MIT License. See [`LICENSE`](LICENSE).
+Licensed under the MIT License ([`LICENSE`](LICENSE)).

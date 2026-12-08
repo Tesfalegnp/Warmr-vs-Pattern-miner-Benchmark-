@@ -3,14 +3,12 @@
 scripts/run_benchmark_suite.py
 
 Unified, reproducible benchmark runner for WARMR vs Pattern-miner-mm2.
-- Evaluates every dataset in benchmark_config.DATASETS at depths 1..4.
-- Executes both Baseline and Aligned modes (omitting redundant Aligned runs
-  where baseline seeds already match full WARMR bias, recorded explicitly as
-  Not applicable).
-- Runs 8 independent repetitions per feasible configuration.
-- Records complete per-run JSON, stdout, stderr, wall-clock time, CPU time,
-  peak RSS, candidate counts, raw/unique pattern counts, and run status.
-- Separates measurement from post-hoc validation (see analyze_and_report.py).
+- Executes the exact per-dataset depth matrix from benchmark_config.DATASETS.
+- Runs 5 independent repetitions per executable configuration in isolated
+  temporary working directories.
+- Enforces a 180-second per-run wall-clock timeout with full process-group
+  termination (killing child bash/mork processes cleanly).
+- Saves complete per-run artifacts under results/final_benchmark/raw_runs/.
 """
 
 from __future__ import annotations
@@ -20,13 +18,13 @@ import datetime
 import hashlib
 import json
 import os
-import statistics
+import signal
 import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import benchmark_config as cfg
@@ -73,6 +71,19 @@ def collect_environment() -> Dict[str, Any]:
         res = subprocess.run(cmd, capture_output=True, text=True)
         return res.stdout.strip()
 
+    lscpu_txt = cmd_out(["lscpu"])
+    free_txt = cmd_out(["free", "-h"])
+    cpu_model = "unknown"
+    for line in lscpu_txt.splitlines():
+        if line.startswith("Model name:"):
+            cpu_model = line.split(":", 1)[1].strip()
+            break
+    mem_total = "unknown"
+    for line in free_txt.splitlines():
+        if line.startswith("Mem:"):
+            mem_total = line.split()[1]
+            break
+
     repos = {
         "benchmark": git_info(cfg.BENCH_DIR),
         "warmr_experiment": git_info(cfg.WARMR_DIR),
@@ -85,8 +96,10 @@ def collect_environment() -> Dict[str, Any]:
     return {
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "uname": cmd_out(["uname", "-a"]),
-        "lscpu": cmd_out(["lscpu"]),
-        "free_h": cmd_out(["free", "-h"]),
+        "cpu_model": cpu_model,
+        "ram_total": mem_total,
+        "lscpu": lscpu_txt,
+        "free_h": free_txt,
         "python_version": sys.version,
         "swipl_version": cmd_out(["swipl", "--version"]),
         "mork_bin": str(cfg.MORK_BIN),
@@ -95,6 +108,47 @@ def collect_environment() -> Dict[str, Any]:
         "timer_resolution_note": "Wall time uses time.perf_counter() (~nanosecond); /usr/bin/time -v reports CPU time at 0.01s resolution and peak RSS in KiB (1 MiB = 1024 KiB).",
         "repos": repos,
     }
+
+
+def write_configuration_files(out_dir: Path, reps: int, timeout_s: int, env_info: Dict[str, Any]) -> None:
+    cfg_dir = out_dir / "configuration"
+    cfg_dir.mkdir(parents=True, exist_ok=True)
+    (cfg_dir / "environment.json").write_text(json.dumps(env_info, indent=2), encoding="utf-8")
+
+    settings = {
+        "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "repetitions": reps,
+        "timeout_seconds_per_run": timeout_s,
+        "max_timeout_budget_per_config_seconds": reps * timeout_s,
+        "warmr_dir": str(cfg.WARMR_DIR),
+        "pm_dir": str(cfg.PM_DIR),
+        "mork_bin": str(cfg.MORK_BIN),
+        "pm_support_mode": "cached",
+        "pm_module": "src/freq/components/conjunction-expansion-triplet.metta",
+        "warmr_cli": "scripts/run-warmr.sh",
+    }
+    (cfg_dir / "benchmark_settings.json").write_text(json.dumps(settings, indent=2), encoding="utf-8")
+
+    matrix_entries: List[Dict[str, Any]] = []
+    for ds, alg, mode, depth in cfg.iter_executable_configs():
+        matrix_entries.append({
+            "experiment_id": cfg.make_experiment_id(ds.dataset_id, alg, mode, depth, ds.min_support),
+            "dataset": ds.dataset_id,
+            "dataset_label": ds.label,
+            "facts_path": str(ds.facts_path),
+            "facts_count": ds.facts_count,
+            "facts_size_bytes": ds.facts_path.stat().st_size,
+            "keys_path": str(ds.keys_path),
+            "keys_count": ds.keys_count,
+            "bias_path": str(ds.bias_path),
+            "min_support": ds.min_support,
+            "algorithm": alg,
+            "mode": mode,
+            "depth": depth,
+            "planned_reps": reps,
+            "timeout_seconds": timeout_s,
+        })
+    (cfg_dir / "experiment_matrix.json").write_text(json.dumps(matrix_entries, indent=2), encoding="utf-8")
 
 
 def build_pm_standalone_runner(
@@ -153,6 +207,7 @@ def extract_warmr_candidate_stats(ds: cfg.DatasetSpec, depth: int, exp_id: str, 
         tf.write(f"(INPUT DATASET_ID {exp_id})\n")
         tf.write(f"(configured_limits (min_support {ds.min_support}) (max_length {depth}))\n")
         tmp_cfg = Path(tf.name)
+    proc = None
     try:
         cmd = [
             str(cfg.MORK_BIN),
@@ -169,14 +224,21 @@ def extract_warmr_candidate_stats(ds: cfg.DatasetSpec, depth: int, exp_id: str, 
             "--aux-path", str(ds.bias_path),
             str(tmp_cfg),
         ]
-        res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=timeout_s)
-        if res.returncode != 0:
-            return {"available": False, "error": f"returncode {res.returncode}"}
+        proc = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            start_new_session=True,
+        )
+        stdout, _ = proc.communicate(timeout=timeout_s)
+        if proc.returncode != 0:
+            return {"available": False, "error": f"returncode {proc.returncode}"}
         cands_by_depth: Dict[int, int] = {}
         freq_count = 0
         infreq_count = 0
         prune_count = 0
-        for line in res.stdout.splitlines():
+        for line in stdout.splitlines():
             s = line.strip()
             if s.startswith("(candidate "):
                 exprs = vp.parse_sexprs(s)
@@ -199,6 +261,12 @@ def extract_warmr_candidate_stats(ds: cfg.DatasetSpec, depth: int, exp_id: str, 
             "prune_branch_count": prune_count,
         }
     except subprocess.TimeoutExpired:
+        if proc is not None:
+            try:
+                os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait()
         return {"available": False, "error": "timeout"}
     finally:
         tmp_cfg.unlink(missing_ok=True)
@@ -209,36 +277,51 @@ def run_timed_with_timeout(
     timeout_s: int,
     env_overrides: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
-    time_cmd = ["/usr/bin/time", "-v"] + cmd
-    env = os.environ.copy()
-    if env_overrides:
-        env.update(env_overrides)
-    start_wall = time.perf_counter()
-    timed_out = False
-    try:
-        res = subprocess.run(
+    with tempfile.TemporaryDirectory(prefix="bench_run_") as tmp_dir:
+        time_out_file = Path(tmp_dir) / "time_v.txt"
+        work_dir = Path(tmp_dir) / "work"
+        work_dir.mkdir(parents=True, exist_ok=True)
+        time_cmd = ["/usr/bin/time", "-v", "-o", str(time_out_file)] + cmd
+
+        env = os.environ.copy()
+        env["TMPDIR"] = str(work_dir)
+        env["TMP"] = str(work_dir)
+        env["TEMP"] = str(work_dir)
+        if env_overrides:
+            env.update(env_overrides)
+
+        start_wall = time.perf_counter()
+        timed_out = False
+        proc = subprocess.Popen(
             time_cmd,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            text=True,
+            cwd=str(cfg.BENCH_DIR),
             env=env,
-            timeout=timeout_s,
+            start_new_session=True,
         )
-        returncode = res.returncode
-        stdout = res.stdout
-        stderr = res.stderr
-    except subprocess.TimeoutExpired as exc:
-        timed_out = True
-        returncode = -1
-        stdout = exc.stdout.decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
-        stderr = exc.stderr.decode("utf-8", errors="replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
-    end_wall = time.perf_counter()
-    wall_time_s = end_wall - start_wall
+        try:
+            stdout_b, stderr_b = proc.communicate(timeout=timeout_s)
+            returncode = proc.returncode
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            try:
+                os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            stdout_b, stderr_b = proc.communicate()
+            returncode = -1
+        end_wall = time.perf_counter()
+        wall_time_s = end_wall - start_wall
+
+        stdout = stdout_b.decode("utf-8", errors="replace") if isinstance(stdout_b, bytes) else (stdout_b or "")
+        stderr = stderr_b.decode("utf-8", errors="replace") if isinstance(stderr_b, bytes) else (stderr_b or "")
+        time_v_text = time_out_file.read_text(encoding="utf-8", errors="replace") if time_out_file.exists() else ""
 
     user_cpu = None
     sys_cpu = None
     max_rss_kb = None
-    for line in stderr.splitlines():
+    for line in time_v_text.splitlines():
         s = line.strip()
         if s.startswith("User time (seconds):"):
             user_cpu = float(s.split(":", 1)[1].strip())
@@ -261,17 +344,18 @@ def run_timed_with_timeout(
         "max_rss_mib": (max_rss_kb / 1024.0) if max_rss_kb is not None else None,
         "stdout": stdout,
         "stderr": stderr,
+        "time_v": time_v_text,
     }
 
 
-def classify_run_status(algorithm: str, res: Dict[str, Any]) -> Tuple[str, Optional[str]]:
+def classify_run_status(algorithm: str, res: Dict[str, Any], timeout_s: int) -> Tuple[str, Optional[str]]:
     if res["timed_out"]:
-        return "Timeout", f"Exceeded {cfg.DEFAULT_TIMEOUT_SECONDS}s wall-clock limit"
+        return "Timeout", f"Exceeded {timeout_s}s per-run wall-clock limit"
     stderr_lower = (res["stderr"] or "").lower()
     if "bad_alloc" in stderr_lower or "out of memory" in stderr_lower or "cannot allocate memory" in stderr_lower:
         return "Out of memory", "Memory allocation failure in stderr"
     if res["returncode"] != 0:
-        return "Execution error", f"Non-zero exit code {res['returncode']}"
+        return "Failed", f"Non-zero exit code {res['returncode']}"
     out = res["stdout"]
     if algorithm == "WARMR":
         if "(warmr_search_status completed" not in out:
@@ -282,8 +366,14 @@ def classify_run_status(algorithm: str, res: Dict[str, Any]) -> Tuple[str, Optio
     return "Completed", None
 
 
+def extract_raw_pattern_lines(algorithm: str, stdout_text: str) -> List[str]:
+    prefix = "(warmr_pattern" if algorithm == "WARMR" else "(expanded-conjunct"
+    return [line.strip() for line in stdout_text.splitlines() if line.strip().startswith(prefix)]
+
+
 def compute_pattern_metrics(
     algorithm: str,
+    depth: int,
     stdout_text: str,
     status: str,
     warmr_cand_stats: Optional[Dict[str, Any]] = None,
@@ -294,6 +384,11 @@ def compute_pattern_metrics(
             "candidates_by_depth": None,
             "raw_pattern_count": None,
             "unique_canonical_count": None,
+            "frequent_pattern_count": None,
+            "exact_depth_raw_count": None,
+            "exact_depth_unique_count": None,
+            "cumulative_single_run_raw_count": None,
+            "cumulative_single_run_unique_count": None,
             "duplicates_removed": None,
             "per_depth_raw_counts": None,
             "per_depth_unique_counts": None,
@@ -320,11 +415,19 @@ def compute_pattern_metrics(
         per_d_raw[p.size] = per_d_raw.get(p.size, 0) + 1
         per_d_uniq.setdefault(p.size, set()).add(p.canonical_str)
 
+    exact_raw = per_d_raw.get(depth, 0)
+    exact_uniq = len(per_d_uniq.get(depth, set()))
+
     return {
         "candidate_count": cand_total,
         "candidates_by_depth": cand_by_d,
         "raw_pattern_count": len(parsed),
         "unique_canonical_count": len(unique_canon),
+        "frequent_pattern_count": len(parsed),
+        "exact_depth_raw_count": exact_raw,
+        "exact_depth_unique_count": exact_uniq,
+        "cumulative_single_run_raw_count": len(parsed) if algorithm == "WARMR" else None,
+        "cumulative_single_run_unique_count": len(unique_canon) if algorithm == "WARMR" else None,
         "duplicates_removed": len(parsed) - len(unique_canon),
         "per_depth_raw_counts": {str(k): v for k, v in sorted(per_d_raw.items())},
         "per_depth_unique_counts": {str(k): len(v) for k, v in sorted(per_d_uniq.items())},
@@ -349,65 +452,19 @@ def execute_experiment(
     reps: int,
     timeout_s: int,
     out_dir: Path,
+    env_info: Dict[str, Any],
     resume: bool,
+    run_all_reps_on_timeout: bool,
 ) -> Dict[str, Any]:
     exp_id = cfg.make_experiment_id(ds.dataset_id, algorithm, mode, depth, ds.min_support)
-    exp_dir = out_dir / "raw_runs" / exp_id
-    state_file = exp_dir / "experiment_meta.json"
+    exp_dir = cfg.get_raw_config_dir(out_dir, ds.dataset_id, algorithm, mode, depth)
+    state_file = exp_dir / "config_meta.json"
 
     if resume and state_file.exists():
         existing = json.loads(state_file.read_text(encoding="utf-8"))
-        if existing.get("finalized") and existing.get("planned_reps") == reps:
+        if existing.get("finalized") and existing.get("planned_reps") == reps and existing.get("timeout_seconds") == timeout_s:
             print(f"[SKIP cached] {exp_id} ({existing.get('status')})", flush=True)
             return existing
-
-    # Handle Not applicable aligned configs (base_parent and ugly_sodaDrinker)
-    if algorithm == "Pattern-miner-mm2" and mode == "aligned" and not ds.has_distinct_aligned_mode:
-        exp_dir.mkdir(parents=True, exist_ok=True)
-        meta = {
-            "experiment_id": exp_id,
-            "dataset": ds.dataset_id,
-            "dataset_label": ds.label,
-            "facts_count": ds.facts_count,
-            "keys_count": ds.keys_count,
-            "algorithm": algorithm,
-            "mode": mode,
-            "depth": depth,
-            "min_support": ds.min_support,
-            "planned_reps": reps,
-            "executed_reps": 0,
-            "status": "Not applicable",
-            "status_reason": ds.aligned_note,
-            "finalized": True,
-            "rep_records": [],
-        }
-        state_file.write_text(json.dumps(meta, indent=2), encoding="utf-8")
-        print(f"[N/A] {exp_id}: {ds.aligned_note}", flush=True)
-        return meta
-
-    # Handle WARMR aligned vs baseline: WARMR only has one native bias mode;
-    # aligned PM runs are paired against WARMR baseline for comparison.
-    if algorithm == "WARMR" and mode == "aligned":
-        exp_dir.mkdir(parents=True, exist_ok=True)
-        meta = {
-            "experiment_id": exp_id,
-            "dataset": ds.dataset_id,
-            "dataset_label": ds.label,
-            "facts_count": ds.facts_count,
-            "keys_count": ds.keys_count,
-            "algorithm": algorithm,
-            "mode": mode,
-            "depth": depth,
-            "min_support": ds.min_support,
-            "planned_reps": reps,
-            "executed_reps": 0,
-            "status": "Not applicable",
-            "status_reason": "WARMR runs under its full declarative bias in baseline mode; aligned Pattern-miner-mm2 is paired against that WARMR run.",
-            "finalized": True,
-            "rep_records": [],
-        }
-        state_file.write_text(json.dumps(meta, indent=2), encoding="utf-8")
-        return meta
 
     exp_dir.mkdir(parents=True, exist_ok=True)
 
@@ -415,6 +472,9 @@ def execute_experiment(
         cmd = build_warmr_cli_cmd(ds, depth, exp_id)
         env_overrides = {"MORK_BIN": str(cfg.MORK_BIN)}
         seeds_used = None
+        alg_repo = env_info["repos"]["warmr_experiment"]["path"]
+        alg_commit = env_info["repos"]["warmr_experiment"]["commit"]
+        bias_config = str(ds.bias_path.relative_to(cfg.BENCH_DIR))
     else:
         if mode == "aligned":
             seeds_used = cfg.extract_aligned_seeds(ds, vp.parse_sexprs)
@@ -429,16 +489,24 @@ def execute_experiment(
             depth,
         )
         env_overrides = None
+        alg_repo = env_info["repos"]["pattern_miner_mm2"]["path"]
+        alg_commit = env_info["repos"]["pattern_miner_mm2"]["commit"]
+        bias_config = f"{len(seeds_used)} seeds ({mode})"
 
     print(f"[RUN] {exp_id} (reps={reps}, timeout={timeout_s}s) ...", flush=True)
 
     warmr_cand_stats: Optional[Dict[str, Any]] = None
     rep_records: List[Dict[str, Any]] = []
     aborted_reason: Optional[str] = None
+    dataset_bytes = ds.facts_path.stat().st_size
 
     for rep_idx in range(1, reps + 1):
+        run_dir = exp_dir / f"run_{rep_idx}"
+        run_dir.mkdir(parents=True, exist_ok=True)
+        run_ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
+
         res = run_timed_with_timeout(cmd, timeout_s=timeout_s, env_overrides=env_overrides)
-        status, status_reason = classify_run_status(algorithm, res)
+        status, status_reason = classify_run_status(algorithm, res, timeout_s)
 
         if rep_idx == 1 and status == "Completed" and algorithm == "WARMR":
             warmr_cand_stats = extract_warmr_candidate_stats(ds, depth, exp_id, timeout_s)
@@ -446,27 +514,67 @@ def execute_experiment(
                 json.dumps(warmr_cand_stats, indent=2), encoding="utf-8"
             )
 
-        pmetrics = compute_pattern_metrics(algorithm, res["stdout"], status, warmr_cand_stats)
+        pmetrics = compute_pattern_metrics(algorithm, depth, res["stdout"], status, warmr_cand_stats)
+        raw_lines = extract_raw_pattern_lines(algorithm, res["stdout"]) if status == "Completed" else []
 
-        stdout_rel = f"raw_runs/{exp_id}/rep_{rep_idx}.stdout"
-        stderr_rel = f"raw_runs/{exp_id}/rep_{rep_idx}.stderr"
-        json_rel = f"raw_runs/{exp_id}/rep_{rep_idx}.json"
-        (out_dir / stdout_rel).write_text(res["stdout"], encoding="utf-8")
-        (out_dir / stderr_rel).write_text(res["stderr"], encoding="utf-8")
+        stdout_path = run_dir / "stdout.txt"
+        stderr_path = run_dir / "stderr.txt"
+        time_v_path = run_dir / "time_v.txt"
+        exec_log_path = run_dir / "execution.log"
+        raw_pat_path = run_dir / "raw_patterns.txt"
+        canon_pat_path = run_dir / "canonical_patterns.json"
+        meta_path = run_dir / "run_meta.json"
+
+        stdout_path.write_text(res["stdout"], encoding="utf-8")
+        stderr_path.write_text(res["stderr"], encoding="utf-8")
+        time_v_path.write_text(res["time_v"], encoding="utf-8")
+        raw_pat_path.write_text("\n".join(raw_lines) + ("\n" if raw_lines else ""), encoding="utf-8")
+        canon_pat_path.write_text(json.dumps(pmetrics["patterns"], indent=2), encoding="utf-8")
+
+        exec_log = (
+            f"run_id: {exp_id}__run_{rep_idx}\n"
+            f"timestamp_utc: {run_ts}\n"
+            f"cmd: {' '.join(cmd)}\n"
+            f"timeout_seconds: {timeout_s}\n"
+            f"status: {status}\n"
+            f"status_reason: {status_reason}\n"
+            f"returncode: {res['returncode']}\n"
+            f"wall_time_ms: {res['wall_time_ms']:.3f}\n"
+            f"cpu_time_s: {res['cpu_time_s']}\n"
+            f"max_rss_kb: {res['max_rss_kb']}\n"
+        )
+        exec_log_path.write_text(exec_log, encoding="utf-8")
 
         rec: Dict[str, Any] = {
             "experiment_id": exp_id,
+            "run_id": f"{exp_id}__run_{rep_idx}",
             "dataset": ds.dataset_id,
             "dataset_label": ds.label,
+            "facts_path": str(ds.facts_path.relative_to(cfg.BENCH_DIR)),
+            "keys_path": str(ds.keys_path.relative_to(cfg.BENCH_DIR)),
+            "bias_path": str(ds.bias_path.relative_to(cfg.BENCH_DIR)),
+            "dataset_size_bytes": dataset_bytes,
             "facts_count": ds.facts_count,
             "keys_count": ds.keys_count,
             "algorithm": algorithm,
+            "algorithm_repo": alg_repo,
+            "algorithm_commit": alg_commit,
             "mode": mode,
             "depth": depth,
             "min_support": ds.min_support,
+            "bias_config": bias_config,
+            "seeds_count": len(seeds_used) if seeds_used is not None else None,
+            "seeds_used": seeds_used,
             "rep": rep_idx,
+            "timestamp_utc": run_ts,
+            "operating_environment": env_info["uname"],
+            "cpu_model": env_info["cpu_model"],
+            "ram_total": env_info["ram_total"],
+            "timeout_seconds": timeout_s,
+            "cmd": " ".join(cmd),
             "status": status,
             "status_reason": status_reason,
+            "error_message": status_reason if status != "Completed" else None,
             "returncode": res["returncode"],
             "wall_time_ms": res["wall_time_ms"],
             "wall_time_s": res["wall_time_s"],
@@ -479,33 +587,43 @@ def execute_experiment(
             "candidates_by_depth": pmetrics["candidates_by_depth"],
             "raw_pattern_count": pmetrics["raw_pattern_count"],
             "unique_canonical_count": pmetrics["unique_canonical_count"],
+            "frequent_pattern_count": pmetrics["frequent_pattern_count"],
+            "exact_depth_raw_count": pmetrics["exact_depth_raw_count"],
+            "exact_depth_unique_count": pmetrics["exact_depth_unique_count"],
+            "cumulative_single_run_raw_count": pmetrics["cumulative_single_run_raw_count"],
+            "cumulative_single_run_unique_count": pmetrics["cumulative_single_run_unique_count"],
             "duplicates_removed": pmetrics["duplicates_removed"],
             "per_depth_raw_counts": pmetrics["per_depth_raw_counts"],
             "per_depth_unique_counts": pmetrics["per_depth_unique_counts"],
-            "stdout_ref": stdout_rel,
-            "stderr_ref": stderr_rel,
-            "record_ref": json_rel,
-            "cmd": " ".join(cmd),
-            "seeds_count": len(seeds_used) if seeds_used is not None else None,
-            "patterns": pmetrics["patterns"],
+            "stdout_ref": str(stdout_path.relative_to(out_dir)),
+            "stderr_ref": str(stderr_path.relative_to(out_dir)),
+            "time_v_ref": str(time_v_path.relative_to(out_dir)),
+            "execution_log_ref": str(exec_log_path.relative_to(out_dir)),
+            "raw_patterns_ref": str(raw_pat_path.relative_to(out_dir)),
+            "canonical_patterns_ref": str(canon_pat_path.relative_to(out_dir)),
+            "record_ref": str(meta_path.relative_to(out_dir)),
         }
-        (out_dir / json_rel).write_text(json.dumps(rec, indent=2), encoding="utf-8")
+        meta_path.write_text(json.dumps(rec, indent=2), encoding="utf-8")
         rep_records.append(rec)
 
         print(
-            f"  rep {rep_idx}/{reps}: status={status} wall={res['wall_time_ms']:.1f}ms "
+            f"  run {rep_idx}/{reps}: status={status} wall={res['wall_time_ms']:.1f}ms "
             f"cpu={res['cpu_time_s']}s rss={res['max_rss_kb']}KB uniq_pats={pmetrics['unique_canonical_count']}",
             flush=True,
         )
 
-        # If rep 1 timed out or hit OOM, record the failure honestly without wasting 7x timeout
-        if status in ("Timeout", "Out of memory", "Execution error"):
-            aborted_reason = f"Stopped after rep {rep_idx} failed with {status}: {status_reason}"
+        if not run_all_reps_on_timeout and status in ("Timeout", "Out of memory", "Failed"):
+            aborted_reason = f"Stopped after run {rep_idx} failed with {status}: {status_reason}"
             break
 
-    overall_status = rep_records[0]["status"] if len(rep_records) == 1 and aborted_reason else (
-        "Completed" if all(r["status"] == "Completed" for r in rep_records) else rep_records[-1]["status"]
-    )
+    completed_cnt = sum(1 for r in rep_records if r["status"] == "Completed")
+    if completed_cnt == reps:
+        overall_status = "Completed"
+    elif completed_cnt > 0:
+        overall_status = "Partial"
+    else:
+        overall_status = rep_records[-1]["status"]
+
     meta = {
         "experiment_id": exp_id,
         "dataset": ds.dataset_id,
@@ -518,30 +636,38 @@ def execute_experiment(
         "min_support": ds.min_support,
         "planned_reps": reps,
         "executed_reps": len(rep_records),
+        "completed_reps": completed_cnt,
+        "timeout_seconds": timeout_s,
         "status": overall_status,
         "status_reason": aborted_reason or rep_records[0]["status_reason"],
         "seeds_count": len(seeds_used) if seeds_used is not None else None,
         "warmr_candidate_stats": warmr_cand_stats,
         "finalized": True,
-        "rep_records": [{k: v for k, v in r.items() if k != "patterns"} for r in rep_records],
+        "rep_records": rep_records,
     }
     state_file.write_text(json.dumps(meta, indent=2), encoding="utf-8")
     return meta
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run unified WARMR vs Pattern-miner-mm2 benchmark suite.")
+    parser = argparse.ArgumentParser(description="Run WARMR vs Pattern-miner-mm2 benchmark suite.")
     parser.add_argument("--datasets", nargs="*", default=[d.dataset_id for d in cfg.DATASETS],
                         help="Subset of dataset IDs to run.")
-    parser.add_argument("--depths", nargs="*", type=int, default=cfg.DEPTHS,
-                        help="Depths to run (default: 1 2 3 4).")
+    parser.add_argument("--depths", nargs="*", type=int, default=None,
+                        help="Optional depth override (defaults to per-dataset matrix depths).")
     parser.add_argument("--reps", type=int, default=cfg.DEFAULT_REPETITIONS,
-                        help="Number of independent repetitions (default: 8).")
+                        help="Number of independent repetitions (default: 5).")
     parser.add_argument("--timeout", type=int, default=cfg.DEFAULT_TIMEOUT_SECONDS,
-                        help="Per-run timeout in seconds (default: 60).")
+                        help="Per-run timeout in seconds (default: 180).")
     parser.add_argument("--no-resume", action="store_true",
-                        help="Re-run even if finalized experiment_meta.json exists.")
+                        help="Re-run even if finalized config_meta.json exists.")
+    parser.add_argument("--run-all-reps-on-timeout", action="store_true", default=True,
+                        help="Execute all 5 repetitions even if an earlier repetition times out (default: True).")
+    parser.add_argument("--stop-on-timeout", action="store_true",
+                        help="Stop remaining repetitions if a repetition times out.")
     args = parser.parse_args()
+
+    run_all_on_to = not args.stop_on_timeout
 
     out_dir = cfg.RESULTS_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -549,36 +675,30 @@ def main() -> None:
     (out_dir / "raw_runs").mkdir(parents=True, exist_ok=True)
 
     env_info = collect_environment()
-    (out_dir / "environment.json").write_text(json.dumps(env_info, indent=2), encoding="utf-8")
+    write_configuration_files(out_dir, args.reps, args.timeout, env_info)
 
-    all_meta: List[Dict[str, Any]] = []
     for ds_id in args.datasets:
         if ds_id not in cfg.DATASET_MAP:
             raise SystemExit(f"Unknown dataset_id: {ds_id}")
         ds = cfg.DATASET_MAP[ds_id]
-        for depth in args.depths:
-            # 1. WARMR (baseline/full bias)
-            all_meta.append(
-                execute_experiment(ds, "WARMR", "baseline", depth, args.reps, args.timeout, out_dir, not args.no_resume)
-            )
-            # 2. Pattern-miner-mm2 baseline
-            all_meta.append(
-                execute_experiment(ds, "Pattern-miner-mm2", "baseline", depth, args.reps, args.timeout, out_dir, not args.no_resume)
-            )
-            # 3. Pattern-miner-mm2 aligned (skipped as Not applicable if identical to baseline)
-            all_meta.append(
-                execute_experiment(ds, "Pattern-miner-mm2", "aligned", depth, args.reps, args.timeout, out_dir, not args.no_resume)
-            )
+        depths = args.depths if args.depths is not None else ds.depths
+        for depth in depths:
+            execute_experiment(ds, "WARMR", "native", depth, args.reps, args.timeout, out_dir, env_info, not args.no_resume, run_all_on_to)
+            execute_experiment(ds, "Pattern-miner-mm2", "baseline", depth, args.reps, args.timeout, out_dir, env_info, not args.no_resume, run_all_on_to)
+            if ds.has_distinct_aligned_mode:
+                execute_experiment(ds, "Pattern-miner-mm2", "aligned", depth, args.reps, args.timeout, out_dir, env_info, not args.no_resume, run_all_on_to)
 
-    # Write combined run_records_index.json across all finalized experiments present on disk
     all_runs_flat: List[Dict[str, Any]] = []
-    for exp_dir in sorted((out_dir / "raw_runs").iterdir()):
-        meta_path = exp_dir / "experiment_meta.json"
-        if meta_path.exists():
-            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    for ds, alg, mode, depth in cfg.iter_executable_configs():
+        cdir = cfg.get_raw_config_dir(out_dir, ds.dataset_id, alg, mode, depth)
+        mpath = cdir / "config_meta.json"
+        if mpath.exists():
+            meta = json.loads(mpath.read_text(encoding="utf-8"))
             all_runs_flat.extend(meta.get("rep_records", []))
-    (out_dir / "run_records.json").write_text(json.dumps(all_runs_flat, indent=2), encoding="utf-8")
-    print(f"Saved {len(all_runs_flat)} per-run records to {out_dir / 'run_records.json'}", flush=True)
+
+    (out_dir / "summary").mkdir(parents=True, exist_ok=True)
+    (out_dir / "summary" / "run_summary.json").write_text(json.dumps(all_runs_flat, indent=2), encoding="utf-8")
+    print(f"Saved {len(all_runs_flat)} per-run records to {out_dir / 'summary' / 'run_summary.json'}", flush=True)
 
 
 if __name__ == "__main__":

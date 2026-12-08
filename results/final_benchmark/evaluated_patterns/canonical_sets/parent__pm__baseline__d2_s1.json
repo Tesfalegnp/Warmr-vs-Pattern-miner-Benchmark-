@@ -1,0 +1,30 @@
+{
+  "experiment_id": "parent__pm__baseline__d2_s1",
+  "dataset": "parent",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 2,
+  "min_support": 1,
+  "deterministic_across_completed_reps": true,
+  "completed_reps": 5,
+  "unique_patterns": [
+    {
+      "canonical_str": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+      "size": 2,
+      "reported_support": 7,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 3,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": null
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+(modeh positive_example ((+ person)))
+(mode_slot positive_example 1 (+ person))
+(modeb parent ((+ person) (+ person)))
+(mode_slot parent 1 (+ person))
+(mode_slot parent 2 (+ person))
+(determination positive_example parent)

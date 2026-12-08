@@ -1,0 +1,4240 @@
+{
+  "experiment_id": "medium__pm__aligned__d2_s5",
+  "dataset": "medium",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "aligned",
+  "depth": 2,
+  "min_support": 5,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 250,
+  "unique_checked": 247,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 492,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 492,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 492,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 130,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 130,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 130,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 248,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 248,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 248,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 248,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 248,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 276,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 276,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 276,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 0) ai))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 31,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 31,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 0) ai))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 31,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 0) db))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 31,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 31,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 31,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 0) logic))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 43,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 43,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 43,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 0) math))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 52,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 52,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 0) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 52,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 0) mining))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 31,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 31,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 31,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 0) prolog))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 51,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 51,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 51,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 0) python))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 29,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 29,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 29,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 34,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 34,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 34,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 1) ai))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 34,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 34,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 1) ai))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 34,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 1) db))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 34,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 34,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 1) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 34,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 1) logic))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 30,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 30,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 1) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 30,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 1) math))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 40,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 40,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 1) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 40,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 1) mining))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 34,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 34,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 1) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 34,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 1) prolog))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 39,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 39,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 1) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 39,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 1) python))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 32,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 32,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 1) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 32,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (HasSkill (var 1) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 38,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 38,
+          "raw_body": "((Friend (var 0) (var 1)) (HasSkill (var 1) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 38,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 32,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 32,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 32,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 19,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 19,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 19,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 21,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 21,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 21,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_03))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_03))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_04))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 31,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 31,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 31,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 17,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 17,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 0) city_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 17,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 19,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 19,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 19,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 21,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 21,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 21,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 23,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 23,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 23,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_03))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_03))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_04))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 13,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 13,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 13,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 35,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 35,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 35,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 19,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 19,
+          "raw_body": "((Friend (var 0) (var 1)) (LivesIn (var 1) city_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 19,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 13,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 13,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 13,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 24,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 24,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 24,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_03))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_03))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_04))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 21,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 21,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 21,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 17,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 17,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 17,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_07))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_07))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_08))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 18,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 18,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 18,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_09))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 12,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 12,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 0) org_09))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 12,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 26,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 26,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 26,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 12,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 12,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 12,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_03))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_03))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_04))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 19,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 19,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 19,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 20,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 20,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 20,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_07))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_07))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_08))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 19,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 19,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 19,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_09))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 12,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 12,
+          "raw_body": "((Friend (var 0) (var 1)) (MemberOf (var 1) org_09))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 12,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 275,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 275,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 275,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 187,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 187,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 187,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 163,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 163,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 163,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 185,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 185,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 185,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 47,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 47,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 47,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 53,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 53,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 53,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 47,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 47,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 47,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 53,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 53,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 53,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (HasSkill (var 0) db))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((HasSkill (var 0) ai) (HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (HasSkill (var 0) prolog))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((HasSkill (var 0) ai) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (HasSkill (var 0) python))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((HasSkill (var 0) ai) (HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((HasSkill (var 0) ai) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (LivesIn (var 0) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_00) (HasSkill (var 0) ai))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (LivesIn (var 0) city_03))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_03) (HasSkill (var 0) ai))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (LivesIn (var 0) city_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((LivesIn (var 0) city_05) (HasSkill (var 0) ai))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (LivesIn (var 0) city_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_06) (HasSkill (var 0) ai))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (MemberOf (var 0) org_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) ai) (MemberOf (var 0) org_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (MemberOf (var 0) org_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((HasSkill (var 0) ai) (MemberOf (var 0) org_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 39,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 39,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 0) ai))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 39,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 46,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 46,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 1) ai))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 46,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 17,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 17,
+          "raw_body": "((HasSkill (var 0) ai) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 17,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 17,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 17,
+          "raw_body": "((HasSkill (var 0) ai) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 17,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (HasSkill (var 0) logic))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((HasSkill (var 0) db) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (HasSkill (var 0) mining))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((HasSkill (var 0) db) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (HasSkill (var 0) prolog))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((HasSkill (var 0) db) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (HasSkill (var 0) python))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((HasSkill (var 0) db) (HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((HasSkill (var 0) db) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (LivesIn (var 0) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_00) (HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((LivesIn (var 0) city_01) (HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (LivesIn (var 0) city_04))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_04) (HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (LivesIn (var 0) city_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((LivesIn (var 0) city_05) (HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (LivesIn (var 0) city_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_06) (HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (MemberOf (var 0) org_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) db) (MemberOf (var 0) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (MemberOf (var 0) org_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) db) (MemberOf (var 0) org_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (MemberOf (var 0) org_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) db) (MemberOf (var 0) org_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (MemberOf (var 0) org_07))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((HasSkill (var 0) db) (MemberOf (var 0) org_07))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (MemberOf (var 0) org_08))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((HasSkill (var 0) db) (MemberOf (var 0) org_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 38,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 38,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 38,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 52,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 52,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 1) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 52,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 22,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 22,
+          "raw_body": "((HasSkill (var 0) db) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 22,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 22,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 22,
+          "raw_body": "((HasSkill (var 0) db) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 22,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (HasSkill (var 0) math))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) math) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (HasSkill (var 0) prolog))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((HasSkill (var 0) logic) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (HasSkill (var 0) python))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) logic) (HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) rust) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (LivesIn (var 0) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((LivesIn (var 0) city_00) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (LivesIn (var 0) city_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((LivesIn (var 0) city_05) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (MemberOf (var 0) org_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((HasSkill (var 0) logic) (MemberOf (var 0) org_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 34,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 34,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 34,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 43,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 43,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 1) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 43,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((HasSkill (var 0) logic) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((HasSkill (var 0) logic) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (HasSkill (var 0) mining))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((HasSkill (var 0) math) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (HasSkill (var 0) prolog))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((HasSkill (var 0) math) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) math) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (LivesIn (var 0) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((LivesIn (var 0) city_00) (HasSkill (var 0) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((LivesIn (var 0) city_01) (HasSkill (var 0) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (LivesIn (var 0) city_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((LivesIn (var 0) city_05) (HasSkill (var 0) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (LivesIn (var 0) city_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_06) (HasSkill (var 0) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (MemberOf (var 0) org_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((HasSkill (var 0) math) (MemberOf (var 0) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 67,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 67,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 0) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 67,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 48,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 48,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 1) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 48,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 23,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 23,
+          "raw_body": "((HasSkill (var 0) math) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 23,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 23,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 23,
+          "raw_body": "((HasSkill (var 0) math) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 23,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (HasSkill (var 0) prolog))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((HasSkill (var 0) mining) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (HasSkill (var 0) python))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) mining) (HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) rust) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (LivesIn (var 0) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((LivesIn (var 0) city_00) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((LivesIn (var 0) city_01) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (LivesIn (var 0) city_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_05) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (MemberOf (var 0) org_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((HasSkill (var 0) mining) (MemberOf (var 0) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (MemberOf (var 0) org_08))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((HasSkill (var 0) mining) (MemberOf (var 0) org_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 55,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 55,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 55,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 42,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 42,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 1) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 42,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((HasSkill (var 0) mining) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((HasSkill (var 0) mining) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((HasSkill (var 0) rust) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (LivesIn (var 0) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((LivesIn (var 0) city_00) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((LivesIn (var 0) city_01) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (LivesIn (var 0) city_03))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((LivesIn (var 0) city_03) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (LivesIn (var 0) city_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((LivesIn (var 0) city_05) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (MemberOf (var 0) org_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) prolog) (MemberOf (var 0) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (MemberOf (var 0) org_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((HasSkill (var 0) prolog) (MemberOf (var 0) org_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (MemberOf (var 0) org_08))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((HasSkill (var 0) prolog) (MemberOf (var 0) org_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 47,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 47,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 47,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 56,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 56,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 1) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 56,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 17,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 17,
+          "raw_body": "((HasSkill (var 0) prolog) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 17,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 17,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 17,
+          "raw_body": "((HasSkill (var 0) prolog) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 17,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python) (HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) rust) (HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python) (LivesIn (var 0) city_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((LivesIn (var 0) city_06) (HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python) (MemberOf (var 0) org_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((HasSkill (var 0) python) (MemberOf (var 0) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python) (MemberOf (var 0) org_09))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) python) (MemberOf (var 0) org_09))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 39,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 39,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 39,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 36,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 36,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 1) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 36,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((HasSkill (var 0) python) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((HasSkill (var 0) python) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (LivesIn (var 0) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((LivesIn (var 0) city_00) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((LivesIn (var 0) city_01) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (LivesIn (var 0) city_03))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((LivesIn (var 0) city_03) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (LivesIn (var 0) city_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_05) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (LivesIn (var 0) city_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((LivesIn (var 0) city_06) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (MemberOf (var 0) org_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((HasSkill (var 0) rust) (MemberOf (var 0) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (MemberOf (var 0) org_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((HasSkill (var 0) rust) (MemberOf (var 0) org_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (MemberOf (var 0) org_08))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((HasSkill (var 0) rust) (MemberOf (var 0) org_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 53,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 53,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 53,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 48,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 48,
+          "raw_body": "((Parent (var 0) (var 1)) (HasSkill (var 1) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 48,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 13,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 13,
+          "raw_body": "((HasSkill (var 0) rust) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 13,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 13,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 13,
+          "raw_body": "((HasSkill (var 0) rust) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 13,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_00) (MemberOf (var 0) org_04))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_00) (MemberOf (var 0) org_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_00) (MemberOf (var 0) org_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_00) (MemberOf (var 0) org_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_00) (MemberOf (var 0) org_08))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_00) (MemberOf (var 0) org_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_00) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 39,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 39,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 0) city_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 39,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_00) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 39,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 39,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 1) city_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 39,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_00) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((LivesIn (var 0) city_00) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_00) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((LivesIn (var 0) city_00) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_01) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 30,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 30,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 0) city_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 30,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_01) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 26,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 26,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 1) city_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 26,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_01) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((LivesIn (var 0) city_01) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_01) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((LivesIn (var 0) city_01) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_02) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 18,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 18,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 0) city_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 18,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_02) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 24,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 24,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 1) city_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 24,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_02) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_02) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_02) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_02) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_03) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 24,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 24,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 0) city_03))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 24,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_03) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 26,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 26,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 1) city_03))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 26,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_03) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((LivesIn (var 0) city_03) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_03) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((LivesIn (var 0) city_03) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_04) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 0) city_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_04) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 18,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 18,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 1) city_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 18,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_04) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_04) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_04) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_04) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_05) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 34,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 34,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 0) city_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 34,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_05) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 33,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 33,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 1) city_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 33,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_05) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((LivesIn (var 0) city_05) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_05) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((LivesIn (var 0) city_05) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_06) (MemberOf (var 0) org_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_06) (MemberOf (var 0) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_06) (MemberOf (var 0) org_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((LivesIn (var 0) city_06) (MemberOf (var 0) org_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_06) (MemberOf (var 0) org_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((LivesIn (var 0) city_06) (MemberOf (var 0) org_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_06) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 39,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 39,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 0) city_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 39,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_06) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 32,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 32,
+          "raw_body": "((Parent (var 0) (var 1)) (LivesIn (var 1) city_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 32,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_06) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 13,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 13,
+          "raw_body": "((LivesIn (var 0) city_06) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 13,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_06) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 13,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 13,
+          "raw_body": "((LivesIn (var 0) city_06) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 13,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_00) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 0) org_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_00) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 1) org_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_00) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((MemberOf (var 0) org_00) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_00) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((MemberOf (var 0) org_00) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_01) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 52,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 52,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 0) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 52,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_01) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 35,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 35,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 1) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 35,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_01) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((MemberOf (var 0) org_01) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_01) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((MemberOf (var 0) org_01) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_02) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 0) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_02) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 17,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 17,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 1) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 17,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_02) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((MemberOf (var 0) org_02) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_02) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((MemberOf (var 0) org_02) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_03) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 0) org_03))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_03) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 1) org_03))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_04) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 0) org_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_04) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 12,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 12,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 1) org_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 12,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_04) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((MemberOf (var 0) org_04) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_04) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((MemberOf (var 0) org_04) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_05) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 23,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 23,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 0) org_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 23,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_05) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 28,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 28,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 1) org_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 28,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_05) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 12,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 12,
+          "raw_body": "((MemberOf (var 0) org_05) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 12,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_05) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 12,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 12,
+          "raw_body": "((MemberOf (var 0) org_05) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 12,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_06) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 17,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 17,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 0) org_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 17,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_06) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 25,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 25,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 1) org_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 25,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_06) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((MemberOf (var 0) org_06) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_06) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((MemberOf (var 0) org_06) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_07) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 0) org_07))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_07) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 1) org_07))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_07) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((MemberOf (var 0) org_07) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_07) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 9,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 9,
+          "raw_body": "((MemberOf (var 0) org_07) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 9,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_08) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 31,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 31,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 0) org_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 31,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_08) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 22,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 22,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 1) org_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 22,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_08) (WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((MemberOf (var 0) org_08) (WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_08) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((MemberOf (var 0) org_08) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_09) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 0) org_09))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_09) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Parent (var 0) (var 1)) (MemberOf (var 1) org_09))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 670,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 670,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 670,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 247,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 247,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 247,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 247,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 247,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 312,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 312,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 312,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 92,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 92,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 92,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 105,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 105,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 105,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 92,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 92,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 92,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 105,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 105,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 105,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 100,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 100,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 100,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 72,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 72,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 72,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 100,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 100,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 100,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 100,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 100,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 100,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 100,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 100,
+          "matches_expected_valuations": true
+        }
+      ]
+    }
+  ]
+}

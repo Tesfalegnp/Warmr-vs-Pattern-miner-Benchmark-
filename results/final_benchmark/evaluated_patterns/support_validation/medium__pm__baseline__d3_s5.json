@@ -1,0 +1,4177 @@
+{
+  "experiment_id": "medium__pm__baseline__d3_s5",
+  "dataset": "medium",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 3,
+  "min_support": 5,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 313,
+  "unique_checked": 184,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Friend (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 4610,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 4610,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Friend (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 4610,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Friend (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 236,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 236,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Friend (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 236,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 236,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Friend (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 236,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 236,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (Friend (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 236,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Friend (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 634,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 634,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Friend (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 634,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 634,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Friend (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 634,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 634,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Friend (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 634,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Friend (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 536,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 536,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Friend (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 536,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 536,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 536,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 21,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 21,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 21,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 21,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 21,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2099,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2099,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2099,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 6,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 677,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 677,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 677,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 677,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 677,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 297,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 297,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 297,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 635,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 635,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 635,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 635,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 635,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 77,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 77,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 77,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 176,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 176,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 176,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 176,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 176,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 77,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 77,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 77,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 176,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 176,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 176,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 176,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 0) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 176,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (Friend (var 2) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 248,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 248,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (Friend (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 248,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 248,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (Friend (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 248,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 248,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 248,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (Parent (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 163,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 163,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (Parent (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 163,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 163,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (Parent (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 163,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (Parent (var 2) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 163,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 163,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (Parent (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 163,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 163,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (Parent (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 163,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (WorksWith (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 47,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 47,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 47,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 47,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 47,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (WorksWith (var 2) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 47,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 47,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 47,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 47,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 0)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 47,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 459,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 459,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 459,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 459,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 459,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 459,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Friend (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 459,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 570,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 570,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 570,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 570,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Friend (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 570,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 478,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 478,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 478,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 478,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Friend (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 478,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 478,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Friend (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 478,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 478,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Friend (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 478,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 8,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Parent (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 377,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 377,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 377,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 377,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 377,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 5,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Parent (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 6,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Parent (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 331,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 331,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 331,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 331,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Parent (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 331,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 2) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 7,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Parent (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 307,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 307,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 307,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 307,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 307,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 283,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 283,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 283,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 283,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 283,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 314,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 314,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 314,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 314,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 314,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 300,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 300,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 300,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 300,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 300,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 80,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 80,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 80,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 80,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 80,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 80,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 80,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 80,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 80,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 80,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 86,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 86,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 86,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 86,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 86,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 80,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 80,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 80,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 80,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 80,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 80,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 80,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 80,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 80,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 80,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 86,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 86,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 86,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 86,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 0)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 86,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Friend (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 632,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 632,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Friend (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 632,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 10,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 503,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 503,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 503,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 503,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 503,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 6,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 6,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 6,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 6,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 379,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 379,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 379,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 300,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 300,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 300,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 300,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 300,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 353,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 353,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 353,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 86,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 86,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 86,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 86,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 86,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 89,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 89,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 89,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 86,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 86,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 86,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 86,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 86,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 89,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 89,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 89,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 274,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 274,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 274,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 274,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 274,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 303,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 303,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 303,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 303,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 303,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 156,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 156,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 156,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 156,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 156,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 171,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 171,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 171,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 171,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 171,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 28,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 28,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 28,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 28,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 28,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 32,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 32,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 32,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 32,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 32,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 32,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 32,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 32,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 32,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 32,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 36,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 36,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 36,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 36,
+          "raw_body": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 36,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 22,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 22,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)) (Parent (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 22,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 22,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 22,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 11,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 1345,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 1345,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 1345,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 384,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 384,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 384,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 558,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 558,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 558,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 558,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (Parent (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 558,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 189,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 189,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 189,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 189,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 189,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 347,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 347,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 347,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 393,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 393,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 393,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 393,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (Parent (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 393,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 64,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 64,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 64,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 79,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 79,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 79,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 202,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 202,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 202,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 64,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 64,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 64,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 79,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 79,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 79,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 202,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 202,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 202,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 0)) (Parent (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 15,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 15,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 0)) (Parent (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 15,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 15,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 15,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 665,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 665,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 665,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 214,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 214,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 214,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 214,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (Parent (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 214,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 193,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 193,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 193,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 217,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 217,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 217,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 217,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 217,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 304,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 304,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 304,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 304,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 304,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 37,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 37,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 37,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 69,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 96,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 96,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 96,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 37,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 37,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 37,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 69,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 96,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 96,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 96,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 516,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 516,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 516,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 516,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (Parent (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 516,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 241,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 241,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 241,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 210,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 210,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 210,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 210,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 210,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 197,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 197,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 197,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 197,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 197,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 63,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 63,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 63,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 54,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 54,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 54,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 64,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 64,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 64,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 63,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 63,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 63,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 54,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 54,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 54,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 64,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 64,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 64,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 596,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 596,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 596,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 596,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (Parent (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 596,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 277,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 277,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 277,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 223,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 223,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 223,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 223,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 223,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 54,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 54,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 54,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 73,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 73,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 73,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 78,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 78,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 78,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 54,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 54,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 54,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 73,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 73,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 73,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 78,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 78,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 78,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 61,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 61,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 61,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 70,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 70,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 70,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 68,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 68,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 68,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 77,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 77,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 77,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 2) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 61,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 61,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 61,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 2) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 68,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 68,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 68,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 70,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 70,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 70,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 77,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 77,
+          "raw_body": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 77,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 63,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 63,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 63,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 2) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 47,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 47,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 47,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 47,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 47,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 69,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 63,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 63,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 63,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 63,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 63,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 69,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 69,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 53,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 53,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 53,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 53,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 53,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 76,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 76,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 76,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 76,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 76,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 69,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 76,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 76,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 76,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 76,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 76,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 69,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 63,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 63,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 63,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 16,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 69,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 76,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 76,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 76,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 76,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 76,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 69,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 69,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 69,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 76,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 76,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 76,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 76,
+          "raw_body": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 76,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 3330,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 3330,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 3330,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 1058,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 1058,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 1058,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 1058,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 1058,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 1058,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 1058,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 759,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 759,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 759,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 759,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 759,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 340,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 340,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 340,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 355,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 355,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 355,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 355,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 355,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 340,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 340,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 340,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 355,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 355,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 355,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 355,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 0) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 355,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 274,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 274,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 274,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 274,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 274,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 274,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 274,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 381,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 381,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 381,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 381,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 381,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 392,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 392,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 392,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 392,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 392,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 392,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 392,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 392,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 392,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 103,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 103,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 103,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 103,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 103,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 119,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 119,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 119,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 119,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 119,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 125,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 125,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 125,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 125,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 125,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 103,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 103,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 103,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 103,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 103,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 119,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 119,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 119,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 119,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 119,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 125,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 125,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 125,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 125,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 125,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 594,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 594,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (Parent (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 594,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 150,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 150,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 150,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 150,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 150,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 183,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 183,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 183,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 150,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 150,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 150,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 150,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 150,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 183,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 183,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 183,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 0) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 132,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 132,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 132,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 132,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 132,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 145,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 145,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 150,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 150,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 150,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 150,
+          "raw_body": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 150,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 126,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 126,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 126,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 54,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 54,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 54,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 2) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 92,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 92,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 92,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 92,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 92,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 132,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 132,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 132,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 132,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 0) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 132,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 126,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 126,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 126,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 126,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 126,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 54,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 54,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 54,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 132,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 132,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 132,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 132,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 132,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 155,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 155,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 155,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 105,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 105,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 105,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 105,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 105,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 145,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 54,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 54,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 54,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 155,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 155,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 155,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 155,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 155,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 145,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 132,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 132,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 132,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 132,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 132,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 126,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 126,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 126,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 54,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 54,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 54,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 54,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 54,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 132,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 132,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 132,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 132,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 132,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 145,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 155,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 155,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 155,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 145,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 145,
+          "raw_body": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 3)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 145,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 162,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 162,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 0) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 162,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 1) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 100,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 100,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 1) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 100,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 100,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 100,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 100,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)) (WorksWith (var 1) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 100,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 140,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 140,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 140,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 140,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 140,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 140,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 140,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 162,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 162,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 0) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 162,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 162,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 1) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 162,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)) (WorksWith (var 2) (var 0)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 100,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 100,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)) (WorksWith (var 2) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 100,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 100,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 0)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 100,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 100,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 100,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 140,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 140,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 140,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 140,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 140,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 140,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 140,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 162,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 162,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 162,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 162,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 162,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 140,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 140,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 140,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 140,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 140,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 140,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 0)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 140,
+          "matches_expected_valuations": true
+        },
+        {
+          "reported_support": 140,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 2)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 140,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 162,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 162,
+          "raw_body": "((WorksWith (var 0) (var 1)) (WorksWith (var 2) (var 1)) (WorksWith (var 3) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 162,
+          "matches_expected_valuations": true
+        }
+      ]
+    }
+  ]
+}

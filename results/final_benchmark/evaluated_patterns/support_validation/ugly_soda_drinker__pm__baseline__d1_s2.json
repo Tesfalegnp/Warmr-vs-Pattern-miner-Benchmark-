@@ -1,0 +1,102 @@
+{
+  "experiment_id": "ugly_soda_drinker__pm__baseline__d1_s2",
+  "dataset": "ugly_soda_drinker",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 1,
+  "min_support": 2,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 5,
+  "unique_checked": 5,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((Inheritance (var 0) human))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 20,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 20,
+          "raw_body": "((Inheritance (var 0) human))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 20,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Inheritance (var 0) man))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((Inheritance (var 0) man))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Inheritance (var 0) sodaDrinker))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((Inheritance (var 0) sodaDrinker))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Inheritance (var 0) ugly))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((Inheritance (var 0) ugly))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Inheritance (var 0) woman))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((Inheritance (var 0) woman))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    }
+  ]
+}

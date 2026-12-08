@@ -1,0 +1,197 @@
+{
+  "experiment_id": "ugly_soda_drinker__warmr__native__d1_s2",
+  "dataset": "ugly_soda_drinker",
+  "algorithm": "WARMR",
+  "mode": "native",
+  "depth": 1,
+  "min_support": 2,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 5,
+  "unique_checked": 5,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((Inheritance (var 0) human))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 20,
+      "warmr": [
+        {
+          "reported_support": 20,
+          "relative_support": [
+            20,
+            20
+          ],
+          "raw_body": "((Inheritance (var 0) (const human)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 20,
+            "total_keys": 20,
+            "matched_keys_sample": [
+              "Abe",
+              "Alaura",
+              "Allen",
+              "Bob",
+              "Breonna",
+              "Cason",
+              "Davion",
+              "Emily",
+              "Hessley",
+              "Jadrian"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((Inheritance (var 0) man))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 10,
+      "warmr": [
+        {
+          "reported_support": 10,
+          "relative_support": [
+            10,
+            20
+          ],
+          "raw_body": "((Inheritance (var 0) (const man)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 10,
+            "total_keys": 20,
+            "matched_keys_sample": [
+              "Abe",
+              "Allen",
+              "Bob",
+              "Cason",
+              "Davion",
+              "Hessley",
+              "Jadrian",
+              "Mike",
+              "Rio",
+              "Zac"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((Inheritance (var 0) sodaDrinker))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 10,
+      "warmr": [
+        {
+          "reported_support": 10,
+          "relative_support": [
+            10,
+            20
+          ],
+          "raw_body": "((Inheritance (var 0) (const sodaDrinker)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 10,
+            "total_keys": 20,
+            "matched_keys_sample": [
+              "Abe",
+              "Allen",
+              "Breonna",
+              "Cason",
+              "Davion",
+              "Hessley",
+              "Jaleesa",
+              "Jassy",
+              "Jenica",
+              "Kecia"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((Inheritance (var 0) ugly))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 10,
+      "warmr": [
+        {
+          "reported_support": 10,
+          "relative_support": [
+            10,
+            20
+          ],
+          "raw_body": "((Inheritance (var 0) (const ugly)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 10,
+            "total_keys": 20,
+            "matched_keys_sample": [
+              "Abe",
+              "Alaura",
+              "Allen",
+              "Cason",
+              "Davion",
+              "Emily",
+              "Hessley",
+              "Lily",
+              "Lucy",
+              "Sophia"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((Inheritance (var 0) woman))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 10,
+      "warmr": [
+        {
+          "reported_support": 10,
+          "relative_support": [
+            10,
+            20
+          ],
+          "raw_body": "((Inheritance (var 0) (const woman)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 10,
+            "total_keys": 20,
+            "matched_keys_sample": [
+              "Alaura",
+              "Breonna",
+              "Emily",
+              "Jaleesa",
+              "Jassy",
+              "Jenica",
+              "Kecia",
+              "Lily",
+              "Lucy",
+              "Sophia"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    }
+  ]
+}

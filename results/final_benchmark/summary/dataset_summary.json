@@ -1,0 +1,137 @@
+[
+  {
+    "dataset": "parent",
+    "dataset_label": "Parent",
+    "facts_count": 5,
+    "keys_count": 7,
+    "min_support": 1,
+    "depths_planned": [
+      1,
+      2
+    ],
+    "total_configs": 4,
+    "completed_configs": 4,
+    "partial_configs": 0,
+    "timeout_configs": 0,
+    "failed_configs": 0,
+    "warmr_max_completed_depth": 2,
+    "pm_baseline_max_completed_depth": 2,
+    "pm_aligned_max_completed_depth": null,
+    "total_completed_runs": 20,
+    "total_planned_runs": 20
+  },
+  {
+    "dataset": "ugly_soda_drinker",
+    "dataset_label": "Ugly-sodaDrinker",
+    "facts_count": 60,
+    "keys_count": 20,
+    "min_support": 2,
+    "depths_planned": [
+      1,
+      2,
+      3
+    ],
+    "total_configs": 6,
+    "completed_configs": 6,
+    "partial_configs": 0,
+    "timeout_configs": 0,
+    "failed_configs": 0,
+    "warmr_max_completed_depth": 3,
+    "pm_baseline_max_completed_depth": 3,
+    "pm_aligned_max_completed_depth": null,
+    "total_completed_runs": 30,
+    "total_planned_runs": 30
+  },
+  {
+    "dataset": "small",
+    "dataset_label": "Small",
+    "facts_count": 100,
+    "keys_count": 30,
+    "min_support": 2,
+    "depths_planned": [
+      1,
+      2,
+      3
+    ],
+    "total_configs": 9,
+    "completed_configs": 9,
+    "partial_configs": 0,
+    "timeout_configs": 0,
+    "failed_configs": 0,
+    "warmr_max_completed_depth": 3,
+    "pm_baseline_max_completed_depth": 3,
+    "pm_aligned_max_completed_depth": 3,
+    "total_completed_runs": 45,
+    "total_planned_runs": 45
+  },
+  {
+    "dataset": "medium",
+    "dataset_label": "Medium",
+    "facts_count": 1000,
+    "keys_count": 150,
+    "min_support": 5,
+    "depths_planned": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "total_configs": 12,
+    "completed_configs": 10,
+    "partial_configs": 0,
+    "timeout_configs": 2,
+    "failed_configs": 0,
+    "warmr_max_completed_depth": 4,
+    "pm_baseline_max_completed_depth": 3,
+    "pm_aligned_max_completed_depth": 3,
+    "total_completed_runs": 50,
+    "total_planned_runs": 60
+  },
+  {
+    "dataset": "large",
+    "dataset_label": "Large",
+    "facts_count": 5000,
+    "keys_count": 400,
+    "min_support": 5,
+    "depths_planned": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "total_configs": 12,
+    "completed_configs": 8,
+    "partial_configs": 0,
+    "timeout_configs": 4,
+    "failed_configs": 0,
+    "warmr_max_completed_depth": 4,
+    "pm_baseline_max_completed_depth": 2,
+    "pm_aligned_max_completed_depth": 2,
+    "total_completed_runs": 40,
+    "total_planned_runs": 60
+  },
+  {
+    "dataset": "very_large",
+    "dataset_label": "Very Large",
+    "facts_count": 10000,
+    "keys_count": 800,
+    "min_support": 5,
+    "depths_planned": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "total_configs": 15,
+    "completed_configs": 8,
+    "partial_configs": 0,
+    "timeout_configs": 7,
+    "failed_configs": 0,
+    "warmr_max_completed_depth": 4,
+    "pm_baseline_max_completed_depth": 2,
+    "pm_aligned_max_completed_depth": 2,
+    "total_completed_runs": 40,
+    "total_planned_runs": 75
+  }
+]

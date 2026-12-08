@@ -1,0 +1,65 @@
+[
+  {
+    "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) man) (Inheritance (var 0) ugly)) 5)",
+    "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+    "size": 2,
+    "reported_support": 5,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) man) (Inheritance (var 0) human)) 10)",
+    "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) man))",
+    "size": 2,
+    "reported_support": 10,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker)) 5)",
+    "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+    "size": 2,
+    "reported_support": 5,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) ugly) (Inheritance (var 0) human)) 10)",
+    "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+    "size": 2,
+    "reported_support": 10,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) ugly) (Inheritance (var 0) woman)) 5)",
+    "canonical_str": "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+    "size": 2,
+    "reported_support": 5,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) ugly) (Inheritance (var 0) sodaDrinker)) 5)",
+    "canonical_str": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+    "size": 2,
+    "reported_support": 5,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) human) (Inheritance (var 0) woman)) 10)",
+    "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) woman))",
+    "size": 2,
+    "reported_support": 10,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker)) 10)",
+    "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+    "size": 2,
+    "reported_support": 10,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((Inheritance (var 0) woman) (Inheritance (var 0) sodaDrinker)) 5)",
+    "canonical_str": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+    "size": 2,
+    "reported_support": 5,
+    "relative_support": null
+  }
+]

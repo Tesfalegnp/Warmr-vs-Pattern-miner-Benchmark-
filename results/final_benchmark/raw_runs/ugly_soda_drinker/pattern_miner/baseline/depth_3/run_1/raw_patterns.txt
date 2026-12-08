@@ -1,0 +1,6 @@
+(expanded-conjunct 3 ((Inheritance (var 0) man) (Inheritance (var 0) ugly) (Inheritance (var 0) human)) 5)
+(expanded-conjunct 3 ((Inheritance (var 0) man) (Inheritance (var 0) ugly) (Inheritance (var 0) sodaDrinker)) 5)
+(expanded-conjunct 3 ((Inheritance (var 0) man) (Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker)) 5)
+(expanded-conjunct 3 ((Inheritance (var 0) ugly) (Inheritance (var 0) human) (Inheritance (var 0) woman)) 5)
+(expanded-conjunct 3 ((Inheritance (var 0) ugly) (Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker)) 5)
+(expanded-conjunct 3 ((Inheritance (var 0) human) (Inheritance (var 0) woman) (Inheritance (var 0) sodaDrinker)) 5)

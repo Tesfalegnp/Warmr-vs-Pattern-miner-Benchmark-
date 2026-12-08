@@ -1,0 +1,68 @@
+{
+  "experiment_id": "very_large__pm__baseline__d1_s5",
+  "dataset": "very_large",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 1,
+  "min_support": 5,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 3,
+  "unique_checked": 3,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 3148,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 3148,
+          "raw_body": "((Friend (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 3148,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 1478,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 1478,
+          "raw_body": "((Parent (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 1478,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2204,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2204,
+          "raw_body": "((WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2204,
+          "matches_expected_valuations": true
+        }
+      ]
+    }
+  ]
+}

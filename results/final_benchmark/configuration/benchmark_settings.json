@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-08T10:11:06.362184+00:00",
+  "repetitions": 5,
+  "timeout_seconds_per_run": 180,
+  "max_timeout_budget_per_config_seconds": 900,
+  "warmr_dir": "/home/hope/Projects/warmr-experiment",
+  "pm_dir": "/home/hope/Projects/Pattern-miner-mm2",
+  "mork_bin": "/home/hope/.local/bin/mork",
+  "pm_support_mode": "cached",
+  "pm_module": "src/freq/components/conjunction-expansion-triplet.metta",
+  "warmr_cli": "scripts/run-warmr.sh"
+}

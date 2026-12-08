@@ -1,0 +1,30 @@
+================================================================================
+WARMR Relational Pattern Miner (MORK Engine)
+================================================================================
+Dataset:     /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small.metta
+Keys:        /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small_keys.metta
+Bias:        /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small_bias.metta
+Min Support: 2
+Max Length:  3
+Dataset ID:  small__warmr__native__d3_s2
+MORK Binary: /home/hope/.local/bin/mork
+--------------------------------------------------------------------------------
+Discovered Frequent Patterns:
+(warmr_pattern (id (cand_l1 ai)) (length 1) (body ((HasSkill (var 0) (const ai)))) (absolute_support 11) (relative_support 11 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 db)) (length 1) (body ((HasSkill (var 0) (const db)))) (absolute_support 7) (relative_support 7 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 math)) (length 1) (body ((HasSkill (var 0) (const math)))) (absolute_support 4) (relative_support 4 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 rust)) (length 1) (body ((HasSkill (var 0) (const rust)))) (absolute_support 11) (relative_support 11 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 logic)) (length 1) (body ((HasSkill (var 0) (const logic)))) (absolute_support 8) (relative_support 8 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 mining)) (length 1) (body ((HasSkill (var 0) (const mining)))) (absolute_support 12) (relative_support 12 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 org_00)) (length 1) (body ((MemberOf (var 0) (const org_00)))) (absolute_support 3) (relative_support 3 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 org_02)) (length 1) (body ((MemberOf (var 0) (const org_02)))) (absolute_support 3) (relative_support 3 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 prolog)) (length 1) (body ((HasSkill (var 0) (const prolog)))) (absolute_support 7) (relative_support 7 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 python)) (length 1) (body ((HasSkill (var 0) (const python)))) (absolute_support 4) (relative_support 4 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 city_00)) (length 1) (body ((LivesIn (var 0) (const city_00)))) (absolute_support 11) (relative_support 11 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 city_01)) (length 1) (body ((LivesIn (var 0) (const city_01)))) (absolute_support 8) (relative_support 8 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+(warmr_pattern (id (cand_l1 city_02)) (length 1) (body ((LivesIn (var 0) (const city_02)))) (absolute_support 11) (relative_support 11 30) (classification frequent) (dataset small__warmr__native__d3_s2) (min_support 2))
+--------------------------------------------------------------------------------
+Search Status:       (warmr_search_status completed 3)
+Total Domain Keys:   (total_positive_keys 30)
+Frequent Patterns:   13
+================================================================================

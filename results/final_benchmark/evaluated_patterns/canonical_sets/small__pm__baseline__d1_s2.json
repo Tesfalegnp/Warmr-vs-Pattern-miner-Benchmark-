@@ -1,0 +1,11 @@
+{
+  "experiment_id": "small__pm__baseline__d1_s2",
+  "dataset": "small",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 1,
+  "min_support": 2,
+  "deterministic_across_completed_reps": true,
+  "completed_reps": 5,
+  "unique_patterns": []
+}

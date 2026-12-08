@@ -1,0 +1,10 @@
+run_id: small__warmr__native__d2_s2__run_4
+timestamp_utc: 2026-12-08T09:13:10.029221+00:00
+cmd: /home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/small/small_bias.metta --min-support 2 --max-length 2 --dataset-id small__warmr__native__d2_s2
+timeout_seconds: 180
+status: Completed
+status_reason: None
+returncode: 0
+wall_time_ms: 122.611
+cpu_time_s: 0.12
+max_rss_kb: 8120

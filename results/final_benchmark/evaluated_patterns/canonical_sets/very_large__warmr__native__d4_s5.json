@@ -1,0 +1,2001 @@
+{
+  "experiment_id": "very_large__warmr__native__d4_s5",
+  "dataset": "very_large",
+  "algorithm": "WARMR",
+  "mode": "native",
+  "depth": 4,
+  "min_support": 5,
+  "deterministic_across_completed_reps": true,
+  "completed_reps": 5,
+  "unique_patterns": [
+    {
+      "canonical_str": "((Friend (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) ai))",
+      "size": 1,
+      "reported_support": 220,
+      "relative_support": [
+        220,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) db))",
+      "size": 1,
+      "reported_support": 179,
+      "relative_support": [
+        179,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) logic))",
+      "size": 1,
+      "reported_support": 212,
+      "relative_support": [
+        212,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) math))",
+      "size": 1,
+      "reported_support": 194,
+      "relative_support": [
+        194,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) mining))",
+      "size": 1,
+      "reported_support": 194,
+      "relative_support": [
+        194,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) prolog))",
+      "size": 1,
+      "reported_support": 209,
+      "relative_support": [
+        209,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) python))",
+      "size": 1,
+      "reported_support": 176,
+      "relative_support": [
+        176,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((HasSkill (var 0) rust))",
+      "size": 1,
+      "reported_support": 186,
+      "relative_support": [
+        186,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_00))",
+      "size": 1,
+      "reported_support": 24,
+      "relative_support": [
+        24,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_01))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_02))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_03))",
+      "size": 1,
+      "reported_support": 27,
+      "relative_support": [
+        27,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_04))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_05))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_06))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_07))",
+      "size": 1,
+      "reported_support": 22,
+      "relative_support": [
+        22,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_08))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_09))",
+      "size": 1,
+      "reported_support": 25,
+      "relative_support": [
+        25,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_10))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_11))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_12))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_13))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_14))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_15))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_16))",
+      "size": 1,
+      "reported_support": 27,
+      "relative_support": [
+        27,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_17))",
+      "size": 1,
+      "reported_support": 28,
+      "relative_support": [
+        28,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_18))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_19))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_20))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_21))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_22))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_23))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_24))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_25))",
+      "size": 1,
+      "reported_support": 24,
+      "relative_support": [
+        24,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_26))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_27))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_28))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_29))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_30))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_31))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_32))",
+      "size": 1,
+      "reported_support": 25,
+      "relative_support": [
+        25,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_33))",
+      "size": 1,
+      "reported_support": 23,
+      "relative_support": [
+        23,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_34))",
+      "size": 1,
+      "reported_support": 31,
+      "relative_support": [
+        31,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_35))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_36))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_37))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_38))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((LivesIn (var 0) city_39))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_00))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_01))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_02))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_03))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_04))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_05))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_06))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_07))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_08))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_09))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_10))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_11))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_12))",
+      "size": 1,
+      "reported_support": 28,
+      "relative_support": [
+        28,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_13))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_14))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_15))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_16))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_17))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_18))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_19))",
+      "size": 1,
+      "reported_support": 21,
+      "relative_support": [
+        21,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_20))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_21))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_22))",
+      "size": 1,
+      "reported_support": 6,
+      "relative_support": [
+        6,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_23))",
+      "size": 1,
+      "reported_support": 6,
+      "relative_support": [
+        6,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_24))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_25))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_26))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_27))",
+      "size": 1,
+      "reported_support": 19,
+      "relative_support": [
+        19,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_28))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_29))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_30))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_31))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_32))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_33))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_34))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_35))",
+      "size": 1,
+      "reported_support": 15,
+      "relative_support": [
+        15,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_36))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_37))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_38))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_39))",
+      "size": 1,
+      "reported_support": 14,
+      "relative_support": [
+        14,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_40))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_41))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_42))",
+      "size": 1,
+      "reported_support": 23,
+      "relative_support": [
+        23,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_43))",
+      "size": 1,
+      "reported_support": 12,
+      "relative_support": [
+        12,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_44))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_45))",
+      "size": 1,
+      "reported_support": 16,
+      "relative_support": [
+        16,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_46))",
+      "size": 1,
+      "reported_support": 18,
+      "relative_support": [
+        18,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_47))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_48))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_49))",
+      "size": 1,
+      "reported_support": 8,
+      "relative_support": [
+        8,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_50))",
+      "size": 1,
+      "reported_support": 13,
+      "relative_support": [
+        13,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_51))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((MemberOf (var 0) org_52))",
+      "size": 1,
+      "reported_support": 17,
+      "relative_support": [
+        17,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 615,
+      "relative_support": [
+        615,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((WorksWith (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 750,
+      "relative_support": [
+        750,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 610,
+      "relative_support": [
+        610,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 770,
+      "relative_support": [
+        770,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 739,
+      "relative_support": [
+        739,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 536,
+      "relative_support": [
+        536,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 599,
+      "relative_support": [
+        599,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)))",
+      "size": 2,
+      "reported_support": 694,
+      "relative_support": [
+        694,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)))",
+      "size": 2,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 2) (var 3)))",
+      "size": 3,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 2) (var 3)))",
+      "size": 3,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 0)))",
+      "size": 3,
+      "reported_support": 610,
+      "relative_support": [
+        610,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "size": 3,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+      "size": 3,
+      "reported_support": 739,
+      "relative_support": [
+        739,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 2)))",
+      "size": 3,
+      "reported_support": 750,
+      "relative_support": [
+        750,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+      "size": 3,
+      "reported_support": 770,
+      "relative_support": [
+        770,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)))",
+      "size": 3,
+      "reported_support": 729,
+      "relative_support": [
+        729,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 0)))",
+      "size": 3,
+      "reported_support": 599,
+      "relative_support": [
+        599,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "size": 3,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+      "size": 3,
+      "reported_support": 736,
+      "relative_support": [
+        736,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 2)))",
+      "size": 3,
+      "reported_support": 535,
+      "relative_support": [
+        535,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 1) (var 3)))",
+      "size": 3,
+      "reported_support": 609,
+      "relative_support": [
+        609,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+      "size": 3,
+      "reported_support": 693,
+      "relative_support": [
+        693,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+      "size": 3,
+      "reported_support": 759,
+      "relative_support": [
+        759,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 0)))",
+      "size": 3,
+      "reported_support": 599,
+      "relative_support": [
+        599,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "size": 3,
+      "reported_support": 770,
+      "relative_support": [
+        770,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+      "size": 3,
+      "reported_support": 735,
+      "relative_support": [
+        735,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+      "size": 3,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)))",
+      "size": 3,
+      "reported_support": 490,
+      "relative_support": [
+        490,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "size": 3,
+      "reported_support": 524,
+      "relative_support": [
+        524,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+      "size": 3,
+      "reported_support": 663,
+      "relative_support": [
+        663,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 2)))",
+      "size": 3,
+      "reported_support": 583,
+      "relative_support": [
+        583,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "size": 3,
+      "reported_support": 599,
+      "relative_support": [
+        599,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 0)))",
+      "size": 3,
+      "reported_support": 691,
+      "relative_support": [
+        691,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 2)))",
+      "size": 3,
+      "reported_support": 740,
+      "relative_support": [
+        740,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)))",
+      "size": 3,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 2) (var 3)) (Friend (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 2) (var 3)) (Parent (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 2) (var 3)) (Parent (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 610,
+      "relative_support": [
+        610,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 2) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 2) (var 3)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 739,
+      "relative_support": [
+        739,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 3) (var 4)) (Parent (var 2) (var 3)))",
+      "size": 4,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 3) (var 4)) (Parent (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 750,
+      "relative_support": [
+        750,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 3) (var 4)) (WorksWith (var 2) (var 3)))",
+      "size": 4,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Friend (var 3) (var 4)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 770,
+      "relative_support": [
+        770,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 2) (var 3)) (Parent (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 775,
+      "relative_support": [
+        775,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 2) (var 3)) (Parent (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 610,
+      "relative_support": [
+        610,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 778,
+      "relative_support": [
+        778,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 2) (var 3)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 739,
+      "relative_support": [
+        739,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 0)) (Parent (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 535,
+      "relative_support": [
+        535,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 0)) (WorksWith (var 2) (var 4)))",
+      "size": 4,
+      "reported_support": 610,
+      "relative_support": [
+        610,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 0)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 693,
+      "relative_support": [
+        693,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 4)) (WorksWith (var 2) (var 3)))",
+      "size": 4,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (Parent (var 3) (var 4)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 599,
+      "relative_support": [
+        599,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 779,
+      "relative_support": [
+        779,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 739,
+      "relative_support": [
+        739,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 1) (var 2)) (WorksWith (var 3) (var 0)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 2)) (Parent (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 748,
+      "relative_support": [
+        748,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 2)) (Parent (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 599,
+      "relative_support": [
+        599,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 750,
+      "relative_support": [
+        750,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 2)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 736,
+      "relative_support": [
+        736,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 4)) (Parent (var 4) (var 2)))",
+      "size": 4,
+      "reported_support": 729,
+      "relative_support": [
+        729,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 4)) (WorksWith (var 3) (var 0)))",
+      "size": 4,
+      "reported_support": 770,
+      "relative_support": [
+        770,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 1) (var 4)) (WorksWith (var 4) (var 2)))",
+      "size": 4,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 4) (var 0)) (WorksWith (var 1) (var 2)))",
+      "size": 4,
+      "reported_support": 609,
+      "relative_support": [
+        609,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (Parent (var 4) (var 0)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 759,
+      "relative_support": [
+        759,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 770,
+      "relative_support": [
+        770,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 1) (var 2)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 735,
+      "relative_support": [
+        735,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Friend (var 2) (var 3)) (WorksWith (var 1) (var 4)) (WorksWith (var 4) (var 2)))",
+      "size": 4,
+      "reported_support": 770,
+      "relative_support": [
+        770,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)) (Parent (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 713,
+      "relative_support": [
+        713,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)) (Parent (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 594,
+      "relative_support": [
+        594,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 723,
+      "relative_support": [
+        723,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 735,
+      "relative_support": [
+        735,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 0)) (Parent (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 530,
+      "relative_support": [
+        530,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 0)) (WorksWith (var 2) (var 4)))",
+      "size": 4,
+      "reported_support": 595,
+      "relative_support": [
+        595,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 0)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 689,
+      "relative_support": [
+        689,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 4)) (WorksWith (var 2) (var 3)))",
+      "size": 4,
+      "reported_support": 738,
+      "relative_support": [
+        738,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 4)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 597,
+      "relative_support": [
+        597,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 734,
+      "relative_support": [
+        734,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 0)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 2)) (Parent (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 490,
+      "relative_support": [
+        490,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 2)) (WorksWith (var 1) (var 4)))",
+      "size": 4,
+      "reported_support": 533,
+      "relative_support": [
+        533,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 2)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 663,
+      "relative_support": [
+        663,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 4)) (WorksWith (var 1) (var 3)))",
+      "size": 4,
+      "reported_support": 607,
+      "relative_support": [
+        607,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (Parent (var 3) (var 4)) (WorksWith (var 4) (var 2)))",
+      "size": 4,
+      "reported_support": 583,
+      "relative_support": [
+        583,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 1) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 609,
+      "relative_support": [
+        609,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 1) (var 3)) (WorksWith (var 4) (var 2)))",
+      "size": 4,
+      "reported_support": 693,
+      "relative_support": [
+        693,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 0)) (WorksWith (var 3) (var 2)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 740,
+      "relative_support": [
+        740,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (Parent (var 3) (var 4)) (WorksWith (var 1) (var 2)))",
+      "size": 4,
+      "reported_support": 758,
+      "relative_support": [
+        758,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (Parent (var 3) (var 4)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 524,
+      "relative_support": [
+        524,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 757,
+      "relative_support": [
+        757,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 2)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 735,
+      "relative_support": [
+        735,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 4)) (WorksWith (var 3) (var 0)))",
+      "size": 4,
+      "reported_support": 598,
+      "relative_support": [
+        598,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 4)) (WorksWith (var 4) (var 2)))",
+      "size": 4,
+      "reported_support": 770,
+      "relative_support": [
+        770,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 0)) (WorksWith (var 4) (var 2)))",
+      "size": 4,
+      "reported_support": 691,
+      "relative_support": [
+        691,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 4)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 599,
+      "relative_support": [
+        599,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 770,
+      "relative_support": [
+        770,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 735,
+      "relative_support": [
+        735,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 0)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Friend (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 2)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)) (Parent (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 462,
+      "relative_support": [
+        462,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 482,
+      "relative_support": [
+        482,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 2) (var 3)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 643,
+      "relative_support": [
+        643,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 4)) (WorksWith (var 2) (var 3)))",
+      "size": 4,
+      "reported_support": 510,
+      "relative_support": [
+        510,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (Parent (var 3) (var 4)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 571,
+      "relative_support": [
+        571,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 524,
+      "relative_support": [
+        524,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 655,
+      "relative_support": [
+        655,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 1) (var 2)) (WorksWith (var 3) (var 0)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 737,
+      "relative_support": [
+        737,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 583,
+      "relative_support": [
+        583,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 2)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 689,
+      "relative_support": [
+        689,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (Parent (var 2) (var 3)) (WorksWith (var 1) (var 4)) (WorksWith (var 4) (var 2)))",
+      "size": 4,
+      "reported_support": 597,
+      "relative_support": [
+        597,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 599,
+      "relative_support": [
+        599,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 4) (var 0)))",
+      "size": 4,
+      "reported_support": 691,
+      "relative_support": [
+        691,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 3) (var 0)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 739,
+      "relative_support": [
+        739,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)) (WorksWith (var 2) (var 0)) (WorksWith (var 3) (var 2)) (WorksWith (var 4) (var 3)))",
+      "size": 4,
+      "reported_support": 739,
+      "relative_support": [
+        739,
+        800
+      ]
+    },
+    {
+      "canonical_str": "((WorksWith (var 0) (var 1)) (WorksWith (var 1) (var 2)) (WorksWith (var 2) (var 3)) (WorksWith (var 3) (var 4)))",
+      "size": 4,
+      "reported_support": 743,
+      "relative_support": [
+        743,
+        800
+      ]
+    }
+  ]
+}

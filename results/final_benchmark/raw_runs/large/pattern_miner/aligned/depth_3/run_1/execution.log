@@ -1,0 +1,10 @@
+run_id: large__pm__aligned__d3_s5__run_1
+timestamp_utc: 2026-12-08T09:55:58.446231+00:00
+cmd: /home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/final_benchmark/runners/large__pm__aligned__d3_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta
+timeout_seconds: 180
+status: Timeout
+status_reason: Exceeded 180s per-run wall-clock limit
+returncode: -1
+wall_time_ms: 180211.131
+cpu_time_s: None
+max_rss_kb: None

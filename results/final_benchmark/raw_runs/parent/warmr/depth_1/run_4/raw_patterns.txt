@@ -1,0 +1,1 @@
+(warmr_pattern (id (cand_l1 parent var1)) (length 1) (body ((parent (var 0) (var 1)))) (absolute_support 4) (relative_support 4 7) (classification frequent) (dataset parent__warmr__native__d1_s1) (min_support 1))

@@ -1,0 +1,30 @@
+{
+  "experiment_id": "large__pm__baseline__d1_s5",
+  "dataset": "large",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 1,
+  "min_support": 5,
+  "deterministic_across_completed_reps": true,
+  "completed_reps": 5,
+  "unique_patterns": [
+    {
+      "canonical_str": "((Friend (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 1604,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((Parent (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 739,
+      "relative_support": null
+    },
+    {
+      "canonical_str": "((WorksWith (var 0) (var 1)))",
+      "size": 1,
+      "reported_support": 1040,
+      "relative_support": null
+    }
+  ]
+}

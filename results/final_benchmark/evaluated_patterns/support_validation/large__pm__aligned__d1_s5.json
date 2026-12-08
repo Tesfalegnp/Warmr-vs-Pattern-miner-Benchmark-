@@ -1,0 +1,986 @@
+{
+  "experiment_id": "large__pm__aligned__d1_s5",
+  "dataset": "large",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "aligned",
+  "depth": 1,
+  "min_support": 5,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 57,
+  "unique_checked": 57,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((Friend (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 1604,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 1604,
+          "raw_body": "((Friend (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 1604,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 92,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 92,
+          "raw_body": "((HasSkill (var 0) ai))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 92,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 99,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 99,
+          "raw_body": "((HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 99,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 110,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 110,
+          "raw_body": "((HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 110,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 93,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 93,
+          "raw_body": "((HasSkill (var 0) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 93,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 105,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 105,
+          "raw_body": "((HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 105,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 105,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 105,
+          "raw_body": "((HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 105,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 118,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 118,
+          "raw_body": "((HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 118,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 95,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 95,
+          "raw_body": "((HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 95,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 21,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 21,
+          "raw_body": "((LivesIn (var 0) city_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 21,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 20,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 20,
+          "raw_body": "((LivesIn (var 0) city_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 20,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 18,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 18,
+          "raw_body": "((LivesIn (var 0) city_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 18,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_03))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 26,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 26,
+          "raw_body": "((LivesIn (var 0) city_03))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 26,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_04))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((LivesIn (var 0) city_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 33,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 33,
+          "raw_body": "((LivesIn (var 0) city_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 33,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 12,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 12,
+          "raw_body": "((LivesIn (var 0) city_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 12,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_07))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 24,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 24,
+          "raw_body": "((LivesIn (var 0) city_07))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 24,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_08))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 17,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 17,
+          "raw_body": "((LivesIn (var 0) city_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 17,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_09))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 20,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 20,
+          "raw_body": "((LivesIn (var 0) city_09))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 20,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_10))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 22,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 22,
+          "raw_body": "((LivesIn (var 0) city_10))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 22,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_11))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 18,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 18,
+          "raw_body": "((LivesIn (var 0) city_11))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 18,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_12))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((LivesIn (var 0) city_12))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_13))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((LivesIn (var 0) city_13))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_14))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 20,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 20,
+          "raw_body": "((LivesIn (var 0) city_14))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 20,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_15))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 20,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 20,
+          "raw_body": "((LivesIn (var 0) city_15))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 20,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_16))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 28,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 28,
+          "raw_body": "((LivesIn (var 0) city_16))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 28,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_17))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((LivesIn (var 0) city_17))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_18))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 20,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 20,
+          "raw_body": "((LivesIn (var 0) city_18))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 20,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_19))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 21,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 21,
+          "raw_body": "((LivesIn (var 0) city_19))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 21,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((MemberOf (var 0) org_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((MemberOf (var 0) org_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((MemberOf (var 0) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_03))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((MemberOf (var 0) org_03))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_04))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((MemberOf (var 0) org_04))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_05))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((MemberOf (var 0) org_05))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_06))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 23,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 23,
+          "raw_body": "((MemberOf (var 0) org_06))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 23,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_07))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 13,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 13,
+          "raw_body": "((MemberOf (var 0) org_07))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 13,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_08))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 21,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 21,
+          "raw_body": "((MemberOf (var 0) org_08))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 21,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_09))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 15,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 15,
+          "raw_body": "((MemberOf (var 0) org_09))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 15,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_10))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 22,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 22,
+          "raw_body": "((MemberOf (var 0) org_10))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 22,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_11))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 10,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 10,
+          "raw_body": "((MemberOf (var 0) org_11))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 10,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_12))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 20,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 20,
+          "raw_body": "((MemberOf (var 0) org_12))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 20,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_13))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 18,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 18,
+          "raw_body": "((MemberOf (var 0) org_13))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 18,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_14))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 18,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 18,
+          "raw_body": "((MemberOf (var 0) org_14))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 18,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_15))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 17,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 17,
+          "raw_body": "((MemberOf (var 0) org_15))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 17,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_16))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((MemberOf (var 0) org_16))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_17))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 13,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 13,
+          "raw_body": "((MemberOf (var 0) org_17))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 13,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_18))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((MemberOf (var 0) org_18))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_19))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 15,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 15,
+          "raw_body": "((MemberOf (var 0) org_19))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 15,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_20))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 14,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 14,
+          "raw_body": "((MemberOf (var 0) org_20))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 14,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_21))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 12,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 12,
+          "raw_body": "((MemberOf (var 0) org_21))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 12,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_22))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 15,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 15,
+          "raw_body": "((MemberOf (var 0) org_22))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 15,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_23))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 12,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 12,
+          "raw_body": "((MemberOf (var 0) org_23))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 12,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_24))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 20,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 20,
+          "raw_body": "((MemberOf (var 0) org_24))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 20,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_25))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 16,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 16,
+          "raw_body": "((MemberOf (var 0) org_25))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 16,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((Parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 739,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 739,
+          "raw_body": "((Parent (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 739,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((WorksWith (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 1040,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 1040,
+          "raw_body": "((WorksWith (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 1040,
+          "matches_expected_valuations": true
+        }
+      ]
+    }
+  ]
+}

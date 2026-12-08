@@ -1,0 +1,192 @@
+{
+  "experiment_id": "ugly_soda_drinker__warmr__native__d3_s2",
+  "dataset": "ugly_soda_drinker",
+  "algorithm": "WARMR",
+  "mode": "native",
+  "depth": 3,
+  "min_support": 2,
+  "deterministic_across_completed_reps": true,
+  "completed_reps": 5,
+  "unique_patterns": [
+    {
+      "canonical_str": "((Inheritance (var 0) human))",
+      "size": 1,
+      "reported_support": 20,
+      "relative_support": [
+        20,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) man))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) sodaDrinker))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) ugly))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) woman))",
+      "size": 1,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) man))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 10,
+      "relative_support": [
+        10,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "size": 2,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) man) (Inheritance (var 0) ugly))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) woman))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) human) (Inheritance (var 0) ugly) (Inheritance (var 0) woman))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    },
+    {
+      "canonical_str": "((Inheritance (var 0) man) (Inheritance (var 0) sodaDrinker) (Inheritance (var 0) ugly))",
+      "size": 3,
+      "reported_support": 5,
+      "relative_support": [
+        5,
+        20
+      ]
+    }
+  ]
+}

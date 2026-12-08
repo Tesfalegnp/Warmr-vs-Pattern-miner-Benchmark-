@@ -1,0 +1,5 @@
+(expanded-conjunct 1 ((Inheritance (var 0) man)) 10)
+(expanded-conjunct 1 ((Inheritance (var 0) ugly)) 10)
+(expanded-conjunct 1 ((Inheritance (var 0) human)) 20)
+(expanded-conjunct 1 ((Inheritance (var 0) woman)) 10)
+(expanded-conjunct 1 ((Inheritance (var 0) sodaDrinker)) 10)

@@ -2,9 +2,9 @@
 """
 scripts/generate_benchmark_plots.py
 
-Generates all benchmark charts and architectural diagrams strictly from verified
-structured outputs in results/unified-benchmark/summary.json and
-results/unified-benchmark/comparison_summary.json.
+Generates all 12 benchmark charts plus the conceptual architecture diagram
+strictly from verified structured outputs in results/final_benchmark/summary/.
+Never fabricates measurements or treats timeouts as zero runtime/patterns.
 """
 
 from __future__ import annotations
@@ -25,10 +25,10 @@ import benchmark_config as cfg
 
 plt.rcParams.update({
     "font.size": 9,
-    "axes.titlesize": 10.8,
+    "axes.titlesize": 10.5,
     "axes.titleweight": "bold",
-    "axes.labelsize": 9.5,
-    "figure.titlesize": 12.8,
+    "axes.labelsize": 9.2,
+    "figure.titlesize": 12.5,
     "figure.titleweight": "bold",
 })
 
@@ -40,14 +40,16 @@ COLORS = {
     "warmr_only": "#0b6e84",
     "pm_only": "#d95f02",
     "timeout": "#c0392b",
+    "partial": "#f39c12",
     "na": "#bdc3c7",
 }
 
 
-def load_data() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    summary = json.loads((cfg.RESULTS_DIR / "summary.json").read_text(encoding="utf-8"))
-    comps = json.loads((cfg.RESULTS_DIR / "comparison_summary.json").read_text(encoding="utf-8"))
-    return summary, comps
+def load_data() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    summary = json.loads((cfg.SUMMARY_DIR / "configuration_summary.json").read_text(encoding="utf-8"))
+    ds_summary = json.loads((cfg.SUMMARY_DIR / "dataset_summary.json").read_text(encoding="utf-8"))
+    comps = json.loads((cfg.SUMMARY_DIR / "comparison_summary.json").read_text(encoding="utf-8"))
+    return summary, ds_summary, comps
 
 
 def index_summary(summary: List[Dict[str, Any]]) -> Dict[Tuple[str, str, str, int], Dict[str, Any]]:
@@ -64,55 +66,69 @@ def index_comps(comps: List[Dict[str, Any]]) -> Dict[Tuple[str, str, str, int], 
     }
 
 
+def fmt_t(ms: float) -> str:
+    return f"{ms:.0f} ms" if ms < 1000.0 else f"{ms/1000.0:.2f} s"
+
+
 # ---------------------------------------------------------------------------
-# 1. Experimental Matrix & Scalability/Failure Coverage Heatmap
+# 1. Dataset Coverage & Completion Matrix
 # ---------------------------------------------------------------------------
-def plot_experimental_matrix(smap: Dict[Tuple[str, str, str, int], Dict[str, Any]], out_dir: Path) -> None:
+def plot_dataset_coverage_matrix(smap: Dict[Tuple[str, str, str, int], Dict[str, Any]], out_dir: Path) -> None:
     rows: List[Tuple[str, str, str, str]] = []
     for ds in cfg.DATASETS:
-        rows.append((ds.dataset_id, "WARMR", "baseline", f"{ds.label} ({ds.facts_count:,}) — WARMR (native bias)"))
+        rows.append((ds.dataset_id, "WARMR", "native", f"{ds.label} ({ds.facts_count:,}) — WARMR (native)"))
         rows.append((ds.dataset_id, "Pattern-miner-mm2", "baseline", f"{ds.label} ({ds.facts_count:,}) — PM Baseline"))
-        rows.append((ds.dataset_id, "Pattern-miner-mm2", "aligned", f"{ds.label} ({ds.facts_count:,}) — PM Aligned"))
+        if ds.has_distinct_aligned_mode:
+            rows.append((ds.dataset_id, "Pattern-miner-mm2", "aligned", f"{ds.label} ({ds.facts_count:,}) — PM Aligned"))
 
-    depths = cfg.DEPTHS
-    fig, ax = plt.subplots(figsize=(12.2, max(8.0, len(rows) * 0.44)))
+    depths = sorted({d for ds in cfg.DATASETS for d in ds.depths})
+    fig, ax = plt.subplots(figsize=(13.2, max(7.8, len(rows) * 0.44)))
 
     status_bg = {
         "Completed": "#d4efdf",
+        "Partial": "#fdebd0",
         "Timeout": "#fadbd8",
         "Out of memory": "#f5b7b1",
-        "Unsupported depth": "#fdebd0",
-        "Execution error": "#f5b7b1",
-        "Invalid output": "#fcf3cf",
-        "Not applicable": "#eaecee",
+        "Failed": "#f5b7b1",
+        "Not in matrix": "#eaecee",
     }
 
+    total_configs = len(smap)
+    comp_cnt = sum(1 for r in smap.values() if r["status"] == "Completed")
+    part_cnt = sum(1 for r in smap.values() if r["status"] == "Partial")
+    to_cnt = sum(1 for r in smap.values() if r["status"] == "Timeout")
+
     for r_idx, (ds_id, alg, mode, label) in enumerate(rows):
+        ds = cfg.DATASET_MAP[ds_id]
         for c_idx, d in enumerate(depths):
-            rec = smap.get((ds_id, alg, mode, d))
-            if rec is None:
-                st = "Not applicable"
-                txt = "Missing"
+            if d not in ds.depths:
+                st = "Not in matrix"
+                txt = "—"
             else:
-                st = rec["status"]
-                if st == "Completed":
-                    w = rec["wall_median_ms"]
-                    u = rec["unique_canonical_count"]
-                    reps = rec["completed_reps"]
-                    t_str = f"{w:.0f} ms" if w < 1000 else f"{w/1000:.2f} s"
-                    pat_lbl = f"{u} cum" if alg == "WARMR" else f"{u} (d={d})"
-                    txt = f"OK ({reps}/8)\n{t_str} | {pat_lbl}"
-                elif st == "Timeout":
-                    txt = "TIMEOUT (0/8)\n(>60 s limit)"
-                elif st == "Not applicable":
-                    txt = "N/A\n(equiv. Baseline)"
+                rec = smap.get((ds_id, alg, mode, d))
+                if rec is None:
+                    st = "Failed"
+                    txt = "Missing"
                 else:
-                    txt = st
+                    st = rec["status"]
+                    reps = rec["completed_reps"]
+                    planned = rec["planned_reps"]
+                    if st in ("Completed", "Partial"):
+                        w = rec["wall_mean_ms"]
+                        u = rec["unique_canonical_count"]
+                        pat_lbl = f"{u} cum" if alg == "WARMR" else f"{u} (d={d})"
+                        tag = "OK" if st == "Completed" else "PARTIAL"
+                        txt = f"{tag} ({reps}/{planned})\n{fmt_t(w)} | {pat_lbl}"
+                    elif st == "Timeout":
+                        txt = f"TIMEOUT ({reps}/{planned})\n(>180 s limit)"
+                    else:
+                        txt = f"{st} ({reps}/{planned})"
+
             rect = plt.Rectangle((c_idx, r_idx), 1, 1, facecolor=status_bg.get(st, "#ffffff"), edgecolor="#7f8c8d", linewidth=0.8)
             ax.add_patch(rect)
-            text_col = "#922b21" if st == "Timeout" else ("#566573" if st == "Not applicable" else "#1c2833")
-            ax.text(c_idx + 0.5, r_idx + 0.5, txt, ha="center", va="center", fontsize=7.8,
-                    fontweight="bold" if st == "Timeout" else "normal",
+            text_col = "#922b21" if st == "Timeout" else ("#7e5109" if st == "Partial" else ("#7f8c8d" if st == "Not in matrix" else "#1c2833"))
+            ax.text(c_idx + 0.5, r_idx + 0.5, txt, ha="center", va="center", fontsize=7.6,
+                    fontweight="bold" if st in ("Timeout", "Partial") else "normal",
                     color=text_col)
 
     ax.set_xlim(0, len(depths))
@@ -121,215 +137,332 @@ def plot_experimental_matrix(smap: Dict[Tuple[str, str, str, int], Dict[str, Any
     ax.set_xticks([i + 0.5 for i in range(len(depths))])
     ax.set_xticklabels([f"Depth {d}" for d in depths], fontsize=10, fontweight="bold")
     ax.set_yticks([i + 0.5 for i in range(len(rows))])
-    ax.set_yticklabels([r[3] for r in rows], fontsize=8.5)
+    ax.set_yticklabels([r[3] for r in rows], fontsize=8.4)
     ax.set_title(
-        "Unified Benchmark Matrix (72 Planned Slots: 52 Completed 8/8, 12 Timeouts, 8 N/A)\n"
-        "WARMR counts = cumulative unique patterns (1..d); PM counts = exact-size unique patterns (size=d)",
+        f"Dataset Coverage Matrix ({total_configs} Executable Configs: {comp_cnt} Completed 5/5, {part_cnt} Partial, {to_cnt} Timeout >180 s)\n"
+        "Values show mean wall-clock time & unique canonical patterns (WARMR = cumulative 1..d; PM = exact size=d)",
         pad=10,
     )
 
     patches = [
-        mpatches.Patch(facecolor=status_bg["Completed"], edgecolor="#7f8c8d", label="Completed (8/8 reps)"),
-        mpatches.Patch(facecolor=status_bg["Timeout"], edgecolor="#7f8c8d", label="Timeout (0/8 completed; >60 s limit)"),
-        mpatches.Patch(facecolor=status_bg["Not applicable"], edgecolor="#7f8c8d", label="Not applicable (baseline seeds already equal WARMR bias)"),
+        mpatches.Patch(facecolor=status_bg["Completed"], edgecolor="#7f8c8d", label="Completed (5/5 runs)"),
+        mpatches.Patch(facecolor=status_bg["Partial"], edgecolor="#7f8c8d", label="Partial (1–4/5 runs)"),
+        mpatches.Patch(facecolor=status_bg["Timeout"], edgecolor="#7f8c8d", label="Timeout (0/5 runs; >180 s)"),
+        mpatches.Patch(facecolor=status_bg["Not in matrix"], edgecolor="#7f8c8d", label="Not in dataset depth schedule"),
     ]
-    ax.legend(handles=patches, loc="upper center", bbox_to_anchor=(0.5, -0.045), ncol=3, frameon=True, fontsize=8.5)
+    ax.legend(handles=patches, loc="upper center", bbox_to_anchor=(0.5, -0.045), ncol=4, frameon=True, fontsize=8.4)
     fig.tight_layout()
-    fig.savefig(out_dir / "01_experimental_matrix_status.png", dpi=220, bbox_inches="tight")
+    fig.savefig(out_dir / "01_dataset_coverage_matrix.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
-# 2. Runtime & Peak Memory vs Dataset Size (d=1 and d=2)
+# 2. Completed vs Timed-Out Configurations
 # ---------------------------------------------------------------------------
-def plot_vs_dataset_size(smap: Dict[Tuple[str, str, str, int], Dict[str, Any]], out_dir: Path) -> None:
-    synth_ids = ["small", "medium", "large", "very_large"]
-    labels = ["Small\n(100)", "Medium\n(1,000)", "Large\n(5,000)", "Very Large\n(10,000)"]
-    x = list(range(len(synth_ids)))
+def plot_completed_vs_timeout(summary: List[Dict[str, Any]], ds_summary: List[Dict[str, Any]], out_dir: Path) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2))
 
-    fig, axes = plt.subplots(2, 2, figsize=(13.5, 9.0), sharex=True)
+    # Left: by Algorithm / Mode
+    groups = [
+        ("WARMR (native)", "WARMR", "native"),
+        ("PM (baseline)", "Pattern-miner-mm2", "baseline"),
+        ("PM (aligned)", "Pattern-miner-mm2", "aligned"),
+    ]
+    labels = [g[0] for g in groups]
+    comp_vals, part_vals, to_vals = [], [], []
+    for _, alg, mode in groups:
+        sub = [r for r in summary if r["algorithm"] == alg and r["mode"] == mode]
+        comp_vals.append(sum(1 for r in sub if r["status"] == "Completed"))
+        part_vals.append(sum(1 for r in sub if r["status"] == "Partial"))
+        to_vals.append(sum(1 for r in sub if r["status"] == "Timeout"))
 
-    for col, depth in enumerate([1, 2]):
-        ax_rt = axes[0, col]
-        ax_mem = axes[1, col]
-        series = [
-            ("WARMR", "baseline", COLORS["WARMR"], "o", "-", "WARMR (native bias)"),
-            ("Pattern-miner-mm2", "baseline", COLORS["PM_base"], "^", "--", "PM Baseline (3 relational seeds)"),
-            ("Pattern-miner-mm2", "aligned", COLORS["PM_align"], "s", "-", "PM Aligned (all bias seeds)"),
-        ]
-        for alg, mode, col_hex, marker, ls, lbl in series:
-            xs, ys, ylo, yhi = [], [], [], []
-            mxs, mys, mylo, myhi = [], [], [], []
-            for xi, ds_id in zip(x, synth_ids):
-                rec = smap.get((ds_id, alg, mode, depth))
-                if rec and rec["status"] == "Completed":
-                    med = rec["wall_median_ms"]
-                    xs.append(xi)
-                    ys.append(med)
-                    ylo.append(med - rec["wall_min_ms"])
-                    yhi.append(rec["wall_max_ms"] - med)
+    x = list(range(len(groups)))
+    ax1.bar(x, comp_vals, color="#27ae60", label="Completed (5/5)")
+    ax1.bar(x, part_vals, bottom=comp_vals, color="#f39c12", label="Partial")
+    bot2 = [c + p for c, p in zip(comp_vals, part_vals)]
+    ax1.bar(x, to_vals, bottom=bot2, color="#c0392b", label="Timeout (>180 s)")
+    for xi, c, p, t in zip(x, comp_vals, part_vals, to_vals):
+        ax1.text(xi, c + p + t + 0.3, f"{c} OK / {t} TO" + (f" / {p} P" if p else ""), ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels)
+    ax1.set_ylabel("Number of Planned Configurations")
+    ax1.set_ylim(0, max(c + p + t for c, p, t in zip(comp_vals, part_vals, to_vals)) + 3)
+    ax1.set_title("Configuration Outcomes by Algorithm & Mode")
+    ax1.grid(True, axis="y", linestyle="--", alpha=0.45)
+    ax1.legend(fontsize=8.2)
 
-                    mmed = rec["rss_median_mib"]
-                    mxs.append(xi)
-                    mys.append(mmed)
-                    mylo.append(mmed - rec["rss_min_mib"])
-                    myhi.append(rec["rss_max_mib"] - mmed)
+    # Right: by Dataset
+    ds_labels = [d["dataset_label"] for d in ds_summary]
+    xd = list(range(len(ds_summary)))
+    dc = [d["completed_configs"] for d in ds_summary]
+    dp = [d["partial_configs"] for d in ds_summary]
+    dt = [d["timeout_configs"] for d in ds_summary]
+    ax2.bar(xd, dc, color="#27ae60", label="Completed (5/5)")
+    ax2.bar(xd, dp, bottom=dc, color="#f39c12", label="Partial")
+    ax2.bar(xd, dt, bottom=[c + p for c, p in zip(dc, dp)], color="#c0392b", label="Timeout (>180 s)")
+    for xi, c, p, t in zip(xd, dc, dp, dt):
+        ax2.text(xi, c + p + t + 0.25, f"{c}/{c+p+t}", ha="center", va="bottom", fontsize=8.3, fontweight="bold")
+    ax2.set_xticks(xd)
+    ax2.set_xticklabels(ds_labels, rotation=15, ha="right")
+    ax2.set_ylabel("Number of Planned Configurations")
+    ax2.set_ylim(0, max(c + p + t for c, p, t in zip(dc, dp, dt)) + 2.5)
+    ax2.set_title("Configuration Outcomes by Dataset")
+    ax2.grid(True, axis="y", linestyle="--", alpha=0.45)
+    ax2.legend(fontsize=8.2)
 
-            if xs:
-                ax_rt.errorbar(xs, ys, yerr=[ylo, yhi], marker=marker, linestyle=ls, color=col_hex,
-                               capsize=3.5, linewidth=2.0, markersize=6, label=lbl)
-                for xi, yv in zip(xs, ys):
-                    y_off = -12 if (depth == 2 and alg == "WARMR" and xi == 1) else 7
-                    ax_rt.annotate(f"{yv:.0f}" if yv < 1000 else f"{yv/1000:.2f}s",
-                                   (xi, yv), textcoords="offset points", xytext=(0, y_off),
-                                   ha="center", fontsize=7.5, color=col_hex)
-            if mxs:
-                ax_mem.errorbar(mxs, mys, yerr=[mylo, myhi], marker=marker, linestyle=ls, color=col_hex,
-                                capsize=3.5, linewidth=2.0, markersize=6, label=lbl)
-                for xi, yv in zip(mxs, mys):
-                    if depth == 1:
-                        y_off = -12 if (alg == "Pattern-miner-mm2" and mode == "baseline") else (10 if alg == "WARMR" else 6)
-                    else:
-                        y_off = -12 if (alg == "Pattern-miner-mm2" and mode == "baseline") else 7
-                    ax_mem.annotate(f"{yv:.1f}", (xi, yv), textcoords="offset points", xytext=(0, y_off),
-                                    ha="center", fontsize=7.5, color=col_hex)
-
-        ax_rt.set_yscale("log")
-        d_note = "aligned seeds match WARMR bias" if depth == 1 else "candidate spaces differ (WARMR chains vs PM connected triplets)"
-        ax_rt.set_title(f"Depth {depth}: Median Wall-Clock Time vs Dataset Size\n({d_note})", fontsize=9.8)
-        ax_rt.set_ylabel("Median Wall-Clock Time (ms, log scale)")
-        ax_rt.grid(True, linestyle="--", alpha=0.45)
-        ax_rt.legend(fontsize=7.8, loc="upper left")
-
-        ax_mem.set_title(f"Depth {depth}: Median Peak RSS Memory vs Dataset Size\n(whiskers = observed min–max across 8 reps)", fontsize=9.8)
-        ax_mem.set_ylabel("Median Peak RSS (MiB; 1024 KiB)")
-        ax_mem.set_xticks(x)
-        ax_mem.set_xticklabels(labels)
-        if depth == 1:
-            ax_mem.set_ylim(6.3, 10.4)
-        ax_mem.grid(True, linestyle="--", alpha=0.45)
-        ax_mem.legend(fontsize=7.8, loc="upper left")
-
-    fig.suptitle("Runtime and Peak Memory Scaling vs Dataset Size (Completed 8-Rep Runs, Small → Very Large)", y=0.99)
-    fig.tight_layout(rect=(0, 0, 1, 0.96))
-    fig.savefig(out_dir / "02_runtime_memory_vs_dataset_size.png", dpi=220)
+    fig.suptitle("Completed vs Timed-Out Configurations (5-Repetition Suite, 180 s Per-Run Timeout)", y=0.99)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.savefig(out_dir / "02_completed_vs_timeout_configs.png", dpi=220)
     plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
-# 3. Runtime & Peak Memory vs Max Depth (All 6 Datasets)
+# 3 & 5. Runtime / Peak Memory by Dataset and Depth
 # ---------------------------------------------------------------------------
-def plot_vs_depth(smap: Dict[Tuple[str, str, str, int], Dict[str, Any]], out_dir: Path) -> None:
-    fig, axes = plt.subplots(2, 6, figsize=(19.0, 8.2), sharex=True)
-    depths = cfg.DEPTHS
+def plot_metric_by_dataset_and_depth(
+    smap: Dict[Tuple[str, str, str, int], Dict[str, Any]],
+    metric: str,
+    out_dir: Path,
+) -> None:
+    fig, axes = plt.subplots(2, 3, figsize=(15.8, 8.8))
+    axes_flat = axes.flatten()
 
     jitter_x = {
-        ("WARMR", "baseline"): -0.14,
+        ("WARMR", "native"): -0.14,
         ("Pattern-miner-mm2", "baseline"): 0.0,
         ("Pattern-miner-mm2", "aligned"): 0.14,
     }
 
-    for col, ds in enumerate(cfg.DATASETS):
-        ax_rt = axes[0, col]
-        ax_mem = axes[1, col]
-
+    for idx_ds, ds in enumerate(cfg.DATASETS):
+        ax = axes_flat[idx_ds]
         series = [
-            ("WARMR", "baseline", COLORS["WARMR"], "o", "-", "WARMR (native bias)"),
+            ("WARMR", "native", COLORS["WARMR"], "o", "-", "WARMR (native)"),
             ("Pattern-miner-mm2", "baseline", COLORS["PM_base"], "^", "--", "PM Baseline"),
         ]
         if ds.has_distinct_aligned_mode:
             series.append(("Pattern-miner-mm2", "aligned", COLORS["PM_align"], "s", "-", "PM Aligned"))
 
         for alg, mode, col_hex, marker, ls, lbl in series:
-            dx, dy, dlo, dhi = [], [], [], []
-            mx, my, mlo, mhi = [], [], [], []
+            xs, ys, ylo, yhi = [], [], [], []
             tx = []
-            for d in depths:
+            for d in ds.depths:
                 rec = smap.get((ds.dataset_id, alg, mode, d))
                 if not rec:
                     continue
-                if rec["status"] == "Completed":
-                    med = rec["wall_median_ms"]
-                    dx.append(d)
-                    dy.append(med)
-                    dlo.append(med - rec["wall_min_ms"])
-                    dhi.append(rec["wall_max_ms"] - med)
-
-                    mmed = rec["rss_median_mib"]
-                    mx.append(d)
-                    my.append(mmed)
-                    mlo.append(mmed - rec["rss_min_mib"])
-                    mhi.append(rec["rss_max_mib"] - mmed)
+                if rec["status"] in ("Completed", "Partial") and rec["completed_reps"] > 0:
+                    if metric == "runtime":
+                        mean_v = rec["wall_mean_ms"]
+                        min_v = rec["wall_min_ms"]
+                        max_v = rec["wall_max_ms"]
+                    else:
+                        mean_v = rec["rss_mean_mib"]
+                        min_v = rec["rss_min_mib"]
+                        max_v = rec["rss_max_mib"]
+                    xs.append(d)
+                    ys.append(mean_v)
+                    ylo.append(max(0.0, mean_v - min_v))
+                    yhi.append(max(0.0, max_v - mean_v))
                 elif rec["status"] == "Timeout":
                     tx.append(d + jitter_x[(alg, mode)])
 
-            if dx:
-                ax_rt.errorbar(dx, dy, yerr=[dlo, dhi], marker=marker, linestyle=ls, color=col_hex,
-                               capsize=3, linewidth=1.8, markersize=5, label=lbl)
-            if tx:
-                ax_rt.scatter(tx, [60000.0] * len(tx), marker="X", s=65, color=col_hex, edgecolors="black", zorder=6)
-            if mx:
-                ax_mem.errorbar(mx, my, yerr=[mlo, mhi], marker=marker, linestyle=ls, color=col_hex,
-                                capsize=3, linewidth=1.8, markersize=5)
+            if xs:
+                ax.errorbar(xs, ys, yerr=[ylo, yhi], marker=marker, linestyle=ls, color=col_hex,
+                            capsize=3.2, linewidth=1.9, markersize=5.5, label=lbl)
+            if metric == "runtime" and tx:
+                ax.scatter(tx, [180000.0] * len(tx), marker="X", s=65, color=col_hex, edgecolors="black", zorder=6)
 
-        ax_rt.axhline(60000.0, color=COLORS["timeout"], linestyle=":", linewidth=1.1, alpha=0.85)
-        ax_rt.set_yscale("log")
-        ax_rt.set_ylim(8, 125000)
-        ax_rt.set_xlim(0.7, 4.35)
-        ax_rt.set_title(f"{ds.label}\n({ds.facts_count:,} facts, s={ds.min_support})", fontsize=9.5)
-        ax_rt.grid(True, linestyle="--", alpha=0.4)
-        if col == 0:
-            ax_rt.set_ylabel("Median Wall Time (ms, log)")
-            ax_mem.set_ylabel("Median Peak RSS (MiB)")
+        if metric == "runtime":
+            ax.axhline(180000.0, color=COLORS["timeout"], linestyle=":", linewidth=1.2, alpha=0.85)
+            ax.set_yscale("log")
+            ax.set_ylim(8, 350000)
+            ax.set_ylabel("Mean Wall-Clock Time (ms, log)")
+        else:
+            ax.set_ylabel("Mean Peak RSS (MiB; 1024 KiB)")
 
-        ax_mem.set_xticks(depths)
-        ax_mem.set_xlabel("Max Depth")
-        ax_mem.grid(True, linestyle="--", alpha=0.4)
+        ax.set_xticks(ds.depths)
+        ax.set_xlim(min(ds.depths) - 0.35, max(ds.depths) + 0.35)
+        ax.set_xlabel("Maximum Depth")
+        ax.set_title(f"{ds.label} ({ds.facts_count:,} facts, s={ds.min_support})")
+        ax.grid(True, linestyle="--", alpha=0.45)
 
-    legend_handles = [
-        plt.Line2D([0], [0], color=COLORS["WARMR"], marker="o", linestyle="-", lw=1.8, label="WARMR (native bias)"),
-        plt.Line2D([0], [0], color=COLORS["PM_base"], marker="^", linestyle="--", lw=1.8, label="PM Baseline"),
-        plt.Line2D([0], [0], color=COLORS["PM_align"], marker="s", linestyle="-", lw=1.8, label="PM Aligned"),
-        plt.Line2D([0], [0], color=COLORS["timeout"], linestyle=":", lw=1.2, label="60 s timeout ceiling"),
-        plt.Line2D([0], [0], color="#444444", marker="X", linestyle="None", markersize=8, markeredgecolor="black", label="Timeout (0/8 completed; markers offset horizontally at 60 s)"),
+    handles = [
+        plt.Line2D([0], [0], color=COLORS["WARMR"], marker="o", linestyle="-", lw=1.9, label="WARMR (native)"),
+        plt.Line2D([0], [0], color=COLORS["PM_base"], marker="^", linestyle="--", lw=1.9, label="PM Baseline"),
+        plt.Line2D([0], [0], color=COLORS["PM_align"], marker="s", linestyle="-", lw=1.9, label="PM Aligned"),
     ]
-    fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=5, frameon=True, fontsize=8.8)
-    fig.suptitle("Runtime and Peak Memory vs Search Depth (1–4) Across All Six Datasets (Completed Medians + Min–Max Bars)", y=0.99)
-    fig.tight_layout(rect=(0, 0, 1, 0.895))
-    fig.savefig(out_dir / "03_runtime_memory_vs_depth.png", dpi=220)
+    if metric == "runtime":
+        handles.extend([
+            plt.Line2D([0], [0], color=COLORS["timeout"], linestyle=":", lw=1.2, label="180 s timeout ceiling"),
+            plt.Line2D([0], [0], color="#444444", marker="X", linestyle="None", markersize=8, markeredgecolor="black", label="Timeout (0/5 completed; >180 s)"),
+        ])
+        title = "Runtime by Dataset and Depth (Mean with Observed Min–Max Range Across Completed Runs)"
+        fname = "03_runtime_by_dataset_and_depth.png"
+    else:
+        title = "Peak RSS Memory by Dataset and Depth (Mean with Observed Min–Max Range Across Completed Runs)"
+        fname = "05_peak_memory_by_dataset_and_depth.png"
+
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=len(handles), frameon=True, fontsize=8.8)
+    fig.suptitle(title, y=0.99)
+    fig.tight_layout(rect=(0, 0, 1, 0.90))
+    fig.savefig(out_dir / fname, dpi=220)
     plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
-# 4. Pattern Count vs Depth & vs Dataset Size
+# 4 & 6. Mean Runtime / Mean Peak Memory with Observed Range (All Completed Configs)
 # ---------------------------------------------------------------------------
-def plot_pattern_counts(
-    smap: Dict[Tuple[str, str, str, int], Dict[str, Any]],
-    cmap: Dict[Tuple[str, str, str, int], Dict[str, Any]],
-    out_dir: Path,
-) -> None:
-    fig, axes = plt.subplots(2, 3, figsize=(15.5, 8.8))
+def plot_mean_with_range_coverage(summary: List[Dict[str, Any]], metric: str, out_dir: Path) -> None:
+    completed = [r for r in summary if r["completed_reps"] > 0]
+    ds_order = {d.dataset_id: idx for idx, d in enumerate(cfg.DATASETS)}
+    group_keys = sorted(
+        {(r["dataset"], r["depth"]) for r in completed},
+        key=lambda k: (ds_order[k[0]], k[1]),
+    )
+    gpos = {k: i for i, k in enumerate(group_keys)}
+    glabels = [f"{cfg.DATASET_MAP[k[0]].label} ({cfg.DATASET_MAP[k[0]].facts_count:,}) d={k[1]}" for k in group_keys]
+
+    fig_h = max(7.5, len(group_keys) * 0.44)
+    fig, ax = plt.subplots(figsize=(11.5, fig_h))
+
+    offsets = {
+        ("WARMR", "native"): -0.18,
+        ("Pattern-miner-mm2", "baseline"): 0.0,
+        ("Pattern-miner-mm2", "aligned"): 0.18,
+    }
+    styles = {
+        ("WARMR", "native"): (COLORS["WARMR"], "o", "WARMR (native)"),
+        ("Pattern-miner-mm2", "baseline"): (COLORS["PM_base"], "^", "PM Baseline"),
+        ("Pattern-miner-mm2", "aligned"): (COLORS["PM_align"], "s", "PM Aligned"),
+    }
+
+    seen = set()
+    for r in completed:
+        key = (r["algorithm"], r["mode"])
+        col, marker, lbl = styles[key]
+        y = gpos[(r["dataset"], r["depth"])] + offsets[key]
+        if metric == "runtime":
+            mean_v = r["wall_mean_ms"]
+            min_v = r["wall_min_ms"]
+            max_v = r["wall_max_ms"]
+        else:
+            mean_v = r["rss_mean_mib"]
+            min_v = r["rss_min_mib"]
+            max_v = r["rss_max_mib"]
+        ax.errorbar(
+            mean_v, y,
+            xerr=[[max(0.0, mean_v - min_v)], [max(0.0, max_v - mean_v)]],
+            fmt=marker, color=col, markersize=5.0, capsize=2.6, linewidth=1.3,
+            label=lbl if lbl not in seen else None,
+        )
+        seen.add(lbl)
+
+    ax.set_yticks(list(range(len(group_keys))))
+    ax.set_yticklabels(glabels, fontsize=8.5)
+    ax.invert_yaxis()
+    ax.set_xscale("log")
+    ax.grid(True, axis="x", linestyle="--", alpha=0.45)
+    ax.legend(loc="lower right" if metric == "runtime" else "upper right", fontsize=8.8)
+
+    if metric == "runtime":
+        ax.axvline(180000.0, color=COLORS["timeout"], linestyle=":", linewidth=1.2, label="180 s limit")
+        ax.set_xlabel("Mean Wall-Clock Time (ms, log scale; error bars = observed min–max across completed reps)")
+        ax.set_title("Mean Runtime with Observed Range Across Completed Configurations (5-Repetition Suite, 180 s Limit)")
+        fname = "04_mean_runtime_with_range.png"
+    else:
+        ax.set_xlabel("Mean Peak RSS (MiB, log scale; error bars = observed min–max across completed reps)")
+        ax.set_title("Mean Peak Resident Memory (RSS) with Observed Range Across Completed Configurations")
+        fname = "06_mean_peak_memory_with_range.png"
+
+    fig.tight_layout()
+    fig.savefig(out_dir / fname, dpi=220)
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------------------
+# 7 & 8. Runtime & Memory Scalability vs Dataset Size
+# ---------------------------------------------------------------------------
+def plot_scalability_vs_size(smap: Dict[Tuple[str, str, str, int], Dict[str, Any]], metric: str, out_dir: Path) -> None:
+    synth_ids = ["small", "medium", "large", "very_large"]
+    labels = ["Small\n(100)", "Medium\n(1,000)", "Large\n(5,000)", "Very Large\n(10,000)"]
+    sizes = [100, 1000, 5000, 10000]
+    depths_to_show = [1, 2, 3]
+
+    fig, axes = plt.subplots(1, 3, figsize=(16.0, 5.2), sharey=True)
+    series = [
+        ("WARMR", "native", COLORS["WARMR"], "o", "-", "WARMR (native)"),
+        ("Pattern-miner-mm2", "baseline", COLORS["PM_base"], "^", "--", "PM Baseline"),
+        ("Pattern-miner-mm2", "aligned", COLORS["PM_align"], "s", "-", "PM Aligned"),
+    ]
+
+    for idx_c, depth in enumerate(depths_to_show):
+        ax = axes[idx_c]
+        for alg, mode, col_hex, marker, ls, lbl in series:
+            xs, ys, ylo, yhi = [], [], [], []
+            for sz, ds_id in zip(sizes, synth_ids):
+                rec = smap.get((ds_id, alg, mode, depth))
+                if rec and rec["completed_reps"] > 0:
+                    if metric == "runtime":
+                        mv, mn, mx = rec["wall_mean_ms"], rec["wall_min_ms"], rec["wall_max_ms"]
+                    else:
+                        mv, mn, mx = rec["rss_mean_mib"], rec["rss_min_mib"], rec["rss_max_mib"]
+                    xs.append(sz)
+                    ys.append(mv)
+                    ylo.append(max(0.0, mv - mn))
+                    yhi.append(max(0.0, mx - mv))
+            if xs:
+                ax.errorbar(xs, ys, yerr=[ylo, yhi], marker=marker, linestyle=ls, color=col_hex,
+                            capsize=3.2, linewidth=2.0, markersize=6, label=lbl)
+
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xticks(sizes)
+        ax.set_xticklabels(labels, fontsize=8.5)
+        ax.set_xlabel("Dataset Size (Facts, log scale)")
+        ax.set_title(f"Depth {depth} Scaling")
+        ax.grid(True, linestyle="--", alpha=0.45)
+        if idx_c == 0:
+            ax.set_ylabel("Mean Wall-Clock Time (ms, log)" if metric == "runtime" else "Mean Peak RSS (MiB, log)")
+        if metric == "runtime":
+            ax.axhline(180000.0, color=COLORS["timeout"], linestyle=":", linewidth=1.1)
+        ax.legend(fontsize=8.0, loc="upper left")
+
+    if metric == "runtime":
+        fig.suptitle("Runtime Scalability vs Dataset Size (Small → Very Large; Missing Points Timed Out >180 s)", y=0.99)
+        fname = "07_runtime_scalability.png"
+    else:
+        fig.suptitle("Peak Memory Scalability vs Dataset Size (Small → Very Large; Missing Points Timed Out >180 s)", y=0.99)
+        fname = "08_memory_scalability.png"
+
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.savefig(out_dir / fname, dpi=220)
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------------------
+# 9 & 10. Pattern Count vs Depth & Pattern Count vs Dataset Size
+# ---------------------------------------------------------------------------
+def plot_pattern_counts(smap: Dict[Tuple[str, str, str, int], Dict[str, Any]], out_dir: Path) -> None:
+    fig, axes = plt.subplots(2, 3, figsize=(15.8, 8.8))
     axes_flat = axes.flatten()
-    depths = cfg.DEPTHS
 
     for idx_ds, ds in enumerate(cfg.DATASETS):
         ax = axes_flat[idx_ds]
         w_cum, w_exact = [], []
         pm_b_exact, pm_a_exact = [], []
         d_w, d_pb, d_pa = [], [], []
-        for d in depths:
-            rw = smap.get((ds.dataset_id, "WARMR", "baseline", d))
-            if rw and rw["status"] == "Completed":
+        for d in ds.depths:
+            rw = smap.get((ds.dataset_id, "WARMR", "native", d))
+            if rw and rw["completed_reps"] > 0:
                 d_w.append(d)
                 w_cum.append(rw["unique_canonical_count"])
                 w_exact.append(int((rw.get("per_depth_unique_counts") or {}).get(str(d), 0)))
             rpb = smap.get((ds.dataset_id, "Pattern-miner-mm2", "baseline", d))
-            if rpb and rpb["status"] == "Completed":
+            if rpb and rpb["completed_reps"] > 0:
                 d_pb.append(d)
                 pm_b_exact.append(rpb["unique_canonical_count"])
             if ds.has_distinct_aligned_mode:
                 rpa = smap.get((ds.dataset_id, "Pattern-miner-mm2", "aligned", d))
-                if rpa and rpa["status"] == "Completed":
+                if rpa and rpa["completed_reps"] > 0:
                     d_pa.append(d)
                     pm_a_exact.append(rpa["unique_canonical_count"])
 
@@ -342,8 +475,8 @@ def plot_pattern_counts(
             ax.plot(d_pa, pm_a_exact, marker="s", linestyle="-", color=COLORS["PM_align"], linewidth=2.0)
 
         ax.set_title(f"{ds.label} ({ds.facts_count:,} facts, min_supp={ds.min_support})")
-        ax.set_xticks(depths)
-        ax.set_xlim(0.85, 4.15)
+        ax.set_xticks(ds.depths)
+        ax.set_xlim(min(ds.depths) - 0.25, max(ds.depths) + 0.25)
         ax.set_xlabel("Depth / Pattern Size")
         ax.set_ylabel("Unique Canonical Patterns")
         ax.grid(True, linestyle="--", alpha=0.45)
@@ -355,62 +488,67 @@ def plot_pattern_counts(
         plt.Line2D([0], [0], color=COLORS["PM_align"], marker="s", linestyle="-", lw=2.0, label="PM Aligned (size=d)"),
     ]
     fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=4, frameon=True, fontsize=9.0)
-    fig.suptitle("Unique Pattern Discovery Counts vs Depth (Missing d=3/4 points timed out >60 s, not zero)", y=0.99)
+    fig.suptitle("Unique Pattern Discovery Counts vs Depth (Missing Higher-Depth Points Timed Out >180 s, Not Zero)", y=0.99)
     fig.tight_layout(rect=(0, 0, 1, 0.90))
-    fig.savefig(out_dir / "04_pattern_counts_vs_depth.png", dpi=220)
+    fig.savefig(out_dir / "09_pattern_count_vs_depth.png", dpi=220)
     plt.close(fig)
 
-    # Second chart: Pattern count vs Dataset size (d=1 and d=2)
+    # Chart 10: Exact-Depth Pattern Count vs Dataset Size (d=1 and d=2)
     synth_ids = ["small", "medium", "large", "very_large"]
     labels = ["Small (100)", "Medium (1k)", "Large (5k)", "Very Large (10k)"]
     x = list(range(len(synth_ids)))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.0))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2))
     for ax, d in [(ax1, 1), (ax2, 2)]:
         w_vals, pb_vals, pa_vals = [], [], []
+        w_ok, pb_ok, pa_ok = [], [], []
         for ds_id in synth_ids:
-            rw = smap[(ds_id, "WARMR", "baseline", d)]
+            rw = smap[(ds_id, "WARMR", "native", d)]
             rpb = smap[(ds_id, "Pattern-miner-mm2", "baseline", d)]
             rpa = smap[(ds_id, "Pattern-miner-mm2", "aligned", d)]
-            w_vals.append(int((rw.get("per_depth_unique_counts") or {}).get(str(d), 0)) if rw["status"] == "Completed" else 0)
-            pb_vals.append(rpb["unique_canonical_count"] if rpb["status"] == "Completed" else 0)
-            pa_vals.append(rpa["unique_canonical_count"] if rpa["status"] == "Completed" else 0)
+            w_ok.append(rw["completed_reps"] > 0)
+            pb_ok.append(rpb["completed_reps"] > 0)
+            pa_ok.append(rpa["completed_reps"] > 0)
+            w_vals.append(int((rw.get("per_depth_unique_counts") or {}).get(str(d), 0)) if rw["completed_reps"] > 0 else 0)
+            pb_vals.append(rpb["unique_canonical_count"] if rpb["completed_reps"] > 0 else 0)
+            pa_vals.append(rpa["unique_canonical_count"] if rpa["completed_reps"] > 0 else 0)
 
         w_bar = 0.25
         ax.bar([i - w_bar for i in x], w_vals, width=w_bar, color=COLORS["WARMR"], label=f"WARMR (exact size={d})")
         ax.bar(x, pb_vals, width=w_bar, color=COLORS["PM_base"], label=f"PM Baseline (size={d})")
         ax.bar([i + w_bar for i in x], pa_vals, width=w_bar, color=COLORS["PM_align"], label=f"PM Aligned (size={d})")
 
-        for xi, v1, v2, v3 in zip(x, w_vals, pb_vals, pa_vals):
-            ax.text(xi - w_bar, v1 + max(w_vals + pa_vals) * 0.015, str(v1), ha="center", va="bottom", fontsize=7.5)
-            ax.text(xi, v2 + max(w_vals + pa_vals) * 0.015, str(v2), ha="center", va="bottom", fontsize=7.5)
-            ax.text(xi + w_bar, v3 + max(w_vals + pa_vals) * 0.015, str(v3), ha="center", va="bottom", fontsize=7.5)
+        ymax = max(w_vals + pb_vals + pa_vals + [1])
+        for xi, v1, ok1, v2, ok2, v3, ok3 in zip(x, w_vals, w_ok, pb_vals, pb_ok, pa_vals, pa_ok):
+            ax.text(xi - w_bar, v1 + ymax * 0.015, str(v1) if ok1 else "TO", ha="center", va="bottom", fontsize=7.6)
+            ax.text(xi, v2 + ymax * 0.015, str(v2) if ok2 else "TO", ha="center", va="bottom", fontsize=7.6)
+            ax.text(xi + w_bar, v3 + ymax * 0.015, str(v3) if ok3 else "TO", ha="center", va="bottom", fontsize=7.6)
 
         ax.set_xticks(x)
         ax.set_xticklabels(labels)
         ax.set_ylabel("Unique Canonical Patterns (at size=d)")
         sub = "aligned seeds match WARMR bias" if d == 1 else "WARMR chains only vs PM connected triplets"
         ax.set_title(f"Exact Depth-{d} Pattern Count vs Dataset Size\n({sub})", fontsize=9.8)
-        ax.set_ylim(0, max(w_vals + pb_vals + pa_vals) * 1.15)
+        ax.set_ylim(0, ymax * 1.16)
         ax.grid(True, axis="y", linestyle="--", alpha=0.45)
         ax.legend(fontsize=8)
 
-    fig.suptitle("Exact-Depth Pattern Discovery Scaling Across Dataset Sizes (Small → Very Large)", y=0.99)
+    fig.suptitle("Pattern Count vs Dataset Size (Exact Depth 1 and Depth 2, Small → Very Large)", y=0.99)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
-    fig.savefig(out_dir / "04b_pattern_counts_vs_dataset_size.png", dpi=220)
+    fig.savefig(out_dir / "10_pattern_count_vs_dataset_size.png", dpi=220)
     plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
-# 5. Jaccard Similarity vs Depth + Shared/Algorithm-Specific Counts
+# 11 & 12. Jaccard Similarity vs Depth & Shared vs Algorithm-Specific Patterns
 # ---------------------------------------------------------------------------
 def plot_jaccard_and_overlap(cmap: Dict[Tuple[str, str, str, int], Dict[str, Any]], out_dir: Path) -> None:
-    fig, (ax_ex, ax_cum) = plt.subplots(1, 2, figsize=(14.0, 5.4), sharey=True)
-    depths = cfg.DEPTHS
+    fig, (ax_ex, ax_cum) = plt.subplots(1, 2, figsize=(14.5, 5.5), sharey=True)
+    all_depths = sorted({d for ds in cfg.DATASETS for d in ds.depths})
 
     plot_specs = [
-        ("base_parent", "baseline", "Base Parent", "#e74c3c", "P", "-"),
-        ("ugly_sodaDrinker", "baseline", "ugly-sodaDrinker", "#8e44ad", "D", "-"),
+        ("parent", "baseline", "Parent", "#e74c3c", "P", "-"),
+        ("ugly_soda_drinker", "baseline", "Ugly-sodaDrinker", "#8e44ad", "D", "-"),
         ("small", "baseline", "Small (Baseline)", "#f39c12", "^", "--"),
         ("small", "aligned", "Small (Aligned)", "#27ae60", "s", "-"),
         ("medium", "baseline", "Medium (Baseline)", "#d35400", "^", "--"),
@@ -427,14 +565,14 @@ def plot_jaccard_and_overlap(cmap: Dict[Tuple[str, str, str, int], Dict[str, Any
     ]:
         for ds_id, mode, lbl, col, marker, ls in plot_specs:
             xs, ys = [], []
-            for d in depths:
+            for d in cfg.DATASET_MAP[ds_id].depths:
                 rec = cmap.get((view, ds_id, mode, d))
                 if rec and rec["jaccard"] is not None:
                     xs.append(d)
                     ys.append(float(rec["jaccard"]))
             if xs:
                 ax.plot(xs, ys, marker=marker, linestyle=ls, color=col, linewidth=1.8, markersize=5.5, label=lbl)
-        ax.set_xticks(depths)
+        ax.set_xticks(all_depths)
         ax.set_xlabel("Depth / Max Depth")
         ax.set_ylim(-0.05, 1.08)
         ax.set_title(title)
@@ -443,25 +581,25 @@ def plot_jaccard_and_overlap(cmap: Dict[Tuple[str, str, str, int], Dict[str, Any
     ax_ex.set_ylabel("Jaccard Similarity |W ∩ PM| / |W ∪ PM|")
     ax_cum.legend(fontsize=7.8, loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=True)
     fig.suptitle(
-        "Pattern-Set Jaccard Similarity vs Search Depth\n"
-        "(Omitted points = Timeout/Not Comparable, or Both Empty -> Jaccard undefined [Small Baseline exact d=2..4])",
+        "Jaccard Similarity vs Search Depth\n"
+        "(Omitted points = Timeout/Not Comparable, or Both Empty -> Jaccard undefined)",
         y=0.99,
     )
     fig.tight_layout(rect=(0, 0, 0.99, 0.91))
-    fig.savefig(out_dir / "05_jaccard_vs_depth.png", dpi=220)
+    fig.savefig(out_dir / "11_jaccard_vs_depth.png", dpi=220)
     plt.close(fig)
 
-    # Panel B: Shared vs WARMR-only vs PM-only stacked bar across all completed comparisons
+    # Chart 12: Shared vs WARMR-only vs PM-only (cumulative 1..d comparable pairs)
     rows = []
     for ds in cfg.DATASETS:
         modes = ["baseline", "aligned"] if ds.has_distinct_aligned_mode else ["baseline"]
         for mode in modes:
-            for d in depths:
+            for d in ds.depths:
                 rec = cmap.get(("cumulative", ds.dataset_id, mode, d))
                 if rec and rec["classification"] != "NOT COMPARABLE":
                     rows.append(rec)
 
-    fig_h = max(7.8, len(rows) * 0.34)
+    fig_h = max(7.5, len(rows) * 0.36)
     fig, ax = plt.subplots(figsize=(14.5, fig_h))
     y = list(range(len(rows)))
     shared = [r["shared"] for r in rows]
@@ -479,7 +617,7 @@ def plot_jaccard_and_overlap(cmap: Dict[Tuple[str, str, str, int], Dict[str, Any
     ax.invert_yaxis()
     ax.set_xscale("symlog", linthresh=20)
     ax.set_xlabel("Unique Canonical Pattern Count (symlog scale)")
-    ax.set_title("Shared vs Algorithm-Specific Pattern Counts (Comparable Cumulative 1..d Pairs; Timeouts Omitted)", pad=30)
+    ax.set_title("Shared vs Algorithm-Specific Patterns (Comparable Cumulative 1..d Pairs; Timeouts Omitted)", pad=30)
     ax.grid(True, axis="x", linestyle="--", alpha=0.4)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.005), ncol=3, fontsize=8.8, frameon=True)
 
@@ -489,83 +627,12 @@ def plot_jaccard_and_overlap(cmap: Dict[Tuple[str, str, str, int], Dict[str, Any
                 va="center", fontsize=7.8, transform=ax.get_yaxis_transform())
 
     fig.subplots_adjust(left=0.22, right=0.73, top=0.92, bottom=0.06)
-    fig.savefig(out_dir / "05b_shared_vs_specific_patterns.png", dpi=220)
+    fig.savefig(out_dir / "12_shared_vs_specific_patterns.png", dpi=220)
     plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
-# 6. Full Performance Coverage (Median + Min-Max Whiskers for All Completed Runs)
-# ---------------------------------------------------------------------------
-def plot_full_coverage(summary: List[Dict[str, Any]], out_dir: Path) -> None:
-    completed = [r for r in summary if r["status"] == "Completed"]
-    ds_order = {d.dataset_id: idx for idx, d in enumerate(cfg.DATASETS)}
-    group_keys = sorted(
-        {(r["dataset"], r["depth"]) for r in completed},
-        key=lambda k: (ds_order[k[0]], k[1]),
-    )
-    gpos = {k: i for i, k in enumerate(group_keys)}
-    glabels = [f"{cfg.DATASET_MAP[k[0]].label} ({cfg.DATASET_MAP[k[0]].facts_count:,}) d={k[1]}" for k in group_keys]
-
-    fig_h = max(7.8, len(group_keys) * 0.44)
-    fig, (ax_rt, ax_mem) = plt.subplots(1, 2, figsize=(15, fig_h), sharey=True, gridspec_kw={"width_ratios": [1.3, 1.0]})
-
-    offsets = {
-        ("WARMR", "baseline"): -0.18,
-        ("Pattern-miner-mm2", "baseline"): 0.0,
-        ("Pattern-miner-mm2", "aligned"): 0.18,
-    }
-    styles = {
-        ("WARMR", "baseline"): (COLORS["WARMR"], "o", "WARMR (native bias)"),
-        ("Pattern-miner-mm2", "baseline"): (COLORS["PM_base"], "^", "PM Baseline"),
-        ("Pattern-miner-mm2", "aligned"): (COLORS["PM_align"], "s", "PM Aligned"),
-    }
-
-    seen_labels = set()
-    for r in completed:
-        key = (r["algorithm"], r["mode"])
-        col, marker, lbl = styles[key]
-        y = gpos[(r["dataset"], r["depth"])] + offsets[key]
-        w_med = r["wall_median_ms"]
-        ax_rt.errorbar(
-            w_med, y,
-            xerr=[[w_med - r["wall_min_ms"]], [r["wall_max_ms"] - w_med]],
-            fmt=marker, color=col, markersize=4.5, capsize=2.2, linewidth=1.1,
-            label=lbl if lbl not in seen_labels else None,
-        )
-        m_med = r["rss_median_mib"]
-        ax_mem.errorbar(
-            m_med, y,
-            xerr=[[m_med - r["rss_min_mib"]], [r["rss_max_mib"] - m_med]],
-            fmt=marker, color=col, markersize=4.5, capsize=2.2, linewidth=1.1,
-        )
-        seen_labels.add(lbl)
-
-    ax_rt.set_yticks(list(range(len(group_keys))))
-    ax_rt.set_yticklabels(glabels, fontsize=8.3)
-    ax_rt.invert_yaxis()
-    ax_rt.set_xscale("log")
-    ax_rt.set_xlabel("Median Wall-Clock Time (ms, log scale; whiskers = min–max across 8 reps)")
-    ax_rt.set_title("Wall-Clock Runtime Coverage")
-    ax_rt.grid(True, axis="x", linestyle="--", alpha=0.45)
-    ax_rt.legend(loc="upper right", fontsize=8.5)
-
-    ax_mem.set_xscale("log")
-    ax_mem.set_xlabel("Median Peak RSS (MiB, log scale; whiskers = min–max across 8 reps)")
-    ax_mem.set_title("Peak Resident Memory (RSS) Coverage")
-    ax_mem.grid(True, axis="x", linestyle="--", alpha=0.45)
-
-    fig.suptitle(
-        "Performance Coverage Across All 52 Completed 8-Repetition Configurations\n"
-        "(12 timed-out configs and 8 N/A aligned configs are tracked separately in 01_experimental_matrix_status.png)",
-        y=0.99,
-    )
-    fig.tight_layout(rect=(0, 0, 1, 0.945))
-    fig.savefig(out_dir / "06_full_performance_coverage.png", dpi=220)
-    plt.close(fig)
-
-
-# ---------------------------------------------------------------------------
-# 7. Conceptual Architecture & End-to-End Benchmark Pipeline Diagram
+# 13. Conceptual Architecture & End-to-End Benchmark Pipeline Diagram
 # ---------------------------------------------------------------------------
 def plot_architecture_diagram(out_dir: Path) -> None:
     fig, ax = plt.subplots(figsize=(14.5, 10.2))
@@ -584,20 +651,17 @@ def plot_architecture_diagram(out_dir: Path) -> None:
 
     ax.text(7.25, 10.35, "Conceptual Architecture & End-to-End Benchmark Pipeline: WARMR vs Pattern-miner-mm2",
             ha="center", va="center", fontsize=12.5, fontweight="bold")
-    ax.text(7.25, 10.02, "Conceptual diagram aligned with verified code in warmr-experiment/src/, Pattern-miner-mm2/src/freq/, and scripts/",
+    ax.text(7.25, 10.02, "5-Repetition, 180 s Timeout Pipeline across 6 Datasets & Per-Dataset Depth Matrix",
             ha="center", va="center", fontsize=8.6, style="italic", color="#566573")
 
-    # Shared KB
     box(4.75, 8.92, 5.0, 0.84, "Shared Ground Knowledge Base (.metta)",
-        "Identical ground facts loaded into MORK AtomSpace\n(Base Parent, ugly-sodaDrinker, Small, Medium, Large, Very Large)", "#ebf5fb", "#2980b9")
+        "Identical ground facts loaded into MORK AtomSpace\n(Parent [d=1..2], Ugly [d=1..3], Small [d=1..3], Medium/Large [d=1..4], Very Large [d=1..5])", "#ebf5fb", "#2980b9")
 
-    # Column Headers
     ax.text(3.45, 8.38, "WARMR (run-warmr.sh + src/warmr.metta)", ha="center", fontsize=10.0, fontweight="bold", color=COLORS["WARMR"])
     ax.text(11.05, 8.38, "Pattern-miner-mm2 (conjunction-expansion-triplet.metta)", ha="center", fontsize=10.0, fontweight="bold", color=COLORS["PM_base"])
 
-    # Left: WARMR (5 distinct boxes)
     box(0.65, 7.25, 5.6, 0.88, "1. Declarative Language Bias & Key Domain",
-        "positive_example(key) + modeh/modeb (+, -, #), determinations\nOne native reference bias per dataset (no separate aligned bias)", "#e8f8f5", COLORS["WARMR"])
+        "positive_example(key) + modeh/modeb (+, -, #), determinations\nNative reference bias per dataset", "#e8f8f5", COLORS["WARMR"])
     box(0.65, 6.02, 5.6, 0.88, "2. WARMR Candidate Generation (BFS L1..L8)",
         "L1: constants/binary/unary/3-4ary rooted at (var 0)\nL2+: directed chains OR hardcoded (# attribute) combinations", "#e8f8f5", COLORS["WARMR"])
     box(0.65, 4.79, 5.6, 0.88, "3. WARMR Key-Projected Support Calculation",
@@ -605,9 +669,8 @@ def plot_architecture_diagram(out_dir: Path) -> None:
     box(0.65, 3.56, 5.6, 0.88, "4. WARMR Anti-Monotonic Pruning & Output",
         "Marks < min_support as prune_branch; stops expansion\nEmits cumulative (warmr_pattern ...) across all levels 1..MAX_LENGTH", "#d1f2eb", COLORS["WARMR"])
 
-    # Right: Pattern-miner-mm2 (4 distinct boxes)
     box(8.25, 7.25, 5.6, 0.88, "1. Pattern-Miner Seed Configuration",
-        "Baseline: native/relational seeds (e.g., Parent, Friend, WorksWith)\nAligned: all relational + type_constant seeds from WARMR bias", "#fef5e7", COLORS["PM_base"])
+        "Baseline: native/relational seeds (Parent, Friend, WorksWith)\nAligned: all relational + type_constant seeds from WARMR bias", "#fef5e7", COLORS["PM_base"])
     box(8.25, 6.02, 5.6, 0.88, "2. Connected Triplet Expansion + Sort-Before-Alpha",
         "Pairs frequent conjuncts with bases via existing/fresh vars or constants\nGenerates chains, fan-out, in-branch, reverse, parallel; can duplicate chains", "#fef5e7", COLORS["PM_base"])
     box(8.25, 4.79, 5.6, 0.88, "3. Valuation Support Counting (count-fast)",
@@ -615,25 +678,23 @@ def plot_architecture_diagram(out_dir: Path) -> None:
     box(8.25, 3.56, 5.6, 0.88, "4. Threshold Filter & Exact MAX-SIZE Output",
         "Expands frequent candidates (< MAX-SIZE) to next size\nPublishes (expanded-conjunct d ...) ONLY at size == MAX-SIZE", "#fdebd0", COLORS["PM_base"])
 
-    # Arrows inside columns
     arrow(5.5, 8.92, 3.45, 8.58)
     arrow(9.0, 8.92, 11.05, 8.58)
     for ytop, ybot in [(7.25, 6.95), (6.02, 5.72), (4.79, 4.49)]:
         arrow(3.45, ytop, 3.45, ybot)
         arrow(11.05, ytop, 11.05, ybot)
 
-    # Bottom Benchmark Evaluation Pipeline (3 distinct stages)
     box(1.2, 2.25, 12.1, 0.88, "5. Pattern Normalization & Canonicalization (validate_patterns.py)",
-        "Parses S-expressions, strips (const c) wrappers, enumerates atom permutations (k<=7) with left-to-right alpha-renaming,\nand removes isomorphic duplicates (recording raw vs unique counts and duplicates removed).",
+        "Parses S-expressions, strips (const c) wrappers, enumerates atom permutations (k<=7) with left-to-right alpha-renaming,\nand removes isomorphic duplicates (recording raw, unique, exact-depth, and cumulative counts).",
         "#f4f6f7", "#566573")
     box(1.2, 1.05, 5.8, 0.88, "6a. Independent Support Validation",
-        "Tree-DP + MRV backtracking checks WARMR key\nsupport & PM valuation support separately (0 mismatches).",
+        "Tree-DP + MRV backtracking checks WARMR key\nsupport & PM valuation support separately.",
         "#f4f6f7", "#566573")
     box(7.5, 1.05, 5.8, 0.88, "6b. Exact-Depth & Cumulative Comparison",
         "Computes intersection, W-only, PM-only & Jaccard |W∩PM|/|W∪PM|\n(undefined when both sets are empty; Not comparable on timeout).",
         "#f4f6f7", "#566573")
     box(1.2, -0.15, 12.1, 0.88, "7. Aggregation, Plot Generation & Report Synthesis (analyze_and_report.py, generate_docs.py)",
-        "Aggregates 8-repetition median/mean/min/max/range strictly from raw rep_*.json records into summary.csv/json,\ncomparison_summary.csv/json, validation_report.json, 9 verified figures, README.md, and docs/BENCHMARK_REPORT.md.",
+        "Aggregates 5-run mean/median/min/max/range/stddev strictly from completed run_meta.json records into\nsummary/*.csv|json, evaluated_patterns/, 13 PNG charts, README.md, and docs/BENCHMARK_REPORT.md.",
         "#eaecee", "#2c3e50")
 
     arrow(3.45, 3.56, 4.2, 3.18)
@@ -644,24 +705,28 @@ def plot_architecture_diagram(out_dir: Path) -> None:
     arrow(10.4, 1.05, 10.4, 0.78)
 
     fig.tight_layout()
-    fig.savefig(out_dir / "07_architecture_and_discovery_pipeline.png", dpi=220)
+    fig.savefig(out_dir / "13_architecture_and_discovery_pipeline.png", dpi=220)
     plt.close(fig)
 
 
 def main() -> None:
     cfg.PLOTS_DIR.mkdir(parents=True, exist_ok=True)
-    summary, comps = load_data()
+    summary, ds_summary, comps = load_data()
     smap = index_summary(summary)
     cmap = index_comps(comps)
 
-    plot_experimental_matrix(smap, cfg.PLOTS_DIR)
-    plot_vs_dataset_size(smap, cfg.PLOTS_DIR)
-    plot_vs_depth(smap, cfg.PLOTS_DIR)
-    plot_pattern_counts(smap, cmap, cfg.PLOTS_DIR)
+    plot_dataset_coverage_matrix(smap, cfg.PLOTS_DIR)
+    plot_completed_vs_timeout(summary, ds_summary, cfg.PLOTS_DIR)
+    plot_metric_by_dataset_and_depth(smap, "runtime", cfg.PLOTS_DIR)
+    plot_mean_with_range_coverage(summary, "runtime", cfg.PLOTS_DIR)
+    plot_metric_by_dataset_and_depth(smap, "memory", cfg.PLOTS_DIR)
+    plot_mean_with_range_coverage(summary, "memory", cfg.PLOTS_DIR)
+    plot_scalability_vs_size(smap, "runtime", cfg.PLOTS_DIR)
+    plot_scalability_vs_size(smap, "memory", cfg.PLOTS_DIR)
+    plot_pattern_counts(smap, cfg.PLOTS_DIR)
     plot_jaccard_and_overlap(cmap, cfg.PLOTS_DIR)
-    plot_full_coverage(summary, cfg.PLOTS_DIR)
     plot_architecture_diagram(cfg.PLOTS_DIR)
-    print(f"Generated all 9 unified benchmark plots in {cfg.PLOTS_DIR}")
+    print(f"Generated all 13 benchmark figures in {cfg.PLOTS_DIR}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,449 @@
+{
+  "experiment_id": "small__warmr__native__d2_s2",
+  "dataset": "small",
+  "algorithm": "WARMR",
+  "mode": "native",
+  "depth": 2,
+  "min_support": 2,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 13,
+  "unique_checked": 13,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 11,
+      "warmr": [
+        {
+          "reported_support": 11,
+          "relative_support": [
+            11,
+            30
+          ],
+          "raw_body": "((HasSkill (var 0) (const ai)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 11,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0009",
+              "person_0011",
+              "person_0012",
+              "person_0015",
+              "person_0016",
+              "person_0017",
+              "person_0019",
+              "person_0020",
+              "person_0022",
+              "person_0024"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 7,
+      "warmr": [
+        {
+          "reported_support": 7,
+          "relative_support": [
+            7,
+            30
+          ],
+          "raw_body": "((HasSkill (var 0) (const db)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 7,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0005",
+              "person_0011",
+              "person_0014",
+              "person_0016",
+              "person_0018",
+              "person_0026",
+              "person_0028"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 8,
+      "warmr": [
+        {
+          "reported_support": 8,
+          "relative_support": [
+            8,
+            30
+          ],
+          "raw_body": "((HasSkill (var 0) (const logic)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 8,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0002",
+              "person_0003",
+              "person_0005",
+              "person_0012",
+              "person_0019",
+              "person_0021",
+              "person_0022",
+              "person_0028"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 4,
+      "warmr": [
+        {
+          "reported_support": 4,
+          "relative_support": [
+            4,
+            30
+          ],
+          "raw_body": "((HasSkill (var 0) (const math)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 4,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0010",
+              "person_0023",
+              "person_0024",
+              "person_0029"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 12,
+      "warmr": [
+        {
+          "reported_support": 12,
+          "relative_support": [
+            12,
+            30
+          ],
+          "raw_body": "((HasSkill (var 0) (const mining)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 12,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0000",
+              "person_0002",
+              "person_0004",
+              "person_0007",
+              "person_0009",
+              "person_0010",
+              "person_0011",
+              "person_0013",
+              "person_0016",
+              "person_0017"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 7,
+      "warmr": [
+        {
+          "reported_support": 7,
+          "relative_support": [
+            7,
+            30
+          ],
+          "raw_body": "((HasSkill (var 0) (const prolog)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 7,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0006",
+              "person_0015",
+              "person_0017",
+              "person_0018",
+              "person_0019",
+              "person_0023",
+              "person_0027"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 4,
+      "warmr": [
+        {
+          "reported_support": 4,
+          "relative_support": [
+            4,
+            30
+          ],
+          "raw_body": "((HasSkill (var 0) (const python)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 4,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0004",
+              "person_0010",
+              "person_0012",
+              "person_0029"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 11,
+      "warmr": [
+        {
+          "reported_support": 11,
+          "relative_support": [
+            11,
+            30
+          ],
+          "raw_body": "((HasSkill (var 0) (const rust)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 11,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0001",
+              "person_0002",
+              "person_0004",
+              "person_0005",
+              "person_0007",
+              "person_0008",
+              "person_0015",
+              "person_0023",
+              "person_0025",
+              "person_0026"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_00))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 11,
+      "warmr": [
+        {
+          "reported_support": 11,
+          "relative_support": [
+            11,
+            30
+          ],
+          "raw_body": "((LivesIn (var 0) (const city_00)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 11,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0001",
+              "person_0003",
+              "person_0004",
+              "person_0008",
+              "person_0013",
+              "person_0014",
+              "person_0018",
+              "person_0020",
+              "person_0024",
+              "person_0026"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_01))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 8,
+      "warmr": [
+        {
+          "reported_support": 8,
+          "relative_support": [
+            8,
+            30
+          ],
+          "raw_body": "((LivesIn (var 0) (const city_01)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 8,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0009",
+              "person_0010",
+              "person_0011",
+              "person_0015",
+              "person_0016",
+              "person_0021",
+              "person_0023",
+              "person_0025"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_02))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 11,
+      "warmr": [
+        {
+          "reported_support": 11,
+          "relative_support": [
+            11,
+            30
+          ],
+          "raw_body": "((LivesIn (var 0) (const city_02)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 11,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0000",
+              "person_0002",
+              "person_0005",
+              "person_0006",
+              "person_0007",
+              "person_0012",
+              "person_0017",
+              "person_0019",
+              "person_0022",
+              "person_0028"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_00))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 3,
+      "warmr": [
+        {
+          "reported_support": 3,
+          "relative_support": [
+            3,
+            30
+          ],
+          "raw_body": "((MemberOf (var 0) (const org_00)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 3,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0000",
+              "person_0001",
+              "person_0003"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_02))",
+      "in_warmr": true,
+      "in_pm": false,
+      "expected_valuations": 3,
+      "warmr": [
+        {
+          "reported_support": 3,
+          "relative_support": [
+            3,
+            30
+          ],
+          "raw_body": "((MemberOf (var 0) (const org_02)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_warmr": {
+            "expected_warmr_key_support": 3,
+            "total_keys": 30,
+            "matched_keys_sample": [
+              "person_0002",
+              "person_0004",
+              "person_0005"
+            ]
+          },
+          "matches_expected_warmr": true
+        }
+      ],
+      "pm": []
+    }
+  ]
+}

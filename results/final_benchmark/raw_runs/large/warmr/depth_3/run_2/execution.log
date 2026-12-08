@@ -1,0 +1,10 @@
+run_id: large__warmr__native__d3_s5__run_2
+timestamp_utc: 2026-12-08T09:52:36.520397+00:00
+cmd: /home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large_bias.metta --min-support 5 --max-length 3 --dataset-id large__warmr__native__d3_s5
+timeout_seconds: 180
+status: Completed
+status_reason: None
+returncode: 0
+wall_time_ms: 5522.736
+cpu_time_s: 5.52
+max_rss_kb: 8232

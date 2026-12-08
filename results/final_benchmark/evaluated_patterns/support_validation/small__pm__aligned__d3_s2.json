@@ -1,0 +1,323 @@
+{
+  "experiment_id": "small__pm__aligned__d3_s2",
+  "dataset": "small",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "aligned",
+  "depth": 3,
+  "min_support": 2,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 18,
+  "unique_checked": 18,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (HasSkill (var 0) db) (HasSkill (var 0) mining))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((HasSkill (var 0) ai) (HasSkill (var 0) db) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (HasSkill (var 0) db) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((LivesIn (var 0) city_01) (HasSkill (var 0) ai) (HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (HasSkill (var 0) logic) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 3,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 3,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) ai) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 3,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (HasSkill (var 0) mining) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 3,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 3,
+          "raw_body": "((LivesIn (var 0) city_01) (HasSkill (var 0) ai) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 3,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (HasSkill (var 0) prolog) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) ai) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai) (HasSkill (var 0) rust) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((LivesIn (var 0) city_01) (HasSkill (var 0) ai) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (HasSkill (var 0) logic) (HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((HasSkill (var 0) db) (HasSkill (var 0) rust) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (HasSkill (var 0) logic) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) db) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (HasSkill (var 0) mining) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((LivesIn (var 0) city_01) (HasSkill (var 0) db) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db) (HasSkill (var 0) rust) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) db) (HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (HasSkill (var 0) rust) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 3,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 3,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) rust) (HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 3,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (HasSkill (var 0) rust) (MemberOf (var 0) org_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((HasSkill (var 0) rust) (HasSkill (var 0) logic) (MemberOf (var 0) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic) (LivesIn (var 0) city_02) (MemberOf (var 0) org_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) logic) (MemberOf (var 0) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math) (HasSkill (var 0) mining) (HasSkill (var 0) python))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((HasSkill (var 0) math) (HasSkill (var 0) mining) (HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (HasSkill (var 0) rust) (LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) rust) (HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining) (HasSkill (var 0) rust) (MemberOf (var 0) org_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((HasSkill (var 0) rust) (HasSkill (var 0) mining) (MemberOf (var 0) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog) (HasSkill (var 0) rust) (LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((LivesIn (var 0) city_01) (HasSkill (var 0) rust) (HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust) (LivesIn (var 0) city_02) (MemberOf (var 0) org_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 2,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 2,
+          "raw_body": "((LivesIn (var 0) city_02) (HasSkill (var 0) rust) (MemberOf (var 0) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 2,
+          "matches_expected_valuations": true
+        }
+      ]
+    }
+  ]
+}

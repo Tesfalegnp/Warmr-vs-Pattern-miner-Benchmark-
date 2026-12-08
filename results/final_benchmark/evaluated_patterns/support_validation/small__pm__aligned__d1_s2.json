@@ -1,0 +1,238 @@
+{
+  "experiment_id": "small__pm__aligned__d1_s2",
+  "dataset": "small",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "aligned",
+  "depth": 1,
+  "min_support": 2,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 13,
+  "unique_checked": 13,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((HasSkill (var 0) ai))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((HasSkill (var 0) ai))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) db))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((HasSkill (var 0) db))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) logic))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((HasSkill (var 0) logic))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) math))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 4,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 4,
+          "raw_body": "((HasSkill (var 0) math))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 4,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) mining))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 12,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 12,
+          "raw_body": "((HasSkill (var 0) mining))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 12,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) prolog))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 7,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 7,
+          "raw_body": "((HasSkill (var 0) prolog))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 7,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) python))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 4,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 4,
+          "raw_body": "((HasSkill (var 0) python))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 4,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((HasSkill (var 0) rust))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((HasSkill (var 0) rust))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((LivesIn (var 0) city_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_01))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 8,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 8,
+          "raw_body": "((LivesIn (var 0) city_01))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 8,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((LivesIn (var 0) city_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 11,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 11,
+          "raw_body": "((LivesIn (var 0) city_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 11,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_00))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 3,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 3,
+          "raw_body": "((MemberOf (var 0) org_00))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 3,
+          "matches_expected_valuations": true
+        }
+      ]
+    },
+    {
+      "canonical_pattern": "((MemberOf (var 0) org_02))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 3,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 3,
+          "raw_body": "((MemberOf (var 0) org_02))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 3,
+          "matches_expected_valuations": true
+        }
+      ]
+    }
+  ]
+}

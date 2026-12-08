@@ -1,0 +1,2 @@
+loaded 1091 expressions
+loaded "/home/hope/Projects/warmr-pattern-miner-benchmark/results/final_benchmark/runners/medium__pm__aligned__d4_s5.metta" ; running and outputing to Some("stdout")

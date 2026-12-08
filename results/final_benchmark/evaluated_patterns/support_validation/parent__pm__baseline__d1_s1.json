@@ -1,0 +1,34 @@
+{
+  "experiment_id": "parent__pm__baseline__d1_s1",
+  "dataset": "parent",
+  "algorithm": "Pattern-miner-mm2",
+  "mode": "baseline",
+  "depth": 1,
+  "min_support": 1,
+  "completed_reps": 5,
+  "deterministic_across_reps": true,
+  "patterns_checked": 1,
+  "unique_checked": 1,
+  "invalid_pattern_count": 0,
+  "support_validation_failures": 0,
+  "valid_all": true,
+  "support_validations": [
+    {
+      "canonical_pattern": "((parent (var 0) (var 1)))",
+      "in_warmr": false,
+      "in_pm": true,
+      "expected_valuations": 5,
+      "warmr": [],
+      "pm": [
+        {
+          "reported_support": 5,
+          "raw_body": "((parent (var 0) (var 1)))",
+          "meets_min_support": true,
+          "size_valid": true,
+          "expected_valuations": 5,
+          "matches_expected_valuations": true
+        }
+      ]
+    }
+  ]
+}

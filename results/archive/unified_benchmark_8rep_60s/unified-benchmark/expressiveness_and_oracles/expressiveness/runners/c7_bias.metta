@@ -1,0 +1,6 @@
+(modeh positive_example ((+ person)))
+(mode_slot positive_example 1 (+ person))
+(modeb Relation ((+ person) (- person)))
+(mode_slot Relation 1 (+ person))
+(mode_slot Relation 2 (- person))
+(determination positive_example Relation)

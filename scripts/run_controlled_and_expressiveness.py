@@ -9,7 +9,7 @@ Executes:
 2. Systematic expressiveness tests across all 8 relational/structural categories
    for BOTH WARMR and Pattern Miner MM2 (standalone vs integrated modes).
 
-Saves outputs under results/unified-benchmark/expressiveness_and_oracles/.
+Saves outputs under results/final_benchmark/expressiveness_and_oracles/.
 """
 
 from __future__ import annotations
@@ -182,7 +182,7 @@ def run_controlled_experiments() -> Dict[str, Any]:
 
     # 3. ugly-sodaDrinker 59-fact PM repo copy vs 60-fact benchmark dataset + integrated mode
     ugly_59_path = cfg.PM_DIR / "data/ugly-sodaDrinker.metta"
-    ds_ugly = cfg.DATASET_MAP["ugly_sodaDrinker"]
+    ds_ugly = cfg.DATASET_MAP["ugly_soda_drinker"]
     ugly_59_res = {}
     for d, ms in [(1, 2), (2, 2), (3, 2), (4, 2)]:
         r59 = run_pm_standalone_once(runners / f"pm_ugly59_d{d}.metta", ugly_59_path, cfg.UGLY_SEEDS, ms, d)
@@ -203,7 +203,7 @@ def run_controlled_experiments() -> Dict[str, Any]:
     }
 
     # 4. Parent tuple keys check + SWI-Prolog oracle
-    ds_parent = cfg.DATASET_MAP["base_parent"]
+    ds_parent = cfg.DATASET_MAP["parent"]
     parent_tuple_keys = cfg.BENCH_DIR / "datasets/base-parent/parent_keys_tuples.metta"
     w_tuple_test = run_warmr_once(ds_parent.facts_path, parent_tuple_keys, ds_parent.bias_path, 1, 2, "ctrl_parent_tuple_keys")
     (ctrl_dir / "parent_tuple_keys_warmr.stdout").write_text(w_tuple_test["run"]["stdout"], encoding="utf-8")
@@ -241,8 +241,8 @@ def run_expressiveness_tests() -> List[Dict[str, Any]]:
         p.write_text(content, encoding="utf-8")
         return p
 
-    ds_parent = cfg.DATASET_MAP["base_parent"]
-    ds_ugly = cfg.DATASET_MAP["ugly_sodaDrinker"]
+    ds_parent = cfg.DATASET_MAP["parent"]
+    ds_ugly = cfg.DATASET_MAP["ugly_soda_drinker"]
 
     # Case 1 & 2a: Relational chain + Variable fan-out
     w1 = run_warmr_once(ds_parent.facts_path, ds_parent.keys_path, ds_parent.bias_path, 1, 2, "exp_chain")

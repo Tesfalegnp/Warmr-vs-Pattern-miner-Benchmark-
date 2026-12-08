@@ -1,0 +1,30 @@
+[
+  {
+    "raw_line": "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 0) (var 2))) 7)",
+    "canonical_str": "((parent (var 0) (var 1)) (parent (var 0) (var 2)))",
+    "size": 2,
+    "reported_support": 7,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 1) (var 2))) 3)",
+    "canonical_str": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+    "size": 2,
+    "reported_support": 3,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 2) (var 0))) 3)",
+    "canonical_str": "((parent (var 0) (var 1)) (parent (var 1) (var 2)))",
+    "size": 2,
+    "reported_support": 3,
+    "relative_support": null
+  },
+  {
+    "raw_line": "(expanded-conjunct 2 ((parent (var 0) (var 1)) (parent (var 2) (var 1))) 5)",
+    "canonical_str": "((parent (var 0) (var 1)) (parent (var 2) (var 1)))",
+    "size": 2,
+    "reported_support": 5,
+    "relative_support": null
+  }
+]

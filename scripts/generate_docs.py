@@ -505,9 +505,12 @@ def build_readme() -> str:
     a = lines.append
     a("# WARMR vs Pattern-miner-mm2 Benchmark")
     a("")
+    a("![WARMR vs Pattern-miner-mm2 benchmark cover](docs/assets/cover_page.gif)")
+    a("")
     a(f"A reproducible benchmark of **WARMR** and **Pattern-miner-mm2** (standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine. It covers **6 datasets** (`5` to `10,000` facts), with **{reps_planned} independent repetitions** per configuration. The final rerun used an **{timeout_policy} timeout policy**; a small number of incomplete records came from earlier timeout-limited runs.")
     a("")
     a("> **Full Technical Report:** [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md)  ")
+    a("> **WARMR-to-PM Adoption Roadmap:** [`docs/ADOPT_WARMR_IDEAS_IN_PATTERN_MINER.md`](docs/ADOPT_WARMR_IDEAS_IN_PATTERN_MINER.md)<br>")
     a("> **Copy-Paste Reproduction Commands:** [`DEMO_RUN_COMMANDS.md`](DEMO_RUN_COMMANDS.md)")
     a("")
     a("## Main Findings")

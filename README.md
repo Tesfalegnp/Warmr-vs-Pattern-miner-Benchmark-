@@ -1,8 +1,11 @@
 # WARMR vs Pattern-miner-mm2 Benchmark
 
+![WARMR vs Pattern-miner-mm2 benchmark cover](docs/assets/cover_page.gif)
+
 A reproducible benchmark of **WARMR** and **Pattern-miner-mm2** (standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine. It covers **6 datasets** (`5` to `10,000` facts), with **5 independent repetitions** per configuration. The final rerun used an **unlimited timeout policy**; a small number of incomplete records came from earlier timeout-limited runs.
 
 > **Full Technical Report:** [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md)  
+> **WARMR-to-PM Adoption Roadmap:** [`docs/ADOPT_WARMR_IDEAS_IN_PATTERN_MINER.md`](docs/ADOPT_WARMR_IDEAS_IN_PATTERN_MINER.md)<br>
 > **Copy-Paste Reproduction Commands:** [`DEMO_RUN_COMMANDS.md`](DEMO_RUN_COMMANDS.md)
 
 ## Main Findings

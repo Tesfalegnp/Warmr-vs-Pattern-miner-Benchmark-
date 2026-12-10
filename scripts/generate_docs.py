@@ -151,26 +151,39 @@ def build_report() -> str:
     a(f"**Generated from verified run records:** `{env['timestamp_utc']}`  ")
     a(f"**Host:** `{env['uname']}` | CPU: `{env['cpu_model']}` | RAM: `{env['ram_total']}`  ")
     a(f"**MORK binary:** `{env['mork_resolved']}` (SHA-256 `{env['mork_sha256'][:12]}...`)  ")
-    a(f"**Source commits:** `warmr-experiment` `{env['repos']['warmr_experiment']['commit_short']}`, `Pattern-miner-mm2` `{env['repos']['pattern_miner_mm2']['commit_short']}`, `MORK` `{env['repos']['mork']['commit_short']}`  ")
-    a(f"**Execution Policy:** `{reps_planned}` independent repetitions per configuration; timeout policy: `{timeout_policy}` (no arbitrary short timeout terminating deep experiments).  ")
+    a(f"**Execution Policy:** `{reps_planned}` independent repetitions per configuration; the final rerun used `{timeout_policy}` timeout policy. Earlier timeout-limited records are identified as such below.")
     a(f"**Matrix Totals (`{total_configs}` planned configurations, `{total_planned_runs}` planned runs):** `{completed_configs}` Completed (`5/5`), `{partial_configs}` Partial (`1–4/5`), `{oom_configs}` Out of memory, `{other_unfinished}` Other unfinished/failed; **`{total_completed_runs}/{total_executed_runs}`** executed runs completed.")
     a("")
 
     # 1. Executive Summary
     a("## 1. Executive Summary")
     a("")
-    a(f"This technical report compares **WARMR** (`warmr-experiment` `{env['repos']['warmr_experiment']['commit_short']}`) and **Pattern-miner-mm2** (`Pattern-miner-mm2` `{env['repos']['pattern_miner_mm2']['commit_short']}`, standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine across **6 datasets** (`5` to `10,000` facts) and per-dataset required maximum depths (`1–2` through `1–5`), using an **unlimited-timeout execution policy** so deep configurations run until completion or a genuine host resource boundary.")
+    a("This technical report compares **WARMR** and **Pattern-miner-mm2** (standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine across **6 datasets** (`5` to `10,000` facts) and per-dataset maximum depths (`1–2` through `1–5`). The final rerun used an unlimited timeout; some incomplete records were carried forward from earlier timeout-limited runs, as detailed below.")
     a("")
     a(f"- **Coverage & Validation:** `{completed_configs}/{total_configs}` configurations completed all `5/5` runs (`{total_completed_runs}` completed runs). All `{val['total_patterns_checked']}` emitted pattern instances across completed/partial configurations passed independent support validation (`{val['total_support_failures']}` mismatches, `{val['total_invalid_patterns']}` invalid patterns) under each miner's own semantics.")
     a(f"- **WARMR Scalability:** WARMR completed `{len(w_done)}/{sum(1 for r in summary if r['algorithm']=='WARMR')}` planned configurations with flat peak RSS (`{w_rss_min:.2f}–{w_rss_max:.2f} MiB` mean).")
-    a(f"- **Pattern-miner-mm2 Scalability:** Pattern-miner-mm2 completed `{len(pm_done)}/{sum(1 for r in summary if r['algorithm']=='Pattern-miner-mm2')}` configurations with mean peak RSS from `{pm_rss_min:.2f}` to `{pm_rss_max:.2f} MiB`, faster than WARMR at depth 1 across all 6 datasets while taking minutes-to-hours on relational depths 3–4 (and remaining uncompleted across the 6 heaviest depth 4–5 configs after cancellation at `large__pm__baseline__d4_s5` after `7,981.4 s`).")
+    a(f"- **Pattern-miner-mm2 Scalability:** Pattern-miner-mm2 completed `{len(pm_done)}/{sum(1 for r in summary if r['algorithm']=='Pattern-miner-mm2')}` configurations with mean peak RSS from `{pm_rss_min:.2f}` to `{pm_rss_max:.2f} MiB`. It was faster than WARMR at depth 1 on all 6 datasets, while deeper relational runs took minutes to hours. One Large depth-4 baseline run was manually stopped after `7,981.4 s`; five other depth-4/5 configurations retain earlier timeout-limited results and were not rerun.")
     a("- **Discovery Overlap:** Aligned depth-1 runs (`Small`–`Very Large`) and all `Ugly-sodaDrinker` depths (`1–3`) produced exact canonical pattern agreement (`J = 1.000`), whereas deeper relational comparisons (`d >= 2`) diverge due to WARMR's directed-chain and hardcoded `(# attribute)` bias rules vs. Pattern-miner-mm2's connected binary-triplet expansion.")
     a("")
 
+    a("### How to Read the Comparison")
+    a("")
+    a("The benchmark compares two different pattern-search designs, not interchangeable implementations of one identical search space. Dataset, minimum support, and requested depth are held to the recorded matrix; the miners still differ in what they generate and how they count support. Read runtime and memory alongside the pattern-overlap results, not as a standalone winner score.")
+    a("")
+    a("- **Depth** is the number of literals (facts/conditions) in a pattern. WARMR reports all frequent sizes up to the requested maximum; Pattern-miner-mm2 reports patterns at that exact size. Cumulative comparisons combine Pattern-miner-mm2's separate exact-size runs.")
+    a("- **Support** is how often a pattern is considered frequent. WARMR counts distinct example keys; Pattern-miner-mm2 counts complete variable assignments. These values are not directly interchangeable.")
+    a("- **Baseline vs. aligned** describes Pattern-miner-mm2's starting predicates. Baseline uses its minimal relational seeds; aligned adds the constants represented in WARMR's declared bias. This isolates some search-space differences, but does not make the algorithms identical.")
+    a("- **Jaccard** measures overlap between canonical pattern sets: `shared / (all unique patterns in either set)`. `1.000` means the sets match; `0.000` means no patterns are shared. An undefined value means both compared sets are empty.")
+    a("")
+
     # 2. Algorithms and Discovery Process
-    a("## 2. Algorithms and Discovery Process")
+    a("## 2. How the Algorithms Search")
     a("")
     a("![Conceptual Architecture & End-to-End Pipeline](../results/final_benchmark/plots/13_architecture_and_discovery_pipeline.png)")
+    a("")
+    a("In everyday terms, **WARMR grows patterns one step at a time along directed relation chains**, using its declared language bias to decide which conditions may be added. **Pattern-miner-mm2 grows connected groups of relations by joining triplets through existing variables or introducing new variables/constants.** Its broader set of possible joins can produce many more candidates, especially as depth increases.")
+    a("")
+    a("Both prune candidates that fail their own minimum-support test. Because their candidate-generation rules and support definitions differ, a runtime difference does not by itself show that one algorithm is faster at solving an identical task. The aligned mode helps compare a more similar starting vocabulary; it does not remove the deeper search-rule differences.")
     a("")
     a("### WARMR (`warmr-experiment/src/`)")
     a("1. **Declarative Language Bias (`language-bias.metta`):** Compiles `modeh` (`positive_example (+ person)`), `modeb` slot modes (`+` input, `-` output, `#` constant), `determination`, and `type_constant` declarations.")
@@ -253,9 +266,9 @@ def build_report() -> str:
     a("")
 
     # 9. Long-Running Execution Policy
-    a("## 9. Long-Running Execution Policy")
+    a("## 9. Execution Policy and Incomplete Runs")
     a("")
-    a(f"The benchmark uses an **{timeout_policy}** execution policy for difficult configurations so deep experiments are not artificially cut off by a 60 s or 180 s timer. Live process-group RSS (`VmRSS` summed across `/proc` children) and host `MemAvailable`/`SwapFree` are polled every `5 s`, writing heartbeats to `execution_logs/` and `checkpoints/`. If an algorithm hits a genuine host memory/swap exhaustion boundary (`Out of memory`) or crashes (`Failed`), all partial outputs are preserved in `partial_runs/` and excluded from completed statistics.")
+    a(f"The final rerun used an **{timeout_policy}** timeout policy. Process-group RSS (`VmRSS` summed across `/proc` children) and host `MemAvailable`/`SwapFree` were polled every `5 s`, with heartbeats written to `execution_logs/` and `checkpoints/`. The incomplete configurations below include both one manually interrupted long run and configurations carried forward from earlier 180-second timeout-limited runs; their elapsed times are not evidence that an unlimited run finished or reached a resource limit. Incomplete runs are excluded from completed-run averages, and their partial outputs are retained.")
     a("")
 
     # 10. Runtime Results
@@ -423,7 +436,7 @@ def build_report() -> str:
     # 19. Conclusions
     a("## 19. Conclusions")
     a("")
-    a(f"Conclusions apply strictly to the tested hardware (`{env['cpu_model']}`, `{env['ram_total']}` RAM), MORK build (`{env['mork_sha256'][:12]}`), commits (`warmr-experiment` `{env['repos']['warmr_experiment']['commit_short']}`, `Pattern-miner-mm2` `{env['repos']['pattern_miner_mm2']['commit_short']}`), 6 benchmark datasets, per-dataset depth matrix, and `{timeout_policy}` execution policy.")
+    a(f"Conclusions apply to the tested hardware (`{env['cpu_model']}`, `{env['ram_total']}` RAM), MORK binary fingerprint (`{env['mork_sha256'][:12]}`), these 6 datasets and depth settings, and the recorded execution policy. Different hardware, software revisions, or search settings may produce different results.")
     a("")
 
     # 20. Reproducibility Instructions
@@ -458,12 +471,16 @@ def build_report() -> str:
     else:
         a(f"Total non-completed configurations: **`{len(unfinished)}`** (all excluded from completed-run means/medians):")
         a("")
-        a("| Experiment ID | Dataset | Algorithm / Mode | Depth | Status | Completed / Executed / Planned | Elapsed at Stop | Peak RSS | Reason |")
-        a("|---|---|---|---:|---|---|---:|---:|---|")
+        a("| Dataset | Algorithm / Mode | Depth | Status | Completed / Executed / Planned | Elapsed at Stop | Peak RSS | Recorded outcome |")
+        a("|---|---|---:|---|---|---:|---:|---|")
         for u in unfinished:
             el_s = fmt_ms(u.get("non_completed_max_wall_ms"))
             rss_s = fmt_mib(u.get("non_completed_max_rss_mib"))
-            a(f"| `{u['experiment_id']}` | {u['dataset']} | {u['algorithm']} ({u['mode']}) | {u['depth']} | {u['status']} | {u['completed_reps']} / {u['executed_reps']} / {u['planned_reps']} | {el_s} | {rss_s} | {u['status_reason']} |")
+            if u["status"] == "Interrupted":
+                outcome = "One run was manually stopped; it did not complete."
+            else:
+                outcome = "Prior 180-second timeout; unlimited rerun was not performed."
+            a(f"| {u['dataset']} | {u['algorithm']} ({u['mode']}) | {u['depth']} | {u['status']} | {u['completed_reps']} / {u['executed_reps']} / {u['planned_reps']} | {el_s} | {rss_s} | {outcome} |")
     a("")
 
     return "\n".join(lines)
@@ -488,13 +505,21 @@ def build_readme() -> str:
     a = lines.append
     a("# WARMR vs Pattern-miner-mm2 Benchmark")
     a("")
-    a(f"A reproducible empirical benchmark comparing **WARMR** (`warmr-experiment` `{env['repos']['warmr_experiment']['commit_short']}`) and **Pattern-miner-mm2** (`Pattern-miner-mm2` `{env['repos']['pattern_miner_mm2']['commit_short']}`, standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine across **6 datasets** (`5` to `10,000` facts), **5 independent repetitions** per configuration, and an **{timeout_policy} execution policy** (no arbitrary short timeout terminating deep experiments).")
+    a(f"A reproducible benchmark of **WARMR** and **Pattern-miner-mm2** (standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine. It covers **6 datasets** (`5` to `10,000` facts), with **{reps_planned} independent repetitions** per configuration. The final rerun used an **{timeout_policy} timeout policy**; a small number of incomplete records came from earlier timeout-limited runs.")
     a("")
     a("> **Full Technical Report:** [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md)  ")
-    a("> **Phase 1 Repository Audit:** [`docs/AUDIT_EXISTING_BENCHMARK.md`](docs/AUDIT_EXISTING_BENCHMARK.md)  ")
     a("> **Copy-Paste Reproduction Commands:** [`DEMO_RUN_COMMANDS.md`](DEMO_RUN_COMMANDS.md)")
     a("")
-    a("## Benchmark Matrix & Methodology")
+    a("## Main Findings")
+    a("")
+    a("- **Depth 1:** Pattern-miner-mm2 had lower mean runtime than WARMR on all six datasets in the recorded runs. These are measurements of the tested configurations, not a universal ranking.")
+    a("- **Deeper patterns:** The miners search different pattern shapes. WARMR primarily extends directed chains; Pattern-miner-mm2 explores more connected joins, which can create many more candidates and sharply increase runtime and memory at greater depth.")
+    a("- **Pattern agreement:** Agreement depends on dataset, depth, and seed mode. Aligned runs match at depth 1 on Small through Very Large, and the Ugly-sodaDrinker baseline matches at all tested depths. Deeper relational results often differ.")
+    a("- **Interpret results together:** Runtime, memory, and pattern overlap answer different questions. Support definitions also differ, so their support counts are not directly comparable.")
+    a("")
+    a("See the [technical report](docs/BENCHMARK_REPORT.md) for the full result tables, definitions, figures, validation, and limitations.")
+    a("")
+    a("## Datasets and Coverage")
     a("")
     a("| Dataset | Facts | Keys | Min Support | Required Maximum Depths | Pattern-Miner Modes |")
     a("|---|---:|---:|---:|---|---|")
@@ -506,7 +531,9 @@ def build_readme() -> str:
     a(f"- **Independent Validation:** `{val['total_patterns_checked']}` emitted pattern instances verified across all completed configurations (`{val['total_support_failures']}` support mismatches, `{val['total_invalid_patterns']}` invalid patterns under each miner's own support semantics).")
     a("- **Support & Depth Semantics:** WARMR counts distinct `positive_example` keys and emits cumulative levels `1..d`; Pattern-miner-mm2 (`count-fast`) counts complete homomorphic valuations and emits exact-depth (`size == d`) patterns.")
     a("")
-    a("## Visual Overview")
+    a("## Figures")
+    a("")
+    a("Coverage and completion show which planned configurations finished; runtime and memory plots show cost by dataset and depth; the pattern and Jaccard plots show output volume and overlap.")
     a("")
     a("![Dataset Coverage Matrix](results/final_benchmark/plots/01_dataset_coverage_matrix.png)")
     a("")
@@ -522,55 +549,24 @@ def build_readme() -> str:
     a("")
     a("![Shared vs Specific Patterns](results/final_benchmark/plots/12_shared_vs_specific_patterns.png)")
     a("")
-    a("## Summary Results (5 Repetitions, Unlimited Timeout Policy)")
+    a("## Detailed Results")
     a("")
-    a("| Dataset | Depth | PM Mode | WARMR Mean Runtime (Range; Med; Reps) | PM Mean Runtime (Range; Med; Reps) | WARMR RSS | PM RSS | Exact Uniq (W / PM / Shared) | Exact J | Cumul. J |")
-    a("|---|---:|---|---:|---:|---:|---:|---:|---:|---:|")
-    for ds in cfg.DATASETS:
-        modes = ["baseline", "aligned"] if ds.has_distinct_aligned_mode else ["baseline"]
-        for mode in modes:
-            for d in ds.depths:
-                rw = smap[(ds.dataset_id, "WARMR", "native", d)]
-                rpm = smap[(ds.dataset_id, "Pattern-miner-mm2", mode, d)]
-                cex = cmap[("exact_depth", ds.dataset_id, mode, d)]
-                ccum = cmap[("cumulative", ds.dataset_id, mode, d)]
-                w_col = (
-                    f"{fmt_ms(rw['wall_mean_ms'])} ({fmt_range_ms(rw['wall_min_ms'], rw['wall_max_ms'])}; med {fmt_ms(rw['wall_median_ms'])}; {rw['completed_reps']}/5)"
-                    if rw["completed_reps"] > 0 else fmt_unfinished(rw)
-                )
-                pm_col = (
-                    f"{fmt_ms(rpm['wall_mean_ms'])} ({fmt_range_ms(rpm['wall_min_ms'], rpm['wall_max_ms'])}; med {fmt_ms(rpm['wall_median_ms'])}; {rpm['completed_reps']}/5)"
-                    if rpm["completed_reps"] > 0 else fmt_unfinished(rpm)
-                )
-                w_mem = fmt_mib(rw["rss_mean_mib"]) if rw["completed_reps"] > 0 else fmt_unfinished(rw)
-                pm_mem = fmt_mib(rpm["rss_mean_mib"]) if rpm["completed_reps"] > 0 else (fmt_mib(rpm["non_completed_max_rss_mib"]) if rpm.get("non_completed_max_rss_mib") is not None else "—")
-                if cex["classification"] == "NOT COMPARABLE":
-                    ex_col, ex_j = "Not comparable", "—"
-                else:
-                    ex_col = f"{cex['warmr_unique']} / {cex['pm_unique']} / {cex['shared']}"
-                    ex_j = fmt_j(cex["jaccard"])
-                cu_j = "—" if ccum["classification"] == "NOT COMPARABLE" else fmt_j(ccum["jaccard"])
-                a(f"| **{ds.label}** | {d} | {mode} | {w_col} | {pm_col} | {w_mem} | {pm_mem} | {ex_col} | {ex_j} | {cu_j} |")
+    a("The README stays focused on the main conclusions. Full per-configuration runtime, memory, pattern counts, and similarity values are in the [technical report](docs/BENCHMARK_REPORT.md) and machine-readable summaries under `results/final_benchmark/summary/`.")
     a("")
     unfinished = [r for r in summary if r["status"] != "Completed"]
     if unfinished:
         a("## Remaining Unfinished / Cancelled Configurations")
         a("")
-        a("The 6 deepest Pattern-miner-mm2 configurations (`0/5` completed) are excluded from completed-run averages:")
+        a("Six Pattern-miner-mm2 configurations did not complete all five repetitions. They are excluded from completed-run averages:")
         a("")
-        a("| Experiment ID | Dataset | Mode | Depth | Status | Observed Elapsed / Peak RSS | Notes |")
-        a("|---|---|---|---:|---|---|---|")
+        a("| Dataset | Mode | Depth | Status | Observed elapsed / peak RSS |")
+        a("|---|---|---:|---|---|")
         for u in unfinished:
             el_s = fmt_ms(u.get("non_completed_max_wall_ms"))
             rss_s = fmt_mib(u.get("non_completed_max_rss_mib"))
-            a(f"| `{u['experiment_id']}` | {u['dataset_label']} | {u['mode']} | {u['depth']} | {u['status']} | {el_s} / {rss_s} | {u['status_reason']} |")
+            a(f"| {u['dataset_label']} | {u['mode']} | {u['depth']} | {u['status']} | {el_s} / {rss_s} |")
         a("")
-    a("## Main Discovery Differences")
-    a("")
-    a("- **Aligned Depth-1 & Attribute Parity:** Aligned depth-1 runs (`Small`–`Very Large`) and all `Ugly-sodaDrinker` depths (`1–3`) yield identical canonical pattern sets (`J = 1.000`).")
-    a("- **Relational Depth Divergence (`d >= 2`):** Tested WARMR expands binary relations via directed chains only and hardcodes `(# attribute)` for constant branching, whereas Pattern-miner-mm2 expands connected binary-triplet structures (fan-out, in-branch, reverse, parallel, and constant-relational conjunctions) with occasional isomorphic duplicates from pre-alpha sorting.")
-    a("")
-    a("## Raw Records & Directory Structure")
+    a("## Reproduction and Data")
     a("")
     a("- **Raw Per-Run Records:** [`results/final_benchmark/raw_runs/`](results/final_benchmark/raw_runs/)")
     a("- **Execution Logs, Checkpoints & Partial Runs:** `results/final_benchmark/execution_logs/`, `checkpoints/`, `partial_runs/`")
@@ -578,8 +574,6 @@ def build_readme() -> str:
     a("- **Pattern Validation & Comparisons:** [`results/final_benchmark/evaluated_patterns/`](results/final_benchmark/evaluated_patterns/)")
     a("- **All 13 Charts & Failure Reports:** [`results/final_benchmark/plots/`](results/final_benchmark/plots/), [`results/final_benchmark/reports/`](results/final_benchmark/reports/)")
     a("- **Archived Historical Runs:** [`results/archive/`](results/archive/)")
-    a("")
-    a("## Reproduction")
     a("")
     a("```bash")
     a("python3 scripts/run_benchmark_suite.py --reps 5 --timeout 0")
@@ -688,10 +682,7 @@ def build_demo_commands() -> str:
             a(f"# Mode: {mode}")
             for d in ds.depths:
                 pm_eid = cfg.make_experiment_id(ds.dataset_id, "Pattern-miner-mm2", mode, d, ds.min_support)
-                note = "  # [previously cancelled/not finished at full depth]" if (
-                    ds.dataset_id in ("large", "very_large") and d >= 4
-                ) else ""
-                a(f"mork run {bench}/results/final_benchmark/runners/{pm_eid}.metta --aux-path {bench}/{rel_facts} --aux-path src/common-utils/utils.metta --aux-path src/freq/components/conjunction-expansion-triplet.metta | grep -E \"executing|^\\(expanded-conjunct\"{note}")
+                a(f"mork run {bench}/results/final_benchmark/runners/{pm_eid}.metta --aux-path {bench}/{rel_facts} --aux-path src/common-utils/utils.metta --aux-path src/freq/components/conjunction-expansion-triplet.metta | grep -E \"executing|^\\(expanded-conjunct\"")
         a("```")
         a("")
     a("## 3. Full Benchmark Suite & Post-Processing Pipeline")

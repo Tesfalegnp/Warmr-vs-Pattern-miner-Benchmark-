@@ -3,22 +3,34 @@
 **Generated from verified run records:** `2026-12-10T05:58:58.781806+00:00`  
 **Host:** `Linux hope-laptop 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux` | CPU: `AMD A12-9720P RADEON R7, 12 COMPUTE CORES 4C+8G` | RAM: `6.2Gi`  
 **MORK binary:** `/home/hope/Projects/MORK/target/release/mork` (SHA-256 `e33e50905266...`)  
-**Source commits:** `warmr-experiment` `2a59963`, `Pattern-miner-mm2` `153afda`, `MORK` `5464713`  
-**Execution Policy:** `5` independent repetitions per configuration; timeout policy: `unlimited` (no arbitrary short timeout terminating deep experiments).  
+**Execution Policy:** `5` independent repetitions per configuration; the final rerun used `unlimited` timeout policy. Earlier timeout-limited records are identified as such below.
 **Matrix Totals (`58` planned configurations, `290` planned runs):** `52` Completed (`5/5`), `0` Partial (`1–4/5`), `0` Out of memory, `6` Other unfinished/failed; **`260/266`** executed runs completed.
 
 ## 1. Executive Summary
 
-This technical report compares **WARMR** (`warmr-experiment` `2a59963`) and **Pattern-miner-mm2** (`Pattern-miner-mm2` `153afda`, standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine across **6 datasets** (`5` to `10,000` facts) and per-dataset required maximum depths (`1–2` through `1–5`), using an **unlimited-timeout execution policy** so deep configurations run until completion or a genuine host resource boundary.
+This technical report compares **WARMR** and **Pattern-miner-mm2** (standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine across **6 datasets** (`5` to `10,000` facts) and per-dataset maximum depths (`1–2` through `1–5`). The final rerun used an unlimited timeout; some incomplete records were carried forward from earlier timeout-limited runs, as detailed below.
 
 - **Coverage & Validation:** `52/58` configurations completed all `5/5` runs (`260` completed runs). All `91665` emitted pattern instances across completed/partial configurations passed independent support validation (`0` mismatches, `0` invalid patterns) under each miner's own semantics.
 - **WARMR Scalability:** WARMR completed `21/21` planned configurations with flat peak RSS (`7.91–19.85 MiB` mean).
-- **Pattern-miner-mm2 Scalability:** Pattern-miner-mm2 completed `31/37` configurations with mean peak RSS from `6.74` to `1495.58 MiB`, faster than WARMR at depth 1 across all 6 datasets while taking minutes-to-hours on relational depths 3–4 (and remaining uncompleted across the 6 heaviest depth 4–5 configs after cancellation at `large__pm__baseline__d4_s5` after `7,981.4 s`).
+- **Pattern-miner-mm2 Scalability:** Pattern-miner-mm2 completed `31/37` configurations with mean peak RSS from `6.74` to `1495.58 MiB`. It was faster than WARMR at depth 1 on all 6 datasets, while deeper relational runs took minutes to hours. One Large depth-4 baseline run was manually stopped after `7,981.4 s`; five other depth-4/5 configurations retain earlier timeout-limited results and were not rerun.
 - **Discovery Overlap:** Aligned depth-1 runs (`Small`–`Very Large`) and all `Ugly-sodaDrinker` depths (`1–3`) produced exact canonical pattern agreement (`J = 1.000`), whereas deeper relational comparisons (`d >= 2`) diverge due to WARMR's directed-chain and hardcoded `(# attribute)` bias rules vs. Pattern-miner-mm2's connected binary-triplet expansion.
 
-## 2. Algorithms and Discovery Process
+### How to Read the Comparison
+
+The benchmark compares two different pattern-search designs, not interchangeable implementations of one identical search space. Dataset, minimum support, and requested depth are held to the recorded matrix; the miners still differ in what they generate and how they count support. Read runtime and memory alongside the pattern-overlap results, not as a standalone winner score.
+
+- **Depth** is the number of literals (facts/conditions) in a pattern. WARMR reports all frequent sizes up to the requested maximum; Pattern-miner-mm2 reports patterns at that exact size. Cumulative comparisons combine Pattern-miner-mm2's separate exact-size runs.
+- **Support** is how often a pattern is considered frequent. WARMR counts distinct example keys; Pattern-miner-mm2 counts complete variable assignments. These values are not directly interchangeable.
+- **Baseline vs. aligned** describes Pattern-miner-mm2's starting predicates. Baseline uses its minimal relational seeds; aligned adds the constants represented in WARMR's declared bias. This isolates some search-space differences, but does not make the algorithms identical.
+- **Jaccard** measures overlap between canonical pattern sets: `shared / (all unique patterns in either set)`. `1.000` means the sets match; `0.000` means no patterns are shared. An undefined value means both compared sets are empty.
+
+## 2. How the Algorithms Search
 
 ![Conceptual Architecture & End-to-End Pipeline](../results/final_benchmark/plots/13_architecture_and_discovery_pipeline.png)
+
+In everyday terms, **WARMR grows patterns one step at a time along directed relation chains**, using its declared language bias to decide which conditions may be added. **Pattern-miner-mm2 grows connected groups of relations by joining triplets through existing variables or introducing new variables/constants.** Its broader set of possible joins can produce many more candidates, especially as depth increases.
+
+Both prune candidates that fail their own minimum-support test. Because their candidate-generation rules and support definitions differ, a runtime difference does not by itself show that one algorithm is faster at solving an identical task. The aligned mode helps compare a more similar starting vocabulary; it does not remove the deeper search-rule differences.
 
 ### WARMR (`warmr-experiment/src/`)
 1. **Declarative Language Bias (`language-bias.metta`):** Compiles `modeh` (`positive_example (+ person)`), `modeb` slot modes (`+` input, `-` output, `#` constant), `determination`, and `type_constant` declarations.
@@ -81,9 +93,9 @@ Per-dataset depth requirements: **Parent** `[1, 2]`, **Ugly-sodaDrinker** `[1, 2
 
 Every executable configuration runs **5 independent sequential repetitions** (`run_1` through `run_5`) in isolated subprocesses (`start_new_session=True`, isolated `TMPDIR`) with direct-to-disk `stdout.txt`/`stderr.txt` streaming, `/usr/bin/time -v` metrics, and `time.perf_counter()` wall timing.
 
-## 9. Long-Running Execution Policy
+## 9. Execution Policy and Incomplete Runs
 
-The benchmark uses an **unlimited** execution policy for difficult configurations so deep experiments are not artificially cut off by a 60 s or 180 s timer. Live process-group RSS (`VmRSS` summed across `/proc` children) and host `MemAvailable`/`SwapFree` are polled every `5 s`, writing heartbeats to `execution_logs/` and `checkpoints/`. If an algorithm hits a genuine host memory/swap exhaustion boundary (`Out of memory`) or crashes (`Failed`), all partial outputs are preserved in `partial_runs/` and excluded from completed statistics.
+The final rerun used an **unlimited** timeout policy. Process-group RSS (`VmRSS` summed across `/proc` children) and host `MemAvailable`/`SwapFree` were polled every `5 s`, with heartbeats written to `execution_logs/` and `checkpoints/`. The incomplete configurations below include both one manually interrupted long run and configurations carried forward from earlier 180-second timeout-limited runs; their elapsed times are not evidence that an unlimited run finished or reached a resource limit. Incomplete runs are excluded from completed-run averages, and their partial outputs are retained.
 
 ## 10. Runtime Results
 
@@ -462,7 +474,7 @@ On **Parent (`d=2, s=1`)**: WARMR inspects `2` candidates (`1` at L1 + `1` at L2
 
 ## 19. Conclusions
 
-Conclusions apply strictly to the tested hardware (`AMD A12-9720P RADEON R7, 12 COMPUTE CORES 4C+8G`, `6.2Gi` RAM), MORK build (`e33e50905266`), commits (`warmr-experiment` `2a59963`, `Pattern-miner-mm2` `153afda`), 6 benchmark datasets, per-dataset depth matrix, and `unlimited` execution policy.
+Conclusions apply to the tested hardware (`AMD A12-9720P RADEON R7, 12 COMPUTE CORES 4C+8G`, `6.2Gi` RAM), MORK binary fingerprint (`e33e50905266`), these 6 datasets and depth settings, and the recorded execution policy. Different hardware, software revisions, or search settings may produce different results.
 
 ## 20. Reproducibility Instructions
 
@@ -488,11 +500,11 @@ python3 scripts/generate_docs.py
 
 Total non-completed configurations: **`6`** (all excluded from completed-run means/medians):
 
-| Experiment ID | Dataset | Algorithm / Mode | Depth | Status | Completed / Executed / Planned | Elapsed at Stop | Peak RSS | Reason |
-|---|---|---|---:|---|---|---:|---:|---|
-| `large__pm__baseline__d4_s5` | Large | Pattern-miner-mm2 (baseline) | 4 | Interrupted | 0 / 1 / 5 | 133.02 min (7981.4 s) | 57.30 MiB | Cancelled/stopped by user after 7,981.36 s (2h 13m) during unlimited-timeout run_1 (peak RSS 58,680 KB / 57.30 MiB; prior Dec 8 180 s run also timed out at 180.10 s) |
-| `large__pm__aligned__d4_s5` | Large | Pattern-miner-mm2 (aligned) | 4 | Timeout | 0 / 1 / 5 | 3.00 min (180.2 s) | — | Prior 180 s run timed out at 180.21 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5) |
-| `very_large__pm__baseline__d4_s5` | Very Large | Pattern-miner-mm2 (baseline) | 4 | Timeout | 0 / 1 / 5 | 3.00 min (180.1 s) | — | Prior 180 s run timed out at 180.10 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5) |
-| `very_large__pm__aligned__d4_s5` | Very Large | Pattern-miner-mm2 (aligned) | 4 | Timeout | 0 / 1 / 5 | 3.01 min (180.4 s) | — | Prior 180 s run timed out at 180.35 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5) |
-| `very_large__pm__baseline__d5_s5` | Very Large | Pattern-miner-mm2 (baseline) | 5 | Timeout | 0 / 1 / 5 | 3.00 min (180.1 s) | — | Prior 180 s run timed out at 180.10 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5) |
-| `very_large__pm__aligned__d5_s5` | Very Large | Pattern-miner-mm2 (aligned) | 5 | Timeout | 0 / 1 / 5 | 3.01 min (180.4 s) | — | Prior 180 s run timed out at 180.40 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5) |
+| Dataset | Algorithm / Mode | Depth | Status | Completed / Executed / Planned | Elapsed at Stop | Peak RSS | Recorded outcome |
+|---|---|---:|---|---|---:|---:|---|
+| Large | Pattern-miner-mm2 (baseline) | 4 | Interrupted | 0 / 1 / 5 | 133.02 min (7981.4 s) | 57.30 MiB | One run was manually stopped; it did not complete. |
+| Large | Pattern-miner-mm2 (aligned) | 4 | Timeout | 0 / 1 / 5 | 3.00 min (180.2 s) | — | Prior 180-second timeout; unlimited rerun was not performed. |
+| Very Large | Pattern-miner-mm2 (baseline) | 4 | Timeout | 0 / 1 / 5 | 3.00 min (180.1 s) | — | Prior 180-second timeout; unlimited rerun was not performed. |
+| Very Large | Pattern-miner-mm2 (aligned) | 4 | Timeout | 0 / 1 / 5 | 3.01 min (180.4 s) | — | Prior 180-second timeout; unlimited rerun was not performed. |
+| Very Large | Pattern-miner-mm2 (baseline) | 5 | Timeout | 0 / 1 / 5 | 3.00 min (180.1 s) | — | Prior 180-second timeout; unlimited rerun was not performed. |
+| Very Large | Pattern-miner-mm2 (aligned) | 5 | Timeout | 0 / 1 / 5 | 3.01 min (180.4 s) | — | Prior 180-second timeout; unlimited rerun was not performed. |

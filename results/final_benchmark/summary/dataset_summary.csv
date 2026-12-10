@@ -1,7 +1,7 @@
-dataset,dataset_label,facts_count,keys_count,min_support,depths_planned,total_configs,completed_configs,partial_configs,timeout_configs,failed_configs,warmr_max_completed_depth,pm_baseline_max_completed_depth,pm_aligned_max_completed_depth,total_completed_runs,total_planned_runs
-parent,Parent,5,7,1,"[1, 2]",4,4,0,0,0,2,2,,20,20
-ugly_soda_drinker,Ugly-sodaDrinker,60,20,2,"[1, 2, 3]",6,6,0,0,0,3,3,,30,30
-small,Small,100,30,2,"[1, 2, 3]",9,9,0,0,0,3,3,3,45,45
-medium,Medium,1000,150,5,"[1, 2, 3, 4]",12,10,0,2,0,4,3,3,50,60
-large,Large,5000,400,5,"[1, 2, 3, 4]",12,8,0,4,0,4,2,2,40,60
-very_large,Very Large,10000,800,5,"[1, 2, 3, 4, 5]",15,8,0,7,0,4,2,2,40,75
+dataset,dataset_label,facts_count,keys_count,min_support,depths_planned,total_configs,completed_configs,partial_configs,oom_configs,timeout_configs,failed_configs,warmr_max_completed_depth,pm_baseline_max_completed_depth,pm_aligned_max_completed_depth,total_completed_runs,total_planned_runs
+parent,Parent,5,7,1,"[1, 2]",4,4,0,0,0,0,2,2,,20,20
+ugly_soda_drinker,Ugly-sodaDrinker,60,20,2,"[1, 2, 3]",6,6,0,0,0,0,3,3,,30,30
+small,Small,100,30,2,"[1, 2, 3]",9,9,0,0,0,0,3,3,3,45,45
+medium,Medium,1000,150,5,"[1, 2, 3, 4]",12,12,0,0,0,0,4,4,4,60,60
+large,Large,5000,400,5,"[1, 2, 3, 4]",12,10,0,0,1,1,4,3,3,50,60
+very_large,Very Large,10000,800,5,"[1, 2, 3, 4, 5]",15,11,0,0,4,0,5,3,3,55,75

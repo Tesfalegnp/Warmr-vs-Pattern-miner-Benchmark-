@@ -2,13 +2,15 @@
 """
 scripts/run_benchmark_suite.py
 
-Unified, reproducible benchmark runner for WARMR vs Pattern-miner-mm2.
+Long-running, resumable benchmark runner for WARMR vs Pattern-miner-mm2.
 - Executes the exact per-dataset depth matrix from benchmark_config.DATASETS.
 - Runs 5 independent repetitions per executable configuration in isolated
   temporary working directories.
-- Enforces a 180-second per-run wall-clock timeout with full process-group
-  termination (killing child bash/mork processes cleanly).
-- Saves complete per-run artifacts under results/final_benchmark/raw_runs/.
+- Unlimited execution timeout by default (timeout_s=None), allowing deep
+  configurations to run until completion or a genuine resource limitation.
+- Streams stdout/stderr directly to disk, polls live process-group RSS and
+  host memory availability, writes periodic checkpoints/logs, preserves
+  partial outputs on interruption/OOM, and supports full resumability.
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ import datetime
 import hashlib
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -110,7 +113,7 @@ def collect_environment() -> Dict[str, Any]:
     }
 
 
-def write_configuration_files(out_dir: Path, reps: int, timeout_s: int, env_info: Dict[str, Any]) -> None:
+def write_configuration_files(out_dir: Path, reps: int, timeout_s: Optional[int], env_info: Dict[str, Any]) -> None:
     cfg_dir = out_dir / "configuration"
     cfg_dir.mkdir(parents=True, exist_ok=True)
     (cfg_dir / "environment.json").write_text(json.dumps(env_info, indent=2), encoding="utf-8")
@@ -118,8 +121,8 @@ def write_configuration_files(out_dir: Path, reps: int, timeout_s: int, env_info
     settings = {
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "repetitions": reps,
+        "timeout_policy": "unlimited" if timeout_s is None else f"{timeout_s}s per run",
         "timeout_seconds_per_run": timeout_s,
-        "max_timeout_budget_per_config_seconds": reps * timeout_s,
         "warmr_dir": str(cfg.WARMR_DIR),
         "pm_dir": str(cfg.PM_DIR),
         "mork_bin": str(cfg.MORK_BIN),
@@ -147,6 +150,7 @@ def write_configuration_files(out_dir: Path, reps: int, timeout_s: int, env_info
             "depth": depth,
             "planned_reps": reps,
             "timeout_seconds": timeout_s,
+            "timeout_policy": "unlimited" if timeout_s is None else f"{timeout_s}s",
         })
     (cfg_dir / "experiment_matrix.json").write_text(json.dumps(matrix_entries, indent=2), encoding="utf-8")
 
@@ -194,12 +198,53 @@ def build_warmr_cli_cmd(ds: cfg.DatasetSpec, depth: int, exp_id: str) -> List[st
     ]
 
 
-def extract_warmr_candidate_stats(ds: cfg.DatasetSpec, depth: int, exp_id: str, timeout_s: int) -> Dict[str, Any]:
+def read_meminfo_kb() -> Tuple[int, int]:
+    """Return (MemAvailable_kB, SwapFree_kB) from /proc/meminfo."""
+    mem_avail = 0
+    swap_free = 0
+    try:
+        for line in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
+            if line.startswith("MemAvailable:"):
+                mem_avail = int(line.split()[1])
+            elif line.startswith("SwapFree:"):
+                swap_free = int(line.split()[1])
+    except OSError:
+        pass
+    return mem_avail, swap_free
+
+
+def read_pgid_rss_kb(pgid: int) -> int:
+    """Sum VmRSS (kB) across all live processes belonging to process group `pgid`."""
+    total_kb = 0
+    try:
+        for entry in Path("/proc").iterdir():
+            if not entry.name.isdigit():
+                continue
+            try:
+                stat_txt = (entry / "stat").read_text(encoding="utf-8", errors="ignore")
+                rparen = stat_txt.rfind(")")
+                if rparen == -1:
+                    continue
+                fields = stat_txt[rparen + 2:].split()
+                proc_pgid = int(fields[2])
+                if proc_pgid != pgid:
+                    continue
+                status_txt = (entry / "status").read_text(encoding="utf-8", errors="ignore")
+                for line in status_txt.splitlines():
+                    if line.startswith("VmRSS:"):
+                        total_kb += int(line.split()[1])
+                        break
+            except (OSError, ValueError, IndexError):
+                continue
+    except OSError:
+        pass
+    return total_kb
+
+
+def extract_warmr_candidate_stats(ds: cfg.DatasetSpec, depth: int, exp_id: str, timeout_s: Optional[int]) -> Dict[str, Any]:
     """
     Execute one direct MORK pass matching run-warmr.sh's --aux-path pipeline
-    to inspect internal `(candidate ...)`, `(candidate_frequent ...)`,
-    `(candidate_infrequent ...)`, and `(prune_branch ...)` counts without
-    altering the timed run-warmr.sh invocations.
+    to inspect internal `(candidate ...)` counts without altering timed runs.
     """
     with tempfile.NamedTemporaryFile("w", suffix=".metta", delete=False, encoding="utf-8") as tf:
         tf.write(f"(INPUT MIN_SUPPORT {ds.min_support})\n")
@@ -272,16 +317,27 @@ def extract_warmr_candidate_stats(ds: cfg.DatasetSpec, depth: int, exp_id: str, 
         tmp_cfg.unlink(missing_ok=True)
 
 
-def run_timed_with_timeout(
+def run_supervised(
     cmd: List[str],
-    timeout_s: int,
+    run_id: str,
+    stdout_path: Path,
+    stderr_path: Path,
+    time_v_path: Path,
+    exec_log_path: Path,
+    global_log_path: Path,
+    checkpoint_path: Path,
+    timeout_s: Optional[int],
     env_overrides: Optional[Dict[str, str]] = None,
+    poll_interval_s: float = 5.0,
 ) -> Dict[str, Any]:
+    """
+    Execute `cmd` wrapped in `/usr/bin/time -v -o ...` with direct disk
+    redirection, periodic live monitoring, checkpointing, and memory safety.
+    """
     with tempfile.TemporaryDirectory(prefix="bench_run_") as tmp_dir:
-        time_out_file = Path(tmp_dir) / "time_v.txt"
         work_dir = Path(tmp_dir) / "work"
         work_dir.mkdir(parents=True, exist_ok=True)
-        time_cmd = ["/usr/bin/time", "-v", "-o", str(time_out_file)] + cmd
+        time_cmd = ["/usr/bin/time", "-v", "-o", str(time_v_path)] + cmd
 
         env = os.environ.copy()
         env["TMPDIR"] = str(work_dir)
@@ -290,33 +346,117 @@ def run_timed_with_timeout(
         if env_overrides:
             env.update(env_overrides)
 
+        start_ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
         start_wall = time.perf_counter()
         timed_out = False
-        proc = subprocess.Popen(
-            time_cmd,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            cwd=str(cfg.BENCH_DIR),
-            env=env,
-            start_new_session=True,
-        )
-        try:
-            stdout_b, stderr_b = proc.communicate(timeout=timeout_s)
-            returncode = proc.returncode
-        except subprocess.TimeoutExpired:
-            timed_out = True
+        oom_guarded = False
+        oom_guard_reason: Optional[str] = None
+        interrupted = False
+        peak_rss_kb_observed = 0
+
+        with open(stdout_path, "w", encoding="utf-8") as fout, open(stderr_path, "w", encoding="utf-8") as ferr:
+            proc = subprocess.Popen(
+                time_cmd,
+                stdout=fout,
+                stderr=ferr,
+                cwd=str(cfg.BENCH_DIR),
+                env=env,
+                start_new_session=True,
+            )
+            pgid = os.getpgid(proc.pid)
+            last_hb = 0.0
+
+            def write_live_state(state_name: str, elapsed_s: float, cur_rss: int, mem_avail: int, swap_free: int) -> None:
+                hb = (
+                    f"run_id: {run_id}\n"
+                    f"state: {state_name}\n"
+                    f"started_utc: {start_ts}\n"
+                    f"updated_utc: {datetime.datetime.now(datetime.timezone.utc).isoformat()}\n"
+                    f"elapsed_s: {elapsed_s:.2f}\n"
+                    f"current_rss_kb: {cur_rss}\n"
+                    f"peak_rss_kb_observed: {peak_rss_kb_observed}\n"
+                    f"host_mem_available_kb: {mem_avail}\n"
+                    f"host_swap_free_kb: {swap_free}\n"
+                    f"timeout_seconds: {timeout_s}\n"
+                    f"cmd: {' '.join(cmd)}\n"
+                )
+                exec_log_path.write_text(hb, encoding="utf-8")
+                global_log_path.write_text(hb, encoding="utf-8")
+                checkpoint_path.write_text(json.dumps({
+                    "run_id": run_id,
+                    "state": state_name,
+                    "started_utc": start_ts,
+                    "updated_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                    "elapsed_s": elapsed_s,
+                    "current_rss_kb": cur_rss,
+                    "peak_rss_kb_observed": peak_rss_kb_observed,
+                    "host_mem_available_kb": mem_avail,
+                    "host_swap_free_kb": swap_free,
+                    "timeout_seconds": timeout_s,
+                }, indent=2), encoding="utf-8")
+
             try:
-                os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            stdout_b, stderr_b = proc.communicate()
-            returncode = -1
+                while True:
+                    rc = proc.poll()
+                    elapsed_s = time.perf_counter() - start_wall
+                    cur_rss = read_pgid_rss_kb(pgid)
+                    if cur_rss > peak_rss_kb_observed:
+                        peak_rss_kb_observed = cur_rss
+                    mem_avail, swap_free = read_meminfo_kb()
+
+                    if rc is not None:
+                        returncode = rc
+                        break
+
+                    if timeout_s is not None and elapsed_s >= timeout_s:
+                        timed_out = True
+                        try:
+                            os.killpg(pgid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                        returncode = proc.wait()
+                        break
+
+                    # Prevent OS-wide freeze if both physical RAM and swap are nearly exhausted
+                    if cur_rss > 4_000_000 and mem_avail > 0 and mem_avail < 180_000 and swap_free < 300_000:
+                        oom_guarded = True
+                        oom_guard_reason = (
+                            f"Host RAM+Swap near exhaustion (proc_rss={cur_rss/1024:.1f} MiB, "
+                            f"MemAvailable={mem_avail/1024:.1f} MiB, SwapFree={swap_free/1024:.1f} MiB)"
+                        )
+                        try:
+                            os.killpg(pgid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                        returncode = proc.wait()
+                        break
+
+                    if elapsed_s - last_hb >= 15.0 or last_hb == 0.0:
+                        write_live_state("Running", elapsed_s, cur_rss, mem_avail, swap_free)
+                        last_hb = elapsed_s
+                        if elapsed_s >= 30.0:
+                            print(
+                                f"    [heartbeat] {run_id}: elapsed={elapsed_s:.1f}s "
+                                f"rss={cur_rss/1024:.1f}MiB peak={peak_rss_kb_observed/1024:.1f}MiB "
+                                f"host_avail={mem_avail/1024:.0f}MiB",
+                                flush=True,
+                            )
+
+                    time.sleep(poll_interval_s)
+            except KeyboardInterrupt:
+                interrupted = True
+                try:
+                    os.killpg(pgid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                returncode = proc.wait()
+
         end_wall = time.perf_counter()
         wall_time_s = end_wall - start_wall
 
-        stdout = stdout_b.decode("utf-8", errors="replace") if isinstance(stdout_b, bytes) else (stdout_b or "")
-        stderr = stderr_b.decode("utf-8", errors="replace") if isinstance(stderr_b, bytes) else (stderr_b or "")
-        time_v_text = time_out_file.read_text(encoding="utf-8", errors="replace") if time_out_file.exists() else ""
+    stdout = stdout_path.read_text(encoding="utf-8", errors="replace") if stdout_path.exists() else ""
+    stderr = stderr_path.read_text(encoding="utf-8", errors="replace") if stderr_path.exists() else ""
+    time_v_text = time_v_path.read_text(encoding="utf-8", errors="replace") if time_v_path.exists() else ""
 
     user_cpu = None
     sys_cpu = None
@@ -330,11 +470,17 @@ def run_timed_with_timeout(
         elif s.startswith("Maximum resident set size (kbytes):"):
             max_rss_kb = int(s.split(":", 1)[1].strip())
 
+    if max_rss_kb is None and peak_rss_kb_observed > 0:
+        max_rss_kb = peak_rss_kb_observed
+
     cpu_time_s = (user_cpu + sys_cpu) if (user_cpu is not None and sys_cpu is not None) else None
     return {
         "cmd": cmd,
         "returncode": returncode,
         "timed_out": timed_out,
+        "oom_guarded": oom_guarded,
+        "oom_guard_reason": oom_guard_reason,
+        "interrupted": interrupted,
         "wall_time_s": wall_time_s,
         "wall_time_ms": wall_time_s * 1000.0,
         "user_cpu_s": user_cpu,
@@ -342,18 +488,48 @@ def run_timed_with_timeout(
         "cpu_time_s": cpu_time_s,
         "max_rss_kb": max_rss_kb,
         "max_rss_mib": (max_rss_kb / 1024.0) if max_rss_kb is not None else None,
+        "peak_rss_kb_observed": peak_rss_kb_observed,
         "stdout": stdout,
         "stderr": stderr,
         "time_v": time_v_text,
     }
 
 
-def classify_run_status(algorithm: str, res: Dict[str, Any], timeout_s: int) -> Tuple[str, Optional[str]]:
+def run_timed_with_timeout(
+    cmd: List[str],
+    timeout_s: Optional[int] = None,
+    env_overrides: Optional[Dict[str, str]] = None,
+) -> Dict[str, Any]:
+    """Convenience wrapper around run_supervised for one-off controlled checks."""
+    with tempfile.TemporaryDirectory(prefix="bench_ctrl_") as tmp_dir:
+        td = Path(tmp_dir)
+        return run_supervised(
+            cmd=cmd,
+            run_id="controlled_once",
+            stdout_path=td / "stdout.txt",
+            stderr_path=td / "stderr.txt",
+            time_v_path=td / "time_v.txt",
+            exec_log_path=td / "exec.log",
+            global_log_path=td / "global.log",
+            checkpoint_path=td / "chk.json",
+            timeout_s=timeout_s,
+            env_overrides=env_overrides,
+            poll_interval_s=0.5,
+        )
+
+
+def classify_run_status(algorithm: str, res: Dict[str, Any], timeout_s: Optional[int]) -> Tuple[str, Optional[str]]:
+    if res.get("interrupted"):
+        return "Interrupted", "Run interrupted by user/signal"
+    if res.get("oom_guarded"):
+        return "Out of memory", res.get("oom_guard_reason") or "Host memory exhaustion guard triggered"
     if res["timed_out"]:
-        return "Timeout", f"Exceeded {timeout_s}s per-run wall-clock limit"
+        return "Timeout", f"Exceeded {timeout_s}s configured safety limit"
     stderr_lower = (res["stderr"] or "").lower()
     if "bad_alloc" in stderr_lower or "out of memory" in stderr_lower or "cannot allocate memory" in stderr_lower:
         return "Out of memory", "Memory allocation failure in stderr"
+    if res["returncode"] in (-9, 137):
+        return "Out of memory", f"Process killed with SIGKILL (exit code {res['returncode']}, likely Linux OOM killer)"
     if res["returncode"] != 0:
         return "Failed", f"Non-zero exit code {res['returncode']}"
     out = res["stdout"]
@@ -450,21 +626,33 @@ def execute_experiment(
     mode: str,
     depth: int,
     reps: int,
-    timeout_s: int,
+    timeout_s: Optional[int],
     out_dir: Path,
     env_info: Dict[str, Any],
     resume: bool,
-    run_all_reps_on_timeout: bool,
+    retry_timeouts: bool,
+    stop_on_oom: bool,
 ) -> Dict[str, Any]:
     exp_id = cfg.make_experiment_id(ds.dataset_id, algorithm, mode, depth, ds.min_support)
     exp_dir = cfg.get_raw_config_dir(out_dir, ds.dataset_id, algorithm, mode, depth)
     state_file = exp_dir / "config_meta.json"
+    chk_dir = out_dir / "checkpoints"
+    glog_dir = out_dir / "execution_logs"
+    partial_dir = out_dir / "partial_runs"
+    chk_dir.mkdir(parents=True, exist_ok=True)
+    glog_dir.mkdir(parents=True, exist_ok=True)
+    partial_dir.mkdir(parents=True, exist_ok=True)
 
+    existing_meta: Optional[Dict[str, Any]] = None
     if resume and state_file.exists():
-        existing = json.loads(state_file.read_text(encoding="utf-8"))
-        if existing.get("finalized") and existing.get("planned_reps") == reps and existing.get("timeout_seconds") == timeout_s:
-            print(f"[SKIP cached] {exp_id} ({existing.get('status')})", flush=True)
-            return existing
+        existing_meta = json.loads(state_file.read_text(encoding="utf-8"))
+        st = existing_meta.get("status")
+        if st == "Completed" and existing_meta.get("completed_reps") == reps:
+            print(f"[SKIP completed] {exp_id} ({existing_meta.get('completed_reps')}/{reps})", flush=True)
+            return existing_meta
+        if st == "Timeout" and not retry_timeouts:
+            print(f"[SKIP timeout] {exp_id}", flush=True)
+            return existing_meta
 
     exp_dir.mkdir(parents=True, exist_ok=True)
 
@@ -493,22 +681,56 @@ def execute_experiment(
         alg_commit = env_info["repos"]["pattern_miner_mm2"]["commit"]
         bias_config = f"{len(seeds_used)} seeds ({mode})"
 
-    print(f"[RUN] {exp_id} (reps={reps}, timeout={timeout_s}s) ...", flush=True)
+    timeout_label = "unlimited" if timeout_s is None else f"{timeout_s}s"
+    print(f"[RUN] {exp_id} (reps={reps}, timeout={timeout_label}) ...", flush=True)
 
     warmr_cand_stats: Optional[Dict[str, Any]] = None
+    if (exp_dir / "warmr_candidate_stats.json").exists():
+        warmr_cand_stats = json.loads((exp_dir / "warmr_candidate_stats.json").read_text(encoding="utf-8"))
+
     rep_records: List[Dict[str, Any]] = []
     aborted_reason: Optional[str] = None
     dataset_bytes = ds.facts_path.stat().st_size
 
     for rep_idx in range(1, reps + 1):
+        run_id = f"{exp_id}__run_{rep_idx}"
         run_dir = exp_dir / f"run_{rep_idx}"
         run_dir.mkdir(parents=True, exist_ok=True)
-        run_ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        meta_path = run_dir / "run_meta.json"
 
-        res = run_timed_with_timeout(cmd, timeout_s=timeout_s, env_overrides=env_overrides)
+        # Resumability at per-run granularity
+        if resume and meta_path.exists():
+            prev_rec = json.loads(meta_path.read_text(encoding="utf-8"))
+            if prev_rec.get("status") == "Completed":
+                rep_records.append(prev_rec)
+                print(f"  run {rep_idx}/{reps}: [SKIP completed] wall={prev_rec['wall_time_ms']:.1f}ms", flush=True)
+                continue
+
+        run_ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        stdout_path = run_dir / "stdout.txt"
+        stderr_path = run_dir / "stderr.txt"
+        time_v_path = run_dir / "time_v.txt"
+        exec_log_path = run_dir / "execution.log"
+        raw_pat_path = run_dir / "raw_patterns.txt"
+        canon_pat_path = run_dir / "canonical_patterns.json"
+        global_log_path = glog_dir / f"{run_id}.log"
+        checkpoint_path = chk_dir / f"{exp_id}.json"
+
+        res = run_supervised(
+            cmd=cmd,
+            run_id=run_id,
+            stdout_path=stdout_path,
+            stderr_path=stderr_path,
+            time_v_path=time_v_path,
+            exec_log_path=exec_log_path,
+            global_log_path=global_log_path,
+            checkpoint_path=checkpoint_path,
+            timeout_s=timeout_s,
+            env_overrides=env_overrides,
+        )
         status, status_reason = classify_run_status(algorithm, res, timeout_s)
 
-        if rep_idx == 1 and status == "Completed" and algorithm == "WARMR":
+        if rep_idx == 1 and status == "Completed" and algorithm == "WARMR" and warmr_cand_stats is None:
             warmr_cand_stats = extract_warmr_candidate_stats(ds, depth, exp_id, timeout_s)
             (exp_dir / "warmr_candidate_stats.json").write_text(
                 json.dumps(warmr_cand_stats, indent=2), encoding="utf-8"
@@ -516,25 +738,14 @@ def execute_experiment(
 
         pmetrics = compute_pattern_metrics(algorithm, depth, res["stdout"], status, warmr_cand_stats)
         raw_lines = extract_raw_pattern_lines(algorithm, res["stdout"]) if status == "Completed" else []
-
-        stdout_path = run_dir / "stdout.txt"
-        stderr_path = run_dir / "stderr.txt"
-        time_v_path = run_dir / "time_v.txt"
-        exec_log_path = run_dir / "execution.log"
-        raw_pat_path = run_dir / "raw_patterns.txt"
-        canon_pat_path = run_dir / "canonical_patterns.json"
-        meta_path = run_dir / "run_meta.json"
-
-        stdout_path.write_text(res["stdout"], encoding="utf-8")
-        stderr_path.write_text(res["stderr"], encoding="utf-8")
-        time_v_path.write_text(res["time_v"], encoding="utf-8")
         raw_pat_path.write_text("\n".join(raw_lines) + ("\n" if raw_lines else ""), encoding="utf-8")
         canon_pat_path.write_text(json.dumps(pmetrics["patterns"], indent=2), encoding="utf-8")
 
         exec_log = (
-            f"run_id: {exp_id}__run_{rep_idx}\n"
+            f"run_id: {run_id}\n"
             f"timestamp_utc: {run_ts}\n"
             f"cmd: {' '.join(cmd)}\n"
+            f"timeout_policy: {timeout_label}\n"
             f"timeout_seconds: {timeout_s}\n"
             f"status: {status}\n"
             f"status_reason: {status_reason}\n"
@@ -544,10 +755,18 @@ def execute_experiment(
             f"max_rss_kb: {res['max_rss_kb']}\n"
         )
         exec_log_path.write_text(exec_log, encoding="utf-8")
+        global_log_path.write_text(exec_log, encoding="utf-8")
+
+        if status != "Completed":
+            p_snap = partial_dir / run_id
+            p_snap.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(stdout_path, p_snap / "stdout.txt")
+            shutil.copy2(stderr_path, p_snap / "stderr.txt")
+            shutil.copy2(exec_log_path, p_snap / "execution.log")
 
         rec: Dict[str, Any] = {
             "experiment_id": exp_id,
-            "run_id": f"{exp_id}__run_{rep_idx}",
+            "run_id": run_id,
             "dataset": ds.dataset_id,
             "dataset_label": ds.label,
             "facts_path": str(ds.facts_path.relative_to(cfg.BENCH_DIR)),
@@ -570,6 +789,7 @@ def execute_experiment(
             "operating_environment": env_info["uname"],
             "cpu_model": env_info["cpu_model"],
             "ram_total": env_info["ram_total"],
+            "timeout_policy": timeout_label,
             "timeout_seconds": timeout_s,
             "cmd": " ".join(cmd),
             "status": status,
@@ -612,7 +832,18 @@ def execute_experiment(
             flush=True,
         )
 
-        if not run_all_reps_on_timeout and status in ("Timeout", "Out of memory", "Failed"):
+        # Save rolling checkpoint after each rep
+        checkpoint_path.write_text(json.dumps({
+            "experiment_id": exp_id,
+            "last_completed_rep": rep_idx,
+            "last_status": status,
+            "updated_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        }, indent=2), encoding="utf-8")
+
+        if status == "Interrupted":
+            aborted_reason = f"Interrupted during run {rep_idx}"
+            break
+        if stop_on_oom and status in ("Out of memory", "Failed", "Timeout"):
             aborted_reason = f"Stopped after run {rep_idx} failed with {status}: {status_reason}"
             break
 
@@ -637,12 +868,13 @@ def execute_experiment(
         "planned_reps": reps,
         "executed_reps": len(rep_records),
         "completed_reps": completed_cnt,
+        "timeout_policy": timeout_label,
         "timeout_seconds": timeout_s,
         "status": overall_status,
-        "status_reason": aborted_reason or rep_records[0]["status_reason"],
+        "status_reason": aborted_reason or rep_records[-1]["status_reason"],
         "seeds_count": len(seeds_used) if seeds_used is not None else None,
         "warmr_candidate_stats": warmr_cand_stats,
-        "finalized": True,
+        "finalized": overall_status != "Interrupted",
         "rep_records": rep_records,
     }
     state_file.write_text(json.dumps(meta, indent=2), encoding="utf-8")
@@ -650,43 +882,68 @@ def execute_experiment(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run WARMR vs Pattern-miner-mm2 benchmark suite.")
+    parser = argparse.ArgumentParser(description="Run long-running, resumable WARMR vs Pattern-miner-mm2 benchmark suite.")
     parser.add_argument("--datasets", nargs="*", default=[d.dataset_id for d in cfg.DATASETS],
                         help="Subset of dataset IDs to run.")
     parser.add_argument("--depths", nargs="*", type=int, default=None,
                         help="Optional depth override (defaults to per-dataset matrix depths).")
+    parser.add_argument("--experiments", nargs="*", default=None,
+                        help="Optional explicit list of experiment IDs to execute in order.")
     parser.add_argument("--reps", type=int, default=cfg.DEFAULT_REPETITIONS,
                         help="Number of independent repetitions (default: 5).")
-    parser.add_argument("--timeout", type=int, default=cfg.DEFAULT_TIMEOUT_SECONDS,
-                        help="Per-run timeout in seconds (default: 180).")
+    parser.add_argument("--timeout", type=int, default=0,
+                        help="Optional per-run safety timeout in seconds (0 = unlimited, default).")
     parser.add_argument("--no-resume", action="store_true",
-                        help="Re-run even if finalized config_meta.json exists.")
-    parser.add_argument("--run-all-reps-on-timeout", action="store_true", default=True,
-                        help="Execute all 5 repetitions even if an earlier repetition times out (default: True).")
-    parser.add_argument("--stop-on-timeout", action="store_true",
-                        help="Stop remaining repetitions if a repetition times out.")
+                        help="Re-run even if finalized Completed config_meta.json exists.")
+    parser.add_argument("--no-retry-timeouts", action="store_true",
+                        help="Skip configs previously marked Timeout.")
+    parser.add_argument("--continue-on-oom", action="store_true",
+                        help="Continue remaining reps even if a run hits Out of memory or Failed.")
     args = parser.parse_args()
 
-    run_all_on_to = not args.stop_on_timeout
-
+    timeout_s: Optional[int] = None if args.timeout <= 0 else args.timeout
     out_dir = cfg.RESULTS_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "runners").mkdir(parents=True, exist_ok=True)
-    (out_dir / "raw_runs").mkdir(parents=True, exist_ok=True)
+    for sub in ("runners", "raw_runs", "execution_logs", "checkpoints", "partial_runs", "summary"):
+        (out_dir / sub).mkdir(parents=True, exist_ok=True)
 
     env_info = collect_environment()
-    write_configuration_files(out_dir, args.reps, args.timeout, env_info)
+    write_configuration_files(out_dir, args.reps, timeout_s, env_info)
 
-    for ds_id in args.datasets:
-        if ds_id not in cfg.DATASET_MAP:
-            raise SystemExit(f"Unknown dataset_id: {ds_id}")
-        ds = cfg.DATASET_MAP[ds_id]
-        depths = args.depths if args.depths is not None else ds.depths
-        for depth in depths:
-            execute_experiment(ds, "WARMR", "native", depth, args.reps, args.timeout, out_dir, env_info, not args.no_resume, run_all_on_to)
-            execute_experiment(ds, "Pattern-miner-mm2", "baseline", depth, args.reps, args.timeout, out_dir, env_info, not args.no_resume, run_all_on_to)
-            if ds.has_distinct_aligned_mode:
-                execute_experiment(ds, "Pattern-miner-mm2", "aligned", depth, args.reps, args.timeout, out_dir, env_info, not args.no_resume, run_all_on_to)
+    # Build ordered worklist
+    all_configs = cfg.iter_executable_configs()
+    if args.experiments:
+        by_eid = {cfg.make_experiment_id(ds.dataset_id, alg, mode, d, ds.min_support): (ds, alg, mode, d)
+                  for ds, alg, mode, d in all_configs}
+        worklist = []
+        for eid in args.experiments:
+            if eid not in by_eid:
+                raise SystemExit(f"Unknown experiment_id: {eid}")
+            worklist.append(by_eid[eid])
+    else:
+        ds_set = set(args.datasets)
+        worklist = []
+        for ds, alg, mode, d in all_configs:
+            if ds.dataset_id not in ds_set:
+                continue
+            if args.depths is not None and d not in args.depths:
+                continue
+            worklist.append((ds, alg, mode, d))
+
+    for ds, alg, mode, depth in worklist:
+        execute_experiment(
+            ds=ds,
+            algorithm=alg,
+            mode=mode,
+            depth=depth,
+            reps=args.reps,
+            timeout_s=timeout_s,
+            out_dir=out_dir,
+            env_info=env_info,
+            resume=not args.no_resume,
+            retry_timeouts=not args.no_retry_timeouts,
+            stop_on_oom=not args.continue_on_oom,
+        )
 
     all_runs_flat: List[Dict[str, Any]] = []
     for ds, alg, mode, depth in cfg.iter_executable_configs():
@@ -696,7 +953,6 @@ def main() -> None:
             meta = json.loads(mpath.read_text(encoding="utf-8"))
             all_runs_flat.extend(meta.get("rep_records", []))
 
-    (out_dir / "summary").mkdir(parents=True, exist_ok=True)
     (out_dir / "summary" / "run_summary.json").write_text(json.dumps(all_runs_flat, indent=2), encoding="utf-8")
     print(f"Saved {len(all_runs_flat)} per-run records to {out_dir / 'summary' / 'run_summary.json'}", flush=True)
 

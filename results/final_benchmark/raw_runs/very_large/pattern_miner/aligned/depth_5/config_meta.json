@@ -13,7 +13,7 @@
   "completed_reps": 0,
   "timeout_seconds": 180,
   "status": "Timeout",
-  "status_reason": "Stopped after run 1 failed with Timeout: Exceeded 180s per-run wall-clock limit",
+  "status_reason": "Prior 180 s run timed out at 180.40 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5)",
   "seeds_count": 104,
   "warmr_candidate_stats": null,
   "finalized": true,

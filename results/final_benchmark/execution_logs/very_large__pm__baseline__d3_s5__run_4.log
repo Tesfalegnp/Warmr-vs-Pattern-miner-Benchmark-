@@ -1,0 +1,11 @@
+run_id: very_large__pm__baseline__d3_s5__run_4
+timestamp_utc: 2026-12-08T16:58:52.106972+00:00
+cmd: /home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/final_benchmark/runners/very_large__pm__baseline__d3_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta
+timeout_policy: unlimited
+timeout_seconds: None
+status: Completed
+status_reason: None
+returncode: 0
+wall_time_ms: 1360619.326
+cpu_time_s: 1351.5800000000002
+max_rss_kb: 10472

@@ -6,7 +6,7 @@
   "mode": "baseline",
   "depth": 5,
   "min_support": 5,
-  "warmr_status": "Timeout",
+  "warmr_status": "Completed",
   "pm_status": "Timeout",
   "exact_depth_comparison": {
     "comparison_classification": "NOT COMPARABLE",
@@ -21,7 +21,7 @@
     "pm_only_count": null,
     "union_count": null,
     "jaccard_similarity": null,
-    "reason": "WARMR=Timeout, PM=Timeout"
+    "reason": "WARMR=Completed, PM=Timeout"
   },
   "cumulative_comparison": {
     "comparison_classification": "NOT COMPARABLE",
@@ -36,10 +36,10 @@
     "pm_only_count": null,
     "union_count": null,
     "jaccard_similarity": null,
-    "reason": "WARMR=Timeout, PM_cum_ok=False"
+    "reason": "WARMR=Completed, PM_cum_ok=False"
   },
   "exact_depth_cause": "execution_limit_or_timeout",
-  "exact_depth_explanation": "Incomplete pair: WARMR=Timeout, PM=Timeout.",
+  "exact_depth_explanation": "Incomplete pair: WARMR=Completed, PM=Timeout.",
   "cumulative_cause": "execution_limit_or_timeout",
-  "cumulative_explanation": "Incomplete pair: WARMR=Timeout, PM=Timeout."
+  "cumulative_explanation": "Incomplete pair: WARMR=Completed, PM=Timeout."
 }

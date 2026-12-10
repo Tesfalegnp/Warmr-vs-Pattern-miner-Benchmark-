@@ -1,0 +1,23 @@
+	Command being timed: "/home/hope/Projects/warmr-experiment/scripts/run-warmr.sh --dataset /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large.metta --keys /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large_keys.metta --bias /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/very_large/very_large_bias.metta --min-support 5 --max-length 5 --dataset-id very_large__warmr__native__d5_s5"
+	User time (seconds): 1049.99
+	System time (seconds): 0.38
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 17:31.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 20332
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 22333
+	Voluntary context switches: 2561
+	Involuntary context switches: 8999
+	Swaps: 0
+	File system inputs: 264
+	File system outputs: 336
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

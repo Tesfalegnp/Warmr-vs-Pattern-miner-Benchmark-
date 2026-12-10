@@ -71,8 +71,9 @@ def main() -> None:
     val_dir = eval_dir / "support_validation"
     jacc_dir = eval_dir / "jaccard_results"
     sum_dir = cfg.SUMMARY_DIR
+    rep_dir = cfg.REPORTS_DIR
 
-    for d in (canon_dir, diff_dir, val_dir, jacc_dir, sum_dir):
+    for d in (canon_dir, diff_dir, val_dir, jacc_dir, sum_dir, rep_dir):
         d.mkdir(parents=True, exist_ok=True)
 
     # Preload dataset facts & keys once per dataset
@@ -105,10 +106,14 @@ def main() -> None:
         executed_reps = len(reps)
         completed_reps = [r for r in reps if r.get("status") == "Completed"]
         timeout_reps = [r for r in reps if r.get("status") == "Timeout"]
-        failed_reps = [r for r in reps if r.get("status") not in ("Completed", "Timeout")]
+        oom_reps = [r for r in reps if r.get("status") == "Out of memory"]
+        interrupted_reps = [r for r in reps if r.get("status") == "Interrupted"]
+        failed_reps = [r for r in reps if r.get("status") not in ("Completed", "Timeout", "Out of memory", "Interrupted")]
 
         completed_cnt = len(completed_reps)
         timeout_cnt = len(timeout_reps)
+        oom_cnt = len(oom_reps)
+        interrupted_cnt = len(interrupted_reps)
         failed_cnt = len(failed_reps)
         is_partial = (0 < completed_cnt < planned_reps)
 
@@ -116,8 +121,12 @@ def main() -> None:
             status = "Completed"
         elif completed_cnt > 0:
             status = "Partial"
+        elif oom_cnt > 0:
+            status = "Out of memory"
         elif timeout_cnt > 0:
             status = "Timeout"
+        elif interrupted_cnt > 0:
+            status = "Interrupted"
         else:
             status = meta.get("status", "Failed")
 
@@ -198,6 +207,7 @@ def main() -> None:
             (canon_dir / f"{eid}.json").write_text(json.dumps(canon_export, indent=2), encoding="utf-8")
 
             # Independent support validation on completed rep 1 (and if non-deterministic, check each unique rep)
+            print(f"  [validate] {eid} ({len(p1)} patterns)...", flush=True)
             facts, idx, keys = ds_cache[ds_id]
             if meta["algorithm"] == "WARMR":
                 v_comp = vp.compare_pattern_sets(p1, [], facts=facts, warmr_keys=keys, min_support=ds.min_support, fact_index=idx)
@@ -254,7 +264,11 @@ def main() -> None:
             "executed_reps": executed_reps,
             "completed_reps": completed_cnt,
             "timeout_reps": timeout_cnt,
+            "oom_reps": oom_cnt,
+            "interrupted_reps": interrupted_cnt,
             "failed_reps": failed_cnt,
+            "non_completed_max_wall_ms": max((float(r["wall_time_ms"]) for r in reps if r.get("status") != "Completed" and r.get("wall_time_ms") is not None), default=None),
+            "non_completed_max_rss_mib": max((float(r["max_rss_mib"]) for r in reps if r.get("status") != "Completed" and r.get("max_rss_mib") is not None), default=None),
             "seeds_count": meta.get("seeds_count"),
             "wall_individual_ms": walls,
             "wall_mean_ms": w_stats["mean"],
@@ -313,7 +327,8 @@ def main() -> None:
     csv_fields = [
         "experiment_id", "dataset", "dataset_label", "facts_count", "keys_count",
         "algorithm", "mode", "depth", "min_support", "status", "is_partial",
-        "planned_reps", "executed_reps", "completed_reps", "timeout_reps", "failed_reps", "seeds_count",
+        "planned_reps", "executed_reps", "completed_reps", "timeout_reps", "oom_reps", "interrupted_reps", "failed_reps", "seeds_count",
+        "non_completed_max_wall_ms", "non_completed_max_rss_mib",
         "wall_mean_ms", "wall_median_ms", "wall_min_ms", "wall_max_ms", "wall_range_ms", "wall_stddev_ms",
         "cpu_mean_s", "cpu_median_s", "cpu_min_s", "cpu_max_s", "cpu_range_s", "cpu_stddev_s",
         "rss_mean_mib", "rss_median_mib", "rss_min_mib", "rss_max_mib", "rss_range_mib", "rss_stddev_mib",
@@ -487,7 +502,7 @@ def main() -> None:
                         "reason": f"WARMR={w_status}, PM_cum_ok={pm_cum_ok}",
                     }
 
-                cause_cum, exp_cum = explain_gap(ds, mode, depth, "cumulative", comp_cum, w_status, pm_status if pm_cum_ok else "Timeout")
+                cause_cum, exp_cum = explain_gap(ds, mode, depth, "cumulative", comp_cum, w_status, pm_status if pm_cum_ok else pm_status)
                 comparison_rows.append({
                     "pair_id": pair_tag,
                     "view": "cumulative",
@@ -585,8 +600,9 @@ def main() -> None:
             "total_configs": len(ds_runs),
             "completed_configs": sum(1 for r in ds_runs if r["status"] == "Completed"),
             "partial_configs": sum(1 for r in ds_runs if r["status"] == "Partial"),
+            "oom_configs": sum(1 for r in ds_runs if r["status"] == "Out of memory"),
             "timeout_configs": sum(1 for r in ds_runs if r["status"] == "Timeout"),
-            "failed_configs": sum(1 for r in ds_runs if r["status"] not in ("Completed", "Partial", "Timeout")),
+            "failed_configs": sum(1 for r in ds_runs if r["status"] not in ("Completed", "Partial", "Timeout", "Out of memory")),
             "warmr_max_completed_depth": max([r["depth"] for r in w_rows if r["completed_reps"] > 0], default=None),
             "pm_baseline_max_completed_depth": max([r["depth"] for r in pm_rows if r["mode"] == "baseline" and r["completed_reps"] > 0], default=None),
             "pm_aligned_max_completed_depth": max([r["depth"] for r in pm_rows if r["mode"] == "aligned" and r["completed_reps"] > 0], default=None) if ds.has_distinct_aligned_mode else None,
@@ -617,7 +633,9 @@ def main() -> None:
                 "total_configs": len(sub),
                 "completed_configs": sum(1 for r in sub if r["status"] == "Completed"),
                 "partial_configs": sum(1 for r in sub if r["status"] == "Partial"),
+                "oom_configs": sum(1 for r in sub if r["status"] == "Out of memory"),
                 "timeout_configs": sum(1 for r in sub if r["status"] == "Timeout"),
+                "failed_configs": sum(1 for r in sub if r["status"] not in ("Completed", "Partial", "Timeout", "Out of memory")),
                 "min_config_mean_wall_ms": min(walls_mean) if walls_mean else None,
                 "max_config_mean_wall_ms": max(walls_mean) if walls_mean else None,
                 "min_config_mean_rss_mib": min(rss_mean) if rss_mean else None,
@@ -629,6 +647,25 @@ def main() -> None:
         writer.writeheader()
         for r in depth_rows:
             writer.writerow(r)
+
+    unfinished_rows = [
+        {
+            "experiment_id": r["experiment_id"],
+            "dataset": r["dataset_label"],
+            "algorithm": r["algorithm"],
+            "mode": r["mode"],
+            "depth": r["depth"],
+            "status": r["status"],
+            "completed_reps": r["completed_reps"],
+            "executed_reps": r["executed_reps"],
+            "planned_reps": r["planned_reps"],
+            "non_completed_max_wall_ms": r["non_completed_max_wall_ms"],
+            "non_completed_max_rss_mib": r["non_completed_max_rss_mib"],
+            "status_reason": r["status_reason"],
+        }
+        for r in summary_rows if r["status"] != "Completed"
+    ]
+    (rep_dir / "unfinished_or_failed_configs.json").write_text(json.dumps(unfinished_rows, indent=2), encoding="utf-8")
 
     print(
         f"Analysis complete: {len(summary_rows)} configs, {len(all_runs_enriched)} run records, "

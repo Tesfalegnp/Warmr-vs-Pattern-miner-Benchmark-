@@ -87,3 +87,12 @@
     - **Missing depth 5 on `Very Large`:** Must add per-dataset depth schedules so `Very Large` runs depths `1..5` while smaller datasets run their exact required depths.
     - **Repetition & statistics completeness:** Must run 5 independent repetitions (`run_1`..`run_5`), compute mean, median, min, max, range, and standard deviation strictly from completed runs, and explicitly handle any partial completions (`k/5`) or full timeouts (`0/5`).
     - **Required result directory layout & charts:** Must adopt the clean `results/final_benchmark/` hierarchy and generate all required tables and charts (including mean + observed range plots, scalability plots, and dataset coverage/completion plots).
+
+14. **Which datasets and configurations have previously failed, timed out, or crashed?**
+    - Under the initial `60 s` limit (`results/archive/unified_benchmark_8rep_60s/`), **12 configurations** timed out (`Medium` PM baseline/aligned d=4; `Large` PM baseline/aligned d=3..4 & WARMR d=4; `Very Large` PM baseline/aligned d=3..4 & WARMR d=4).
+    - Under the subsequent `180 s` limit (`results/final_benchmark/` prior pass), `Large` WARMR d=4 (`56.29 s` mean) and `Very Large` WARMR d=4 (`106.77 s` mean) completed cleanly `5/5`, leaving **13 configurations** terminated at `180 s` (`Medium` PM baseline/aligned d=4; `Large` PM baseline/aligned d=3..4; `Very Large` WARMR d=5 and PM baseline/aligned d=3..5).
+
+15. **What caused those failures, and can the benchmark infrastructure be improved to complete them?**
+    - **Cause:** All 13 prior unfinished configurations were terminated solely by the **arbitrary `180 s` fixed timeout** (none crashed or returned a non-zero algorithm error). Furthermore, the prior runner aborted repetitions 2–5 after a single timeout and did not maintain live checkpointing, `execution_logs/`, `partial_runs/`, or memory supervision.
+    - **Infrastructure improvement:** Remove the arbitrary short timeout (`timeout = None` / unlimited by default), stream stdout/stderr directly to disk so large outputs do not buffer in Python RAM, poll child process-group RSS and host `MemAvailable`/`SwapFree` continuously into `checkpoints/` and `execution_logs/`, preserve `45` already-completed `5/5` configurations (`225` valid runs), and retry the `13` previously-timed-out configurations under unlimited-timeout supervision until completion or a genuine host memory/resource boundary (`Out of memory` / `Execution error`) is observed.
+

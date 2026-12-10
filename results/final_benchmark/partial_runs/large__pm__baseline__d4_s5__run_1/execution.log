@@ -1,0 +1,11 @@
+run_id: large__pm__baseline__d4_s5__run_1
+state: Running
+started_utc: 2026-12-10T05:59:02.094124+00:00
+updated_utc: 2026-12-10T08:12:03.497871+00:00
+elapsed_s: 7981.36
+current_rss_kb: 12080
+peak_rss_kb_observed: 58680
+host_mem_available_kb: 2632932
+host_swap_free_kb: 2892640
+timeout_seconds: None
+cmd: /home/hope/.local/bin/mork run /home/hope/Projects/warmr-pattern-miner-benchmark/results/final_benchmark/runners/large__pm__baseline__d4_s5.metta --aux-path /home/hope/Projects/warmr-pattern-miner-benchmark/datasets/large/large.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/common-utils/utils.metta --aux-path /home/hope/Projects/Pattern-miner-mm2/src/freq/components/conjunction-expansion-triplet.metta

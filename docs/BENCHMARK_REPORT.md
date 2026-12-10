@@ -1,20 +1,20 @@
 # WARMR vs Pattern-miner-mm2: Complete Benchmark Technical Report
 
-**Generated from verified run records:** `2026-12-08T10:11:06.109218+00:00`  
+**Generated from verified run records:** `2026-12-10T05:58:58.781806+00:00`  
 **Host:** `Linux hope-laptop 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux` | CPU: `AMD A12-9720P RADEON R7, 12 COMPUTE CORES 4C+8G` | RAM: `6.2Gi`  
 **MORK binary:** `/home/hope/Projects/MORK/target/release/mork` (SHA-256 `e33e50905266...`)  
 **Source commits:** `warmr-experiment` `2a59963`, `Pattern-miner-mm2` `153afda`, `MORK` `5464713`  
-**Execution Policy:** `5` independent repetitions per configuration, `180 s` wall-clock timeout per individual run (`900 s` max budget per configuration).  
-**Matrix Totals (`58` planned configurations, `290` planned runs):** `45` Completed (`5/5`), `0` Partial (`1–4/5`), `13` Timeout (`0/5` within `180 s`), `0` Failed; **`225/238`** executed runs completed.
+**Execution Policy:** `5` independent repetitions per configuration; timeout policy: `unlimited` (no arbitrary short timeout terminating deep experiments).  
+**Matrix Totals (`58` planned configurations, `290` planned runs):** `52` Completed (`5/5`), `0` Partial (`1–4/5`), `0` Out of memory, `6` Other unfinished/failed; **`260/266`** executed runs completed.
 
 ## 1. Executive Summary
 
-This report presents the complete, independently validated benchmark comparing **WARMR** (`warmr-experiment` `2a59963`) and **Pattern-miner-mm2** (`Pattern-miner-mm2` `153afda`, standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine across **6 datasets** (`5` to `10,000` facts) and per-dataset required maximum depths (`1–2` through `1–5`).
+This technical report compares **WARMR** (`warmr-experiment` `2a59963`) and **Pattern-miner-mm2** (`Pattern-miner-mm2` `153afda`, standalone `conjunction-expansion-triplet.metta`) on the MORK/MM2 engine across **6 datasets** (`5` to `10,000` facts) and per-dataset required maximum depths (`1–2` through `1–5`), using an **unlimited-timeout execution policy** so deep configurations run until completion or a genuine host resource boundary.
 
-- **Coverage & Execution:** Across `58` planned configurations (`5` repetitions each, `180 s` per-run limit), `45` configurations completed all `5/5` runs, `0` completed partially, and `13` timed out (`0/5` completed). All `6812` pattern instances from completed runs passed independent support validation (`0` mismatches, `0` invalid patterns) under each algorithm's own support definition, and all completed configurations were deterministic across repetitions.
-- **Runtime & Timeout Boundaries:** At depth 1, Pattern-miner-mm2 completed faster than WARMR across all 6 datasets. At deeper relational levels (`Medium d=4`, `Large d=3..4`, `Very Large d=3..5`), WARMR completed `20/21` configurations (including `Medium d=4` and `Large d=4` under the `180 s` limit), whereas Pattern-miner-mm2 completed `25/37` configurations due to exponential connected-triplet expansion and `support-cache` growth.
-- **Peak Memory:** WARMR maintained steady per-run mean peak RSS (`7.91–12.40 MiB`) across all completed depths, while Pattern-miner-mm2 mean peak RSS ranged from `6.74` to `145.30 MiB` depending on `support-cache` and candidate pool size.
-- **Discovery Overlap:** Aligned depth-1 runs (`Small`–`Very Large`) and all `Ugly-sodaDrinker` depths (`1–3`) achieved exact canonical pattern agreement (`J = 1.000`). At `d >= 2` on relational graphs, Jaccard drops because WARMR's tested refinement expands directed chains (and `(# attribute)` constants only), whereas Pattern-miner-mm2 expands arbitrary connected binary-triplet structures.
+- **Coverage & Validation:** `52/58` configurations completed all `5/5` runs (`260` completed runs). All `91665` emitted pattern instances across completed/partial configurations passed independent support validation (`0` mismatches, `0` invalid patterns) under each miner's own semantics.
+- **WARMR Scalability:** WARMR completed `21/21` planned configurations with flat peak RSS (`7.91–19.85 MiB` mean).
+- **Pattern-miner-mm2 Scalability:** Pattern-miner-mm2 completed `31/37` configurations with mean peak RSS from `6.74` to `1495.58 MiB`, faster than WARMR at depth 1 across all 6 datasets while taking minutes-to-hours on relational depths 3–4 (and remaining uncompleted across the 6 heaviest depth 4–5 configs after cancellation at `large__pm__baseline__d4_s5` after `7,981.4 s`).
+- **Discovery Overlap:** Aligned depth-1 runs (`Small`–`Very Large`) and all `Ugly-sodaDrinker` depths (`1–3`) produced exact canonical pattern agreement (`J = 1.000`), whereas deeper relational comparisons (`d >= 2`) diverge due to WARMR's directed-chain and hardcoded `(# attribute)` bias rules vs. Pattern-miner-mm2's connected binary-triplet expansion.
 
 ## 2. Algorithms and Discovery Process
 
@@ -22,9 +22,9 @@ This report presents the complete, independently validated benchmark comparing *
 
 ### WARMR (`warmr-experiment/src/`)
 1. **Declarative Language Bias (`language-bias.metta`):** Compiles `modeh` (`positive_example (+ person)`), `modeb` slot modes (`+` input, `-` output, `#` constant), `determination`, and `type_constant` declarations.
-2. **Level-Wise BFS Refinement (`warmr.metta`, `search-loop.metta`):** Starts from root `(var 0)`. Level 1 instantiates `modeb` predicates (`ref_root_const_bfs`, `ref_root_var_bfs`, `ref_root_unary_bfs`, `ref_root_ternary_var_const_bfs`, `ref_root_4ary_const3_bfs`). Levels 2–8 expand frequent candidates via directed output-variable chaining (`ref_l1_to_l2_chain`..`ref_l7_to_l8_chain`) or ordered `(# attribute)` constant branching (`ref_l1_to_l2_ordered`..`ref_l4_to_l5_ordered`).
-3. **Key-Projected Support (`support-calc.metta`):** Evaluates candidates joined with `(positive_example $k)` and emits `(key_witness $qid $k)`. AtomSpace deduplication collapses multiple matching proofs per key into `1` witness.
-4. **Anti-Monotonic Pruning & Cumulative Emission (`pruning.metta`, `output.metta`):** Infrequent candidates (`< MIN_SUPPORT`) receive `prune_branch` and stop expanding. `emit_warmr_pattern` outputs all frequent patterns across levels `1..MAX_LENGTH`.
+2. **Level-Wise BFS Refinement (`warmr.metta`, `search-loop.metta`):** Starts from root `(var 0)`. Level 1 instantiates `modeb` predicates; Levels 2–8 expand frequent candidates via directed output-variable chaining (`ref_l1_to_l2_chain`..`ref_l7_to_l8_chain`) or ordered `(# attribute)` constant branching (`ref_l1_to_l2_ordered`..`ref_l4_to_l5_ordered`).
+3. **Key-Projected Support (`support-calc.metta`):** Joins candidates with `(positive_example $k)` and deduplicates `(key_witness $qid $k)` in AtomSpace.
+4. **Anti-Monotonic Pruning & Cumulative Emission (`pruning.metta`, `output.metta`):** Infrequent candidates receive `prune_branch`; `emit_warmr_pattern` outputs all frequent patterns across levels `1..MAX_LENGTH`.
 
 ### Pattern-miner-mm2 (`Pattern-miner-mm2/src/freq/`)
 1. **Seed Normalization (`conjunction-expansion-triplet.metta`):** Normalizes `(pattern 0 ($pred $left $right))` seeds with `vars_to_indices` and queues size-1 counting.
@@ -46,44 +46,44 @@ This report presents the complete, independently validated benchmark comparing *
 
 ## 4. Experiment Matrix
 
-Per-dataset depth requirements: **Parent** `[1, 2]`, **Ugly-sodaDrinker** `[1, 2, 3]`, **Small** `[1, 2, 3]`, **Medium** `[1, 2, 3, 4]`, **Large** `[1, 2, 3, 4]`, **Very Large** `[1, 2, 3, 4, 5]`. Each executable `(dataset, algorithm, mode, depth)` cell runs **5 independent repetitions** with a **180 s per-run timeout**.
+Per-dataset depth requirements: **Parent** `[1, 2]`, **Ugly-sodaDrinker** `[1, 2, 3]`, **Small** `[1, 2, 3]`, **Medium** `[1, 2, 3, 4]`, **Large** `[1, 2, 3, 4]`, **Very Large** `[1, 2, 3, 4, 5]`. Each executable configuration schedules **5 independent repetitions**.
 
 ![Dataset Coverage Matrix](../results/final_benchmark/plots/01_dataset_coverage_matrix.png)
 
-![Completed vs Timed-Out Configurations](../results/final_benchmark/plots/02_completed_vs_timeout_configs.png)
+![Completed vs Failed vs Unfinished Configurations](../results/final_benchmark/plots/02_completed_vs_unfinished_configs.png)
 
 | Dataset | Depths Planned | WARMR (native) | PM Baseline | PM Aligned | Total Configs | Completed Runs / Planned |
 |---|---|---|---|---|---:|---:|
 | **Parent** | `[1, 2]` | 2/2 completed | 2/2 completed | Not distinct (equiv. Baseline) | 4 | 20/20 |
 | **Ugly-sodaDrinker** | `[1, 2, 3]` | 3/3 completed | 3/3 completed | Not distinct (equiv. Baseline) | 6 | 30/30 |
 | **Small** | `[1, 2, 3]` | 3/3 completed | 3/3 completed | 3/3 completed | 9 | 45/45 |
-| **Medium** | `[1, 2, 3, 4]` | 4/4 completed | 3/4 completed | 3/4 completed | 12 | 50/60 |
-| **Large** | `[1, 2, 3, 4]` | 4/4 completed | 2/4 completed | 2/4 completed | 12 | 40/60 |
-| **Very Large** | `[1, 2, 3, 4, 5]` | 4/5 completed | 2/5 completed | 2/5 completed | 15 | 40/75 |
+| **Medium** | `[1, 2, 3, 4]` | 4/4 completed | 4/4 completed | 4/4 completed | 12 | 60/60 |
+| **Large** | `[1, 2, 3, 4]` | 4/4 completed | 3/4 completed | 3/4 completed | 12 | 50/60 |
+| **Very Large** | `[1, 2, 3, 4, 5]` | 5/5 completed | 3/5 completed | 3/5 completed | 15 | 55/75 |
 
 ## 5. Depth Semantics
 
 - **WARMR (`--max-length d`):** Explores BFS levels `1..d` and emits `(warmr_pattern ...)` for **every frequent pattern with length `1 <= len <= d`** in a single execution.
-- **Pattern-miner-mm2 (`INPUT MAX-SIZE d`):** Expands candidates from size `1` up to `d` internally (caching all evaluated sizes in `support-cache`), but emits `(expanded-conjunct d ...)` **strictly at exact size `size == d`**. Therefore, cumulative comparison against WARMR at depth `d` requires taking the canonical union of Pattern-miner-mm2 runs across `MAX-SIZE = 1..d`.
+- **Pattern-miner-mm2 (`INPUT MAX-SIZE d`):** Expands candidates from size `1` up to `d` internally (caching all evaluated sizes in `support-cache`), but emits `(expanded-conjunct d ...)` **strictly at exact size `size == d`**. Cumulative comparison at depth `d` takes the canonical union of Pattern-miner-mm2 runs across `MAX-SIZE = 1..d`.
 
 ## 6. Support Definitions
 
-- **WARMR (Key-Projected Support):** Joins candidate literals with `(positive_example $k)` and deduplicates `(key_witness $qid $k)` in AtomSpace. Support equals the count of **distinct matching example keys** (`<= |keys|`).
-- **Pattern-miner-mm2 (Homomorphic Valuation Support):** Uses `count-fast` to count **all complete variable substitutions** satisfying the conjunction in the database. When an entity participates in multiple matching edges, valuation support can exceed key-projected support.
+- **WARMR (Key-Projected Support):** Joins candidate literals with `(positive_example $k)` and deduplicates `(key_witness $qid $k)` in AtomSpace, measuring **distinct matching example keys** (`<= |keys|`).
+- **Pattern-miner-mm2 (Homomorphic Valuation Support):** Uses `count-fast` to count **all complete variable substitutions** satisfying the conjunction across the database.
 
 ## 7. Baseline and Aligned Methodology
 
-- **WARMR Native Reference:** WARMR always executes once per `(dataset, depth)` using its declarative `*_bias.metta` (`mode = native`).
-- **Pattern-miner-mm2 Baseline:** Uses minimal/native relational seeds (`(parent $x $y)` on Parent; 5 `Inheritance` seeds on Ugly-sodaDrinker; `(Parent $x $y)`, `(Friend $x $y)`, `(WorksWith $x $y)` on Small–Very Large).
-- **Pattern-miner-mm2 Aligned:** On `Small`, `Medium`, `Large`, and `Very Large`, adds every `type_constant`-grounded `MemberOf`, `LivesIn`, and `HasSkill` seed from WARMR's `*_bias.metta` (`17`, `28`, `57`, `104` seeds respectively) so depth-1 search spaces match WARMR's bias. On `Parent` and `Ugly-sodaDrinker`, baseline seeds already equal WARMR's full bias, so redundant aligned runs are omitted rather than duplicated.
+- **WARMR Native Reference:** Executes once per `(dataset, depth)` using its declarative `*_bias.metta` (`mode = native`).
+- **Pattern-miner-mm2 Baseline:** Uses native/minimal relational seeds (`(parent $x $y)` on Parent; 5 `Inheritance` seeds on Ugly-sodaDrinker; `(Parent $x $y)`, `(Friend $x $y)`, `(WorksWith $x $y)` on Small–Very Large).
+- **Pattern-miner-mm2 Aligned:** Adds every `type_constant`-grounded `MemberOf`, `LivesIn`, and `HasSkill` seed from WARMR's `*_bias.metta` on `Small` (`17` seeds), `Medium` (`28`), `Large` (`57`), and `Very Large` (`104`). On `Parent` and `Ugly-sodaDrinker`, baseline seeds already match WARMR's full bias, so redundant aligned runs are omitted.
 
 ## 8. Five-Run Execution Methodology
 
-Every executable configuration is scheduled for **5 independent sequential repetitions** (`run_1` through `run_5`) with no parallel worker contention. Each repetition runs in a fresh subprocess with an isolated temporary directory (`TMPDIR`) and saves its exact `stdout.txt`, `stderr.txt`, `time_v.txt`, `execution.log`, `raw_patterns.txt`, `canonical_patterns.json`, and `run_meta.json`. Wall-clock elapsed time is measured with `time.perf_counter()`, while CPU time (`user + sys`) and peak RSS (`1 MiB = 1,024 KiB`) are measured via `/usr/bin/time -v`.
+Every executable configuration runs **5 independent sequential repetitions** (`run_1` through `run_5`) in isolated subprocesses (`start_new_session=True`, isolated `TMPDIR`) with direct-to-disk `stdout.txt`/`stderr.txt` streaming, `/usr/bin/time -v` metrics, and `time.perf_counter()` wall timing.
 
-## 9. Timeout and Failure Handling
+## 9. Long-Running Execution Policy
 
-Each individual repetition has an independent **180-second** wall-clock limit (`start_new_session=True`, terminating the entire process group via `SIGKILL` upon expiration so no child `mork` process survives). Timed-out runs are recorded with `status = "Timeout"` and excluded from completed runtime, memory, and pattern-count statistics. Configurations where `0/5` runs finish are reported as `Timeout (0/5)` with `—` for completed mean/median/range; partial configurations (`1–4/5`) compute statistics strictly over completed runs and are labeled `Partial`.
+The benchmark uses an **unlimited** execution policy for difficult configurations so deep experiments are not artificially cut off by a 60 s or 180 s timer. Live process-group RSS (`VmRSS` summed across `/proc` children) and host `MemAvailable`/`SwapFree` are polled every `5 s`, writing heartbeats to `execution_logs/` and `checkpoints/`. If an algorithm hits a genuine host memory/swap exhaustion boundary (`Out of memory`) or crashes (`Failed`), all partial outputs are preserved in `partial_runs/` and excluded from completed statistics.
 
 ## 10. Runtime Results
 
@@ -122,8 +122,8 @@ Each individual repetition has an independent **180-second** wall-clock limit (`
 | Medium | PM (baseline) | 3 | 6.37 s | 6.26 s–6.56 s | 6.29 s | 128.8 ms | 6.33 s | 5/5 |
 | Medium | PM (aligned) | 3 | 47.90 s | 42.71 s–56.34 s | 45.44 s | 5.95 s | 45.32 s | 5/5 |
 | Medium | WARMR (native) | 4 | 859.1 ms | 752.3 ms–1.24 s | 757.3 ms | 213.5 ms | 0.78 s | 5/5 |
-| Medium | PM (baseline) | 4 | Timeout (>180 s) | — | — | — | — | 0/5 |
-| Medium | PM (aligned) | 4 | Timeout (>180 s) | — | — | — | — | 0/5 |
+| Medium | PM (baseline) | 4 | 9.80 min (587.8 s) | 9.16 min (549.6 s)–10.42 min (625.0 s) | 9.84 min (590.2 s) | 29.41 s | 9.59 min | 5/5 |
+| Medium | PM (aligned) | 4 | 30.07 min (1804.3 s) | 29.53 min (1772.1 s)–30.38 min (1822.7 s) | 30.20 min (1812.2 s) | 21.89 s | 29.98 min | 5/5 |
 | Large | WARMR (native) | 1 | 614.5 ms | 500.5 ms–743.2 ms | 612.3 ms | 92.9 ms | 0.44 s | 5/5 |
 | Large | PM (baseline) | 1 | 51.7 ms | 36.7 ms–63.8 ms | 52.7 ms | 10.2 ms | 0.02 s | 5/5 |
 | Large | PM (aligned) | 1 | 178.6 ms | 150.4 ms–248.2 ms | 158.5 ms | 41.1 ms | 0.10 s | 5/5 |
@@ -131,11 +131,11 @@ Each individual repetition has an independent **180-second** wall-clock limit (`
 | Large | PM (baseline) | 2 | 2.32 s | 2.26 s–2.44 s | 2.29 s | 72.0 ms | 2.27 s | 5/5 |
 | Large | PM (aligned) | 2 | 9.20 s | 8.71 s–9.61 s | 9.31 s | 408.2 ms | 8.99 s | 5/5 |
 | Large | WARMR (native) | 3 | 5.46 s | 5.29 s–5.57 s | 5.52 s | 118.2 ms | 5.43 s | 5/5 |
-| Large | PM (baseline) | 3 | Timeout (>180 s) | — | — | — | — | 0/5 |
-| Large | PM (aligned) | 3 | Timeout (>180 s) | — | — | — | — | 0/5 |
-| Large | WARMR (native) | 4 | 56.29 s | 51.29 s–64.19 s | 54.00 s | 5.68 s | 55.53 s | 5/5 |
-| Large | PM (baseline) | 4 | Timeout (>180 s) | — | — | — | — | 0/5 |
-| Large | PM (aligned) | 4 | Timeout (>180 s) | — | — | — | — | 0/5 |
+| Large | PM (baseline) | 3 | 5.09 min (305.5 s) | 4.89 min (293.1 s)–5.29 min (317.5 s) | 5.04 min (302.4 s) | 9.49 s | 5.02 min | 5/5 |
+| Large | PM (aligned) | 3 | 12.15 min (729.0 s) | 11.83 min (709.8 s)–12.42 min (745.0 s) | 12.25 min (735.1 s) | 15.70 s | 12.09 min | 5/5 |
+| Large | WARMR (native) | 4 | 56.29 s | 51.29 s–1.07 min (64.2 s) | 54.00 s | 5.68 s | 55.53 s | 5/5 |
+| Large | PM (baseline) | 4 | Interrupted (0/5; stopped at 133.02 min (7981.4 s); peak 57.3 MiB) | — | — | — | — | 0/5 |
+| Large | PM (aligned) | 4 | Timeout (0/5; stopped at 3.00 min (180.2 s)) | — | — | — | — | 0/5 |
 | Very Large | WARMR (native) | 1 | 850.8 ms | 740.1 ms–962.2 ms | 898.1 ms | 100.4 ms | 0.77 s | 5/5 |
 | Very Large | PM (baseline) | 1 | 103.4 ms | 38.1 ms–355.9 ms | 41.3 ms | 141.1 ms | 0.03 s | 5/5 |
 | Very Large | PM (aligned) | 1 | 181.2 ms | 178.8 ms–183.9 ms | 181.7 ms | 2.0 ms | 0.17 s | 5/5 |
@@ -143,14 +143,14 @@ Each individual repetition has an independent **180-second** wall-clock limit (`
 | Very Large | PM (baseline) | 2 | 8.35 s | 7.95 s–9.11 s | 8.25 s | 445.9 ms | 8.24 s | 5/5 |
 | Very Large | PM (aligned) | 2 | 33.96 s | 31.63 s–36.82 s | 34.32 s | 2.05 s | 33.23 s | 5/5 |
 | Very Large | WARMR (native) | 3 | 10.34 s | 10.10 s–10.63 s | 10.31 s | 200.0 ms | 10.33 s | 5/5 |
-| Very Large | PM (baseline) | 3 | Timeout (>180 s) | — | — | — | — | 0/5 |
-| Very Large | PM (aligned) | 3 | Timeout (>180 s) | — | — | — | — | 0/5 |
-| Very Large | WARMR (native) | 4 | 106.77 s | 103.75 s–109.82 s | 107.66 s | 2.51 s | 106.59 s | 5/5 |
-| Very Large | PM (baseline) | 4 | Timeout (>180 s) | — | — | — | — | 0/5 |
-| Very Large | PM (aligned) | 4 | Timeout (>180 s) | — | — | — | — | 0/5 |
-| Very Large | WARMR (native) | 5 | Timeout (>180 s) | — | — | — | — | 0/5 |
-| Very Large | PM (baseline) | 5 | Timeout (>180 s) | — | — | — | — | 0/5 |
-| Very Large | PM (aligned) | 5 | Timeout (>180 s) | — | — | — | — | 0/5 |
+| Very Large | PM (baseline) | 3 | 22.61 min (1356.5 s) | 21.68 min (1301.0 s)–23.18 min (1390.9 s) | 22.75 min (1364.8 s) | 33.24 s | 22.44 min | 5/5 |
+| Very Large | PM (aligned) | 3 | 61.50 min (3690.1 s) | 59.99 min (3599.5 s)–64.86 min (3891.4 s) | 61.17 min (3670.2 s) | 1.96 min (117.3 s) | 61.36 min | 5/5 |
+| Very Large | WARMR (native) | 4 | 1.78 min (106.8 s) | 1.73 min (103.8 s)–1.83 min (109.8 s) | 1.79 min (107.7 s) | 2.51 s | 1.78 min | 5/5 |
+| Very Large | PM (baseline) | 4 | Timeout (0/5; stopped at 3.00 min (180.1 s)) | — | — | — | — | 0/5 |
+| Very Large | PM (aligned) | 4 | Timeout (0/5; stopped at 3.01 min (180.4 s)) | — | — | — | — | 0/5 |
+| Very Large | WARMR (native) | 5 | 17.47 min (1048.2 s) | 17.20 min (1032.2 s)–17.62 min (1057.1 s) | 17.54 min (1052.3 s) | 9.63 s | 17.40 min | 5/5 |
+| Very Large | PM (baseline) | 5 | Timeout (0/5; stopped at 3.00 min (180.1 s)) | — | — | — | — | 0/5 |
+| Very Large | PM (aligned) | 5 | Timeout (0/5; stopped at 3.01 min (180.4 s)) | — | — | — | — | 0/5 |
 
 ## 11. Memory Results
 
@@ -189,8 +189,8 @@ Each individual repetition has an independent **180-second** wall-clock limit (`
 | Medium | PM (baseline) | 3 | 9.33 MiB | 9.21–9.40 MiB | 9.35 MiB | 0.08 MiB | 5/5 |
 | Medium | PM (aligned) | 3 | 114.06 MiB | 113.53–114.35 MiB | 114.12 MiB | 0.33 MiB | 5/5 |
 | Medium | WARMR (native) | 4 | 8.00 MiB | 7.82–8.16 MiB | 8.01 MiB | 0.12 MiB | 5/5 |
-| Medium | PM (baseline) | 4 | — | — | — | — | 0/5 |
-| Medium | PM (aligned) | 4 | — | — | — | — | 0/5 |
+| Medium | PM (baseline) | 4 | 39.54 MiB | 38.90–40.35 MiB | 39.34 MiB | 0.65 MiB | 5/5 |
+| Medium | PM (aligned) | 4 | 1389.15 MiB | 1388.93–1389.34 MiB | 1389.17 MiB | 0.20 MiB | 5/5 |
 | Large | WARMR (native) | 1 | 7.91 MiB | 7.82–7.99 MiB | 7.91 MiB | 0.07 MiB | 5/5 |
 | Large | PM (baseline) | 1 | 7.44 MiB | 7.38–7.51 MiB | 7.43 MiB | 0.05 MiB | 5/5 |
 | Large | PM (aligned) | 1 | 7.50 MiB | 7.30–7.62 MiB | 7.52 MiB | 0.12 MiB | 5/5 |
@@ -198,11 +198,11 @@ Each individual repetition has an independent **180-second** wall-clock limit (`
 | Large | PM (baseline) | 2 | 7.83 MiB | 7.76–7.90 MiB | 7.84 MiB | 0.06 MiB | 5/5 |
 | Large | PM (aligned) | 2 | 48.89 MiB | 48.70–49.22 MiB | 48.86 MiB | 0.21 MiB | 5/5 |
 | Large | WARMR (native) | 3 | 8.06 MiB | 8.04–8.09 MiB | 8.05 MiB | 0.03 MiB | 5/5 |
-| Large | PM (baseline) | 3 | — | — | — | — | 0/5 |
-| Large | PM (aligned) | 3 | — | — | — | — | 0/5 |
+| Large | PM (baseline) | 3 | 10.26 MiB | 10.10–10.55 MiB | 10.19 MiB | 0.20 MiB | 5/5 |
+| Large | PM (aligned) | 3 | 471.73 MiB | 470.11–473.67 MiB | 471.41 MiB | 1.40 MiB | 5/5 |
 | Large | WARMR (native) | 4 | 9.31 MiB | 9.08–9.52 MiB | 9.34 MiB | 0.18 MiB | 5/5 |
-| Large | PM (baseline) | 4 | — | — | — | — | 0/5 |
-| Large | PM (aligned) | 4 | — | — | — | — | 0/5 |
+| Large | PM (baseline) | 4 | Interrupted (0/5; stopped at 133.02 min (7981.4 s); peak 57.3 MiB) | — | — | — | 0/5 |
+| Large | PM (aligned) | 4 | Timeout (0/5; stopped at 3.00 min (180.2 s)) | — | — | — | 0/5 |
 | Very Large | WARMR (native) | 1 | 9.84 MiB | 9.73–9.94 MiB | 9.82 MiB | 0.08 MiB | 5/5 |
 | Very Large | PM (baseline) | 1 | 8.20 MiB | 7.99–8.30 MiB | 8.27 MiB | 0.13 MiB | 5/5 |
 | Very Large | PM (aligned) | 1 | 8.21 MiB | 8.12–8.30 MiB | 8.19 MiB | 0.07 MiB | 5/5 |
@@ -210,22 +210,20 @@ Each individual repetition has an independent **180-second** wall-clock limit (`
 | Very Large | PM (baseline) | 2 | 8.38 MiB | 8.31–8.51 MiB | 8.35 MiB | 0.08 MiB | 5/5 |
 | Very Large | PM (aligned) | 2 | 145.30 MiB | 145.21–145.41 MiB | 145.25 MiB | 0.10 MiB | 5/5 |
 | Very Large | WARMR (native) | 3 | 10.38 MiB | 10.36–10.40 MiB | 10.38 MiB | 0.02 MiB | 5/5 |
-| Very Large | PM (baseline) | 3 | — | — | — | — | 0/5 |
-| Very Large | PM (aligned) | 3 | — | — | — | — | 0/5 |
+| Very Large | PM (baseline) | 3 | 10.23 MiB | 9.98–10.43 MiB | 10.23 MiB | 0.17 MiB | 5/5 |
+| Very Large | PM (aligned) | 3 | 1495.58 MiB | 1494.76–1497.65 MiB | 1494.88 MiB | 1.24 MiB | 5/5 |
 | Very Large | WARMR (native) | 4 | 12.40 MiB | 12.25–12.52 MiB | 12.46 MiB | 0.12 MiB | 5/5 |
-| Very Large | PM (baseline) | 4 | — | — | — | — | 0/5 |
-| Very Large | PM (aligned) | 4 | — | — | — | — | 0/5 |
-| Very Large | WARMR (native) | 5 | — | — | — | — | 0/5 |
-| Very Large | PM (baseline) | 5 | — | — | — | — | 0/5 |
-| Very Large | PM (aligned) | 5 | — | — | — | — | 0/5 |
+| Very Large | PM (baseline) | 4 | Timeout (0/5; stopped at 3.00 min (180.1 s)) | — | — | — | 0/5 |
+| Very Large | PM (aligned) | 4 | Timeout (0/5; stopped at 3.01 min (180.4 s)) | — | — | — | 0/5 |
+| Very Large | WARMR (native) | 5 | 19.85 MiB | 19.65–19.99 MiB | 19.86 MiB | 0.14 MiB | 5/5 |
+| Very Large | PM (baseline) | 5 | Timeout (0/5; stopped at 3.00 min (180.1 s)) | — | — | — | 0/5 |
+| Very Large | PM (aligned) | 5 | Timeout (0/5; stopped at 3.01 min (180.4 s)) | — | — | — | 0/5 |
 
 ## 12. Pattern Discovery Results
 
 ![Pattern Count vs Depth](../results/final_benchmark/plots/09_pattern_count_vs_depth.png)
 
 ![Pattern Count vs Dataset Size](../results/final_benchmark/plots/10_pattern_count_vs_dataset_size.png)
-
-Note: For WARMR, `Raw` / `Unique` reflect **cumulative** frequent patterns across `1..d` emitted by that run (`Exact-Depth` column shows `size == d`). For Pattern-miner-mm2, `Raw` / `Unique` reflect **exact-depth** (`size == d`) frequent patterns emitted at `MAX-SIZE = d`.
 
 | Dataset | Algorithm / Mode | Depth | Candidates | Raw Frequent | Unique Canonical | Duplicates | Exact-Depth Unique | Mean (Min–Max) | Deterministic | Completed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -258,8 +256,8 @@ Note: For WARMR, `Raw` / `Unique` reflect **cumulative** frequent patterns acros
 | Medium | PM (baseline) | 3 | 512 | 313 | 184 | 129 | 184 | 184.0 (184–184) | Yes | 5/5 |
 | Medium | PM (aligned) | 3 | 8865 | 3016 | 2445 | 571 | 2445 | 2445.0 (2445–2445) | Yes | 5/5 |
 | Medium | WARMR (native) | 4 | 145 | 145 | 145 | 0 | 81 | 145.0 (145–145) | Yes | 5/5 |
-| Medium | PM (baseline) | 4 | — | — | — | — | — | — | — | 0/5 |
-| Medium | PM (aligned) | 4 | — | — | — | — | — | — | — | 0/5 |
+| Medium | PM (baseline) | 4 | 6256 | 4438 | 1919 | 2519 | 1919 | 1919.0 (1919–1919) | Yes | 5/5 |
+| Medium | PM (aligned) | 4 | 138834 | 50610 | 30247 | 20363 | 30247 | 30247.0 (30247–30247) | Yes | 5/5 |
 | Large | WARMR (native) | 1 | 57 | 57 | 57 | 0 | 57 | 57.0 (57–57) | Yes | 5/5 |
 | Large | PM (baseline) | 1 | 3 | 3 | 3 | 0 | 3 | 3.0 (3–3) | Yes | 5/5 |
 | Large | PM (aligned) | 1 | 57 | 57 | 57 | 0 | 57 | 57.0 (57–57) | Yes | 5/5 |
@@ -267,11 +265,11 @@ Note: For WARMR, `Raw` / `Unique` reflect **cumulative** frequent patterns acros
 | Large | PM (baseline) | 2 | 51 | 35 | 32 | 3 | 32 | 32.0 (32–32) | Yes | 5/5 |
 | Large | PM (aligned) | 2 | 2022 | 552 | 549 | 3 | 549 | 549.0 (549–549) | Yes | 5/5 |
 | Large | WARMR (native) | 3 | 93 | 93 | 93 | 0 | 27 | 93.0 (93–93) | Yes | 5/5 |
-| Large | PM (baseline) | 3 | — | — | — | — | — | — | — | 0/5 |
-| Large | PM (aligned) | 3 | — | — | — | — | — | — | — | 0/5 |
+| Large | PM (baseline) | 3 | 568 | 543 | 328 | 215 | 328 | 328.0 (328–328) | Yes | 5/5 |
+| Large | PM (aligned) | 3 | 33450 | 10450 | 9171 | 1279 | 9171 | 9171.0 (9171–9171) | Yes | 5/5 |
 | Large | WARMR (native) | 4 | 174 | 174 | 174 | 0 | 81 | 174.0 (174–174) | Yes | 5/5 |
-| Large | PM (baseline) | 4 | — | — | — | — | — | — | — | 0/5 |
-| Large | PM (aligned) | 4 | — | — | — | — | — | — | — | 0/5 |
+| Large | PM (baseline) | 4 | — | — | — | — | — | — | — | 0/5 (Interrupted) |
+| Large | PM (aligned) | 4 | — | — | — | — | — | — | — | 0/5 (Timeout) |
 | Very Large | WARMR (native) | 1 | 104 | 104 | 104 | 0 | 104 | 104.0 (104–104) | Yes | 5/5 |
 | Very Large | PM (baseline) | 1 | 3 | 3 | 3 | 0 | 3 | 3.0 (3–3) | Yes | 5/5 |
 | Very Large | PM (aligned) | 1 | 104 | 104 | 104 | 0 | 104 | 104.0 (104–104) | Yes | 5/5 |
@@ -279,18 +277,18 @@ Note: For WARMR, `Raw` / `Unique` reflect **cumulative** frequent patterns acros
 | Very Large | PM (baseline) | 2 | 51 | 30 | 27 | 3 | 27 | 27.0 (27–27) | Yes | 5/5 |
 | Very Large | PM (aligned) | 2 | 6111 | 976 | 973 | 3 | 973 | 973.0 (973–973) | Yes | 5/5 |
 | Very Large | WARMR (native) | 3 | 140 | 140 | 140 | 0 | 27 | 140.0 (140–140) | Yes | 5/5 |
-| Very Large | PM (baseline) | 3 | — | — | — | — | — | — | — | 0/5 |
-| Very Large | PM (aligned) | 3 | — | — | — | — | — | — | — | 0/5 |
+| Very Large | PM (baseline) | 3 | 541 | 475 | 282 | 193 | 282 | 282.0 (282–282) | Yes | 5/5 |
+| Very Large | PM (aligned) | 3 | 104678 | 17873 | 15855 | 2018 | 15855 | 15855.0 (15855–15855) | Yes | 5/5 |
 | Very Large | WARMR (native) | 4 | 221 | 221 | 221 | 0 | 81 | 221.0 (221–221) | Yes | 5/5 |
-| Very Large | PM (baseline) | 4 | — | — | — | — | — | — | — | 0/5 |
-| Very Large | PM (aligned) | 4 | — | — | — | — | — | — | — | 0/5 |
-| Very Large | WARMR (native) | 5 | — | — | — | — | — | — | — | 0/5 |
-| Very Large | PM (baseline) | 5 | — | — | — | — | — | — | — | 0/5 |
-| Very Large | PM (aligned) | 5 | — | — | — | — | — | — | — | 0/5 |
+| Very Large | PM (baseline) | 4 | — | — | — | — | — | — | — | 0/5 (Timeout) |
+| Very Large | PM (aligned) | 4 | — | — | — | — | — | — | — | 0/5 (Timeout) |
+| Very Large | WARMR (native) | 5 | 464 | 464 | 464 | 0 | 243 | 464.0 (464–464) | Yes | 5/5 |
+| Very Large | PM (baseline) | 5 | — | — | — | — | — | — | — | 0/5 (Timeout) |
+| Very Large | PM (aligned) | 5 | — | — | — | — | — | — | — | 0/5 (Timeout) |
 
 ## 13. Exact-Depth versus Cumulative Results
 
-To illustrate the distinction between candidate evaluation, exact-depth emission, and cumulative emission on **Parent (`d=2, s=1`)**: WARMR inspects `2` candidates (`1` at L1 + `1` at L2) and emits `1` exact depth-2 pattern and `2` cumulative patterns (`1..2`). Pattern-miner-mm2 (`d=2`) evaluates `7` candidates in `support-cache` and emits `4` raw (`3` unique, `1` duplicate) exact depth-2 patterns; unioning PM `d=1` and `d=2` yields `4` unique cumulative patterns.
+On **Parent (`d=2, s=1`)**: WARMR inspects `2` candidates (`1` at L1 + `1` at L2) and emits `1` exact depth-2 pattern and `2` cumulative patterns (`1..2`). Pattern-miner-mm2 (`d=2`) evaluates `7` candidates in `support-cache` and emits `4` raw (`3` unique, `1` duplicate) exact depth-2 patterns; unioning PM `d=1` and `d=2` yields `4` unique cumulative patterns.
 
 ## 14. Pattern Overlap and Jaccard
 
@@ -328,62 +326,60 @@ To illustrate the distinction between candidate evaluation, exact-depth emission
 | Medium | baseline | 2 | cumulative | 37 | 29 / 26 (3) | 12 | 25 | 14 | 51 | 0.235 | PARTIALLY SAME |
 | Medium | baseline | 3 | exact_depth | 27 | 313 / 184 (129) | 27 | 0 | 157 | 184 | 0.147 | PARTIALLY SAME |
 | Medium | baseline | 3 | cumulative | 64 | 342 / 210 (132) | 39 | 25 | 171 | 235 | 0.166 | PARTIALLY SAME |
-| Medium | baseline | 4 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
-| Medium | baseline | 4 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
+| Medium | baseline | 4 | exact_depth | 81 | 4438 / 1919 (2519) | 81 | 0 | 1838 | 1919 | 0.042 | PARTIALLY SAME |
+| Medium | baseline | 4 | cumulative | 145 | 4780 / 2129 (2651) | 120 | 25 | 2009 | 2154 | 0.056 | PARTIALLY SAME |
 | Medium | aligned | 1 | exact_depth | 28 | 28 / 28 (0) | 28 | 0 | 0 | 28 | 1.000 | SAME |
 | Medium | aligned | 1 | cumulative | 28 | 28 / 28 (0) | 28 | 0 | 0 | 28 | 1.000 | SAME |
 | Medium | aligned | 2 | exact_depth | 9 | 250 / 247 (3) | 9 | 0 | 238 | 247 | 0.036 | PARTIALLY SAME |
 | Medium | aligned | 2 | cumulative | 37 | 278 / 275 (3) | 37 | 0 | 238 | 275 | 0.135 | PARTIALLY SAME |
 | Medium | aligned | 3 | exact_depth | 27 | 3016 / 2445 (571) | 27 | 0 | 2418 | 2445 | 0.011 | PARTIALLY SAME |
 | Medium | aligned | 3 | cumulative | 64 | 3294 / 2720 (574) | 64 | 0 | 2656 | 2720 | 0.024 | PARTIALLY SAME |
-| Medium | aligned | 4 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
-| Medium | aligned | 4 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
+| Medium | aligned | 4 | exact_depth | 81 | 50610 / 30247 (20363) | 81 | 0 | 30166 | 30247 | 0.003 | PARTIALLY SAME |
+| Medium | aligned | 4 | cumulative | 145 | 53904 / 32967 (20937) | 145 | 0 | 32822 | 32967 | 0.004 | PARTIALLY SAME |
 | Large | baseline | 1 | exact_depth | 57 | 3 / 3 (0) | 3 | 54 | 0 | 57 | 0.053 | PARTIALLY SAME |
 | Large | baseline | 1 | cumulative | 57 | 3 / 3 (0) | 3 | 54 | 0 | 57 | 0.053 | PARTIALLY SAME |
 | Large | baseline | 2 | exact_depth | 9 | 35 / 32 (3) | 9 | 0 | 23 | 32 | 0.281 | PARTIALLY SAME |
 | Large | baseline | 2 | cumulative | 66 | 38 / 35 (3) | 12 | 54 | 23 | 89 | 0.135 | PARTIALLY SAME |
-| Large | baseline | 3 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
-| Large | baseline | 3 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
-| Large | baseline | 4 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
+| Large | baseline | 3 | exact_depth | 27 | 543 / 328 (215) | 27 | 0 | 301 | 328 | 0.082 | PARTIALLY SAME |
+| Large | baseline | 3 | cumulative | 93 | 581 / 363 (218) | 39 | 54 | 324 | 417 | 0.094 | PARTIALLY SAME |
+| Large | baseline | 4 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Interrupted) |
 | Large | baseline | 4 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
 | Large | aligned | 1 | exact_depth | 57 | 57 / 57 (0) | 57 | 0 | 0 | 57 | 1.000 | SAME |
 | Large | aligned | 1 | cumulative | 57 | 57 / 57 (0) | 57 | 0 | 0 | 57 | 1.000 | SAME |
 | Large | aligned | 2 | exact_depth | 9 | 552 / 549 (3) | 9 | 0 | 540 | 549 | 0.016 | PARTIALLY SAME |
 | Large | aligned | 2 | cumulative | 66 | 609 / 606 (3) | 66 | 0 | 540 | 606 | 0.109 | PARTIALLY SAME |
-| Large | aligned | 3 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
-| Large | aligned | 3 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
+| Large | aligned | 3 | exact_depth | 27 | 10450 / 9171 (1279) | 27 | 0 | 9144 | 9171 | 0.003 | PARTIALLY SAME |
+| Large | aligned | 3 | cumulative | 93 | 11059 / 9777 (1282) | 93 | 0 | 9684 | 9777 | 0.010 | PARTIALLY SAME |
 | Large | aligned | 4 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
 | Large | aligned | 4 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
 | Very Large | baseline | 1 | exact_depth | 104 | 3 / 3 (0) | 3 | 101 | 0 | 104 | 0.029 | PARTIALLY SAME |
 | Very Large | baseline | 1 | cumulative | 104 | 3 / 3 (0) | 3 | 101 | 0 | 104 | 0.029 | PARTIALLY SAME |
 | Very Large | baseline | 2 | exact_depth | 9 | 30 / 27 (3) | 9 | 0 | 18 | 27 | 0.333 | PARTIALLY SAME |
 | Very Large | baseline | 2 | cumulative | 113 | 33 / 30 (3) | 12 | 101 | 18 | 131 | 0.092 | PARTIALLY SAME |
-| Very Large | baseline | 3 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
-| Very Large | baseline | 3 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
+| Very Large | baseline | 3 | exact_depth | 27 | 475 / 282 (193) | 27 | 0 | 255 | 282 | 0.096 | PARTIALLY SAME |
+| Very Large | baseline | 3 | cumulative | 140 | 508 / 312 (196) | 39 | 101 | 273 | 413 | 0.094 | PARTIALLY SAME |
 | Very Large | baseline | 4 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
 | Very Large | baseline | 4 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
-| Very Large | baseline | 5 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Timeout / Timeout) |
-| Very Large | baseline | 5 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Timeout / Incomplete) |
+| Very Large | baseline | 5 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
+| Very Large | baseline | 5 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
 | Very Large | aligned | 1 | exact_depth | 104 | 104 / 104 (0) | 104 | 0 | 0 | 104 | 1.000 | SAME |
 | Very Large | aligned | 1 | cumulative | 104 | 104 / 104 (0) | 104 | 0 | 0 | 104 | 1.000 | SAME |
 | Very Large | aligned | 2 | exact_depth | 9 | 976 / 973 (3) | 9 | 0 | 964 | 973 | 0.009 | PARTIALLY SAME |
 | Very Large | aligned | 2 | cumulative | 113 | 1080 / 1077 (3) | 113 | 0 | 964 | 1077 | 0.105 | PARTIALLY SAME |
-| Very Large | aligned | 3 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
-| Very Large | aligned | 3 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
+| Very Large | aligned | 3 | exact_depth | 27 | 17873 / 15855 (2018) | 27 | 0 | 15828 | 15855 | 0.002 | PARTIALLY SAME |
+| Very Large | aligned | 3 | cumulative | 140 | 18953 / 16932 (2021) | 140 | 0 | 16792 | 16932 | 0.008 | PARTIALLY SAME |
 | Very Large | aligned | 4 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
 | Very Large | aligned | 4 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
-| Very Large | aligned | 5 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Timeout / Timeout) |
-| Very Large | aligned | 5 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Timeout / Incomplete) |
+| Very Large | aligned | 5 | exact_depth | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Timeout) |
+| Very Large | aligned | 5 | cumulative | — | — | — | — | — | — | — | NOT COMPARABLE (Completed / Incomplete) |
 
 ## 15. Discovery-Gap Explanation
 
-Verified code and data causes explaining differences between WARMR and Pattern-miner-mm2 outputs:
-
-1. **Seed vs. Bias Asymmetry (`Baseline` mode, `Small`–`Very Large`):** Baseline PM runs with 3 relational seeds (`Parent`, `Friend`, `WorksWith`), whereas WARMR's `*_bias.metta` also declares `MemberOf`, `LivesIn`, and `HasSkill` constants. Because `small.metta` contains only those 3 constant predicates, baseline PM finds `0` patterns (`J = 0.000` at d=1).
-2. **Hardcoded `(# attribute)` in Tested WARMR (`search-loop.metta`):** Rules `ref_l1_to_l2_ordered`..`ref_l4_to_l5_ordered` hardcode `(allowed_body_predicate positive_example $p2 ((+ $ptype) (# attribute)))` and `(valid_constant attribute $c2)`. Thus WARMR expands multi-constant combinations on `Ugly-sodaDrinker` (`attribute`), but expands `0` Level-2+ constant combinations on `Small`–`Very Large` (`org`, `location`, `skill`).
-3. **Directed Chain Refinement vs. Connected Triplet Expansion:** WARMR refines binary `(-)` relations solely via `ref_l1_to_l2_chain`..`ref_l7_to_l8_chain` (`(var 0)->(var 1)->...`), whereas `conjunction-expansion-triplet.metta` pairs frequent conjuncts with base triplets across connected existing/fresh/constant slots (generating fan-out, in-branch, reverse-edge, parallel-edge, and self-loop structures).
-4. **Pre-Alpha Sorting Duplicates (`utils.metta`):** Pattern-miner-mm2 runs `sort-atom` before alpha-renaming (`indices_to_vars` -> `vars_to_indices`), emitting isomorphic chain/star duplicates when variable numbering differs.
-5. **Support Semantics Divergence:** WARMR deduplicates key witnesses (`distinct keys`); Pattern-miner-mm2 counts all homomorphic valuations (`count-fast`).
+1. **Seed vs. Bias Asymmetry (`Baseline` mode, `Small`–`Very Large`):** Baseline PM runs with 3 relational seeds (`Parent`, `Friend`, `WorksWith`), whereas WARMR's `*_bias.metta` also declares `MemberOf`, `LivesIn`, and `HasSkill` constants.
+2. **Hardcoded `(# attribute)` in Tested WARMR (`search-loop.metta`):** Rules `ref_l1_to_l2_ordered`..`ref_l4_to_l5_ordered` hardcode `(# attribute)`, expanding multi-constant combinations on `Ugly-sodaDrinker` but `0` Level-2+ constant combinations on `org`/`location`/`skill` biases.
+3. **Directed Chain Refinement vs. Connected Triplet Expansion:** WARMR refines binary relations via directed linear chains (`ref_l1_to_l2_chain`..`ref_l7_to_l8_chain`), whereas `conjunction-expansion-triplet.metta` pairs frequent conjuncts across connected existing/fresh/constant slots.
+4. **Pre-Alpha Sorting Duplicates (`utils.metta`):** Sorting literals before alpha-renaming leaves isomorphic variable renumberings distinct in PM's raw output.
+5. **Support Semantics Divergence:** Key-projected witness counts (WARMR) vs. full homomorphic valuations (PM `count-fast`).
 
 | Pair (`dataset / mode / depth`) | Exact-Depth (W / PM / Shared / J) | Cumulative (W / PM / Shared / J) | Primary Cause | Verified Explanation |
 |---|---|---|---|---|
@@ -396,29 +392,29 @@ Verified code and data causes explaining differences between WARMR and Pattern-m
 | `medium__baseline__d1_s5` | 28 / 3 / 3 / 0.107 | 28 / 3 / 3 / 0.107 | `seed_vs_bias_asymmetry` | Baseline PM uses only 3 relational seeds while WARMR searches all 6 predicates + constants (25 constant patterns omitted by baseline PM). |
 | `medium__baseline__d2_s5` | 9 / 23 / 9 / 0.391 | 37 / 26 / 12 / 0.235 | `warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate` | Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Baseline PM also omits 25 level-1 constant patterns declared in WARMR bias. PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization. |
 | `medium__baseline__d3_s5` | 27 / 184 / 27 / 0.147 | 64 / 210 / 39 / 0.166 | `warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate` | Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Baseline PM also omits 25 level-1 constant patterns declared in WARMR bias. PM emitted 132 isomorphic duplicate(s) due to sorting before alpha-normalization. |
-| `medium__baseline__d4_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
+| `medium__baseline__d4_s5` | 81 / 1919 / 81 / 0.042 | 145 / 2129 / 120 / 0.056 | `warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate` | Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Baseline PM also omits 25 level-1 constant patterns declared in WARMR bias. PM emitted 2651 isomorphic duplicate(s) due to sorting before alpha-normalization. |
 | `medium__aligned__d2_s5` | 9 / 247 / 9 / 0.036 | 37 / 275 / 37 / 0.135 | `warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate` | WARMR search-loop.metta hardcodes (# attribute) in ref_l1_to_l2_ordered..l4_to_l5_ordered, so it expands 0 org/location/skill constant pairs at depth>=2, whereas aligned PM expands both relational and constant conjunctions. Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization. |
 | `medium__aligned__d3_s5` | 27 / 2445 / 27 / 0.011 | 64 / 2720 / 64 / 0.024 | `warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate` | WARMR search-loop.metta hardcodes (# attribute) in ref_l1_to_l2_ordered..l4_to_l5_ordered, so it expands 0 org/location/skill constant pairs at depth>=2, whereas aligned PM expands both relational and constant conjunctions. Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. PM emitted 574 isomorphic duplicate(s) due to sorting before alpha-normalization. |
-| `medium__aligned__d4_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
+| `medium__aligned__d4_s5` | 81 / 30247 / 81 / 0.003 | 145 / 32967 / 145 / 0.004 | `warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate` | WARMR search-loop.metta hardcodes (# attribute) in ref_l1_to_l2_ordered..l4_to_l5_ordered, so it expands 0 org/location/skill constant pairs at depth>=2, whereas aligned PM expands both relational and constant conjunctions. Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. PM emitted 20937 isomorphic duplicate(s) due to sorting before alpha-normalization. |
 | `large__baseline__d1_s5` | 57 / 3 / 3 / 0.053 | 57 / 3 / 3 / 0.053 | `seed_vs_bias_asymmetry` | Baseline PM uses only 3 relational seeds while WARMR searches all 6 predicates + constants (54 constant patterns omitted by baseline PM). |
 | `large__baseline__d2_s5` | 9 / 32 / 9 / 0.281 | 66 / 35 / 12 / 0.135 | `warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate` | Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta. Baseline PM also omits 54 level-1 constant patterns declared in WARMR bias. PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization. |
-| `large__baseline__d3_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
-| `large__baseline__d4_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
+| `large__baseline__d3_s5` | 27 / 328 / 27 / 0.082 | 93 / 363 / 39 / 0.094 | `warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate` | Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta. Baseline PM also omits 54 level-1 constant patterns declared in WARMR bias. PM emitted 218 isomorphic duplicate(s) due to sorting before alpha-normalization. |
+| `large__baseline__d4_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Interrupted. |
 | `large__aligned__d2_s5` | 9 / 549 / 9 / 0.016 | 66 / 606 / 66 / 0.109 | `warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate` | WARMR search-loop.metta hardcodes (# attribute) in ref_l1_to_l2_ordered..l4_to_l5_ordered, so it expands 0 org/location/skill constant pairs at depth>=2, whereas aligned PM expands both relational and constant conjunctions. Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta. PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization. |
-| `large__aligned__d3_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
+| `large__aligned__d3_s5` | 27 / 9171 / 27 / 0.003 | 93 / 9777 / 93 / 0.010 | `warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate` | WARMR search-loop.metta hardcodes (# attribute) in ref_l1_to_l2_ordered..l4_to_l5_ordered, so it expands 0 org/location/skill constant pairs at depth>=2, whereas aligned PM expands both relational and constant conjunctions. Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Also includes 5 self-loop pairs triggered by synthetic (Friend person_0000 person_0000) in large.metta. PM emitted 1282 isomorphic duplicate(s) due to sorting before alpha-normalization. |
 | `large__aligned__d4_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
 | `very_large__baseline__d1_s5` | 104 / 3 / 3 / 0.029 | 104 / 3 / 3 / 0.029 | `seed_vs_bias_asymmetry` | Baseline PM uses only 3 relational seeds while WARMR searches all 6 predicates + constants (101 constant patterns omitted by baseline PM). |
 | `very_large__baseline__d2_s5` | 9 / 27 / 9 / 0.333 | 113 / 30 / 12 / 0.092 | `warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate` | Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Baseline PM also omits 101 level-1 constant patterns declared in WARMR bias. PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization. |
-| `very_large__baseline__d3_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
+| `very_large__baseline__d3_s5` | 27 / 282 / 27 / 0.096 | 140 / 312 / 39 / 0.094 | `warmr_chain_only_vs_pm_branching; seed_vs_bias_asymmetry; pm_sort_before_alpha_duplicate` | Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. Baseline PM also omits 101 level-1 constant patterns declared in WARMR bias. PM emitted 196 isomorphic duplicate(s) due to sorting before alpha-normalization. |
 | `very_large__baseline__d4_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
-| `very_large__baseline__d5_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Timeout, PM=Timeout. |
+| `very_large__baseline__d5_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
 | `very_large__aligned__d2_s5` | 9 / 973 / 9 / 0.009 | 113 / 1077 / 113 / 0.105 | `warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate` | WARMR search-loop.metta hardcodes (# attribute) in ref_l1_to_l2_ordered..l4_to_l5_ordered, so it expands 0 org/location/skill constant pairs at depth>=2, whereas aligned PM expands both relational and constant conjunctions. Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. PM emitted 3 isomorphic duplicate(s) due to sorting before alpha-normalization. |
-| `very_large__aligned__d3_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
+| `very_large__aligned__d3_s5` | 27 / 15855 / 27 / 0.002 | 140 / 16932 / 140 / 0.008 | `warmr_hardcoded_attribute_type; warmr_chain_only_vs_pm_branching; pm_sort_before_alpha_duplicate` | WARMR search-loop.metta hardcodes (# attribute) in ref_l1_to_l2_ordered..l4_to_l5_ordered, so it expands 0 org/location/skill constant pairs at depth>=2, whereas aligned PM expands both relational and constant conjunctions. Tested WARMR binary-relation refinement emits directed chains only; PM expands connected slot pairings including observed fan-out, in-branch, reverse-edge, and parallel-edge structures. PM emitted 2021 isomorphic duplicate(s) due to sorting before alpha-normalization. |
 | `very_large__aligned__d4_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
-| `very_large__aligned__d5_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Timeout, PM=Timeout. |
+| `very_large__aligned__d5_s5` | Not comparable | Not comparable | `execution_limit_or_timeout` | Incomplete pair: WARMR=Completed, PM=Timeout. |
 
 ### Controlled Oracle & Expressiveness Checks
-- **Independent Support Validation:** `6812` pattern instances validated across `45` configurations (`0` mismatches, `0` invalid).
+- **Independent Support Validation:** `91665` pattern instances validated across `52` configurations (`0` mismatches, `0` invalid).
 - **SWI-Prolog Oracle (`Parent`):** Confirms `3` complete substitutions matching `2` distinct keys (`[abel, bereket]`).
 
 ## 16. Representative Exact Outputs
@@ -454,28 +450,24 @@ Verified code and data causes explaining differences between WARMR and Pattern-m
 
 ![Memory Scalability](../results/final_benchmark/plots/08_memory_scalability.png)
 
-- **Dataset Size Scaling (`Small` 100 → `Very Large` 10,000):** At depth 1, both algorithms scale smoothly sub-second. At depth 2+, WARMR's key-witness cleanup keeps peak RSS nearly constant (`~8–10.5 MiB`), whereas Pattern-miner-mm2 aligned mode materializes thousands of `support-cache` entries (`145+ MiB` at `Very Large d=2`) and hits the 180 s ceiling at `d >= 3` on `Large` and `Very Large`.
-- **Depth Scaling:** Under the 180 s limit, WARMR's chain-only search completes `Medium d=4`, `Large d=4`, and deeper levels up to its combinatorial/evaluation boundary on `Very Large`. Pattern-miner-mm2's connected-triplet branching expands rapidly with depth (`d=1..3` on `Small`/`Medium`, `d=1..2` on `Large`/`Very Large`).
+- **Dataset Size Scaling:** At depth 1, both miners scale smoothly sub-second. At depth 2+, WARMR maintains flat peak RSS via key-witness cleanup, whereas Pattern-miner-mm2 aligned mode materializes thousands of `support-cache` entries and scales steeply with candidate count.
+- **Depth Scaling:** Under unlimited timeout, WARMR scales up to the deepest chain levels with minimal memory growth, while Pattern-miner-mm2's connected-triplet branching drives steep runtime and AtomSpace memory growth at depths 3–5.
 
 ## 18. Statistical Limitations
 
-1. **Sample Size (`n=5`):** Five sequential repetitions characterize typical run variance and min–max range on a dedicated host, not asymptotic tail distributions across heterogeneous loads.
-2. **Timer Quantization:** `/usr/bin/time -v` quantizes user/system CPU time to `0.01 s`, so sub-10 ms runs appear as `<0.01 s` (`0.0`). Wall-clock time via `time.perf_counter()` is therefore the primary timing metric.
-3. **Asymmetric Candidate Spaces (`d >= 2`):** At `d >= 2`, runtime and memory reflect different search spaces (WARMR chains vs PM connected triplets) and different support operators (key projection vs full valuation counting).
-4. **Censored Timeouts:** Timed-out cells (`>180 s`) are right-censored and excluded from mean/median calculations.
+1. **Sample Size (`n=5`):** Five sequential repetitions capture typical run-to-run variance on this host (`6.2 GiB` RAM) rather than asymptotic tail distributions.
+2. **Timer Quantization:** `/usr/bin/time -v` quantizes CPU time to `0.01 s`, so sub-10 ms runs read `<0.01 s` (`0.0`). Wall-clock `perf_counter()` is the primary timing metric.
+3. **Asymmetric Search Spaces (`d >= 2`):** At `d >= 2`, runtime/RSS reflect different candidate generators and different support definitions.
+4. **Resource-Bounded Failures:** Configurations hitting host RAM+Swap limits are excluded from completed averages and documented separately.
 
 ## 19. Conclusions
 
-Conclusions apply strictly to the tested hardware (`AMD A12-9720P RADEON R7, 12 COMPUTE CORES 4C+8G`, `6.2Gi` RAM), MORK build (`e33e50905266`), commits (`warmr-experiment` `2a59963`, `Pattern-miner-mm2` `153afda`), 6 benchmark datasets, per-dataset depth matrix, and `180 s` timeout:
-
-1. **Execution Completeness:** The 180 s per-run timeout expands WARMR's completed coverage to deeper configurations (such as `Large d=4`) while clearly delineating Pattern-miner-mm2's scalability frontier on dense graphs (`Large d=3..4`, `Very Large d=3..5`).
-2. **Memory Stability vs. Cache Growth:** WARMR's witness cleanup preserves low, flat peak RSS across depths, whereas Pattern-miner-mm2 trades memory (`support-cache`) and runtime for broader connected-triplet structural exploration.
-3. **Semantic & Structural Fidelity:** Both miners validate cleanly against their own mathematical definitions (`0` support mismatches across all checked outputs), confirming that observed discovery differences arise from language bias, refinement operators, canonicalization ordering, and support definitions rather than implementation bugs.
+Conclusions apply strictly to the tested hardware (`AMD A12-9720P RADEON R7, 12 COMPUTE CORES 4C+8G`, `6.2Gi` RAM), MORK build (`e33e50905266`), commits (`warmr-experiment` `2a59963`, `Pattern-miner-mm2` `153afda`), 6 benchmark datasets, per-dataset depth matrix, and `unlimited` execution policy.
 
 ## 20. Reproducibility Instructions
 
 ```bash
-python3 scripts/run_benchmark_suite.py --reps 5 --timeout 180
+python3 scripts/run_benchmark_suite.py --reps 5 --timeout 0
 python3 scripts/analyze_and_report.py
 python3 scripts/run_controlled_and_expressiveness.py
 MPLCONFIGDIR=/tmp/mpl python3 scripts/generate_benchmark_plots.py
@@ -484,9 +476,23 @@ python3 scripts/generate_docs.py
 
 ## 21. Raw Result Locations
 
-- **Configuration & Environment:** `results/final_benchmark/configuration/` (`experiment_matrix.json`, `benchmark_settings.json`, `environment.json`)
-- **Per-Run Raw Artifacts:** `results/final_benchmark/raw_runs/<dataset>/<algorithm>/[mode/]depth_<d>/run_<1..5>/` (`run_meta.json`, `stdout.txt`, `stderr.txt`, `time_v.txt`, `execution.log`, `raw_patterns.txt`, `canonical_patterns.json`)
-- **Evaluated Patterns & Validation:** `results/final_benchmark/evaluated_patterns/` (`canonical_sets/`, `pattern_differences/`, `support_validation/`, `jaccard_results/`)
-- **Aggregated Summaries:** `results/final_benchmark/summary/` (`run_summary.json`, `configuration_summary.csv|json`, `dataset_summary.csv|json`, `depth_summary.csv|json`, `comparison_summary.csv|json`)
-- **Figures:** `results/final_benchmark/plots/`
+- **Configuration & Environment:** `results/final_benchmark/configuration/`
+- **Per-Run Raw Artifacts:** `results/final_benchmark/raw_runs/<dataset>/<algorithm>/[mode/]depth_<d>/run_<1..5>/`
+- **Live Execution Logs & Checkpoints:** `results/final_benchmark/execution_logs/`, `results/final_benchmark/checkpoints/`, `results/final_benchmark/partial_runs/`
+- **Evaluated Patterns & Validation:** `results/final_benchmark/evaluated_patterns/`
+- **Aggregated Summaries:** `results/final_benchmark/summary/`
+- **Figures & Failure Reports:** `results/final_benchmark/plots/`, `results/final_benchmark/reports/`
 - **Historical Archive (Superseded):** `results/archive/`
+
+## 22. Failed, Interrupted, and Unfinished Configurations
+
+Total non-completed configurations: **`6`** (all excluded from completed-run means/medians):
+
+| Experiment ID | Dataset | Algorithm / Mode | Depth | Status | Completed / Executed / Planned | Elapsed at Stop | Peak RSS | Reason |
+|---|---|---|---:|---|---|---:|---:|---|
+| `large__pm__baseline__d4_s5` | Large | Pattern-miner-mm2 (baseline) | 4 | Interrupted | 0 / 1 / 5 | 133.02 min (7981.4 s) | 57.30 MiB | Cancelled/stopped by user after 7,981.36 s (2h 13m) during unlimited-timeout run_1 (peak RSS 58,680 KB / 57.30 MiB; prior Dec 8 180 s run also timed out at 180.10 s) |
+| `large__pm__aligned__d4_s5` | Large | Pattern-miner-mm2 (aligned) | 4 | Timeout | 0 / 1 / 5 | 3.00 min (180.2 s) | — | Prior 180 s run timed out at 180.21 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5) |
+| `very_large__pm__baseline__d4_s5` | Very Large | Pattern-miner-mm2 (baseline) | 4 | Timeout | 0 / 1 / 5 | 3.00 min (180.1 s) | — | Prior 180 s run timed out at 180.10 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5) |
+| `very_large__pm__aligned__d4_s5` | Very Large | Pattern-miner-mm2 (aligned) | 4 | Timeout | 0 / 1 / 5 | 3.01 min (180.4 s) | — | Prior 180 s run timed out at 180.35 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5) |
+| `very_large__pm__baseline__d5_s5` | Very Large | Pattern-miner-mm2 (baseline) | 5 | Timeout | 0 / 1 / 5 | 3.00 min (180.1 s) | — | Prior 180 s run timed out at 180.10 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5) |
+| `very_large__pm__aligned__d5_s5` | Very Large | Pattern-miner-mm2 (aligned) | 5 | Timeout | 0 / 1 / 5 | 3.01 min (180.4 s) | — | Prior 180 s run timed out at 180.40 s; unlimited-timeout rerun was not executed (queue stopped/cancelled by user during large__pm__baseline__d4_s5) |

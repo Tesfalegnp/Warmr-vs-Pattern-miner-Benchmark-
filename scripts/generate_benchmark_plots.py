@@ -4,7 +4,7 @@ scripts/generate_benchmark_plots.py
 
 Generates all 12 benchmark charts plus the conceptual architecture diagram
 strictly from verified structured outputs in results/final_benchmark/summary/.
-Never fabricates measurements or treats timeouts as zero runtime/patterns.
+Never fabricates measurements or treats unfinished/failed/OOM runs as zero.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Tuple
 
 import matplotlib
 matplotlib.use("Agg")
@@ -39,7 +39,8 @@ COLORS = {
     "shared": "#1b9e77",
     "warmr_only": "#0b6e84",
     "pm_only": "#d95f02",
-    "timeout": "#c0392b",
+    "oom": "#8e44ad",
+    "failed": "#c0392b",
     "partial": "#f39c12",
     "na": "#bdc3c7",
 }
@@ -67,7 +68,11 @@ def index_comps(comps: List[Dict[str, Any]]) -> Dict[Tuple[str, str, str, int], 
 
 
 def fmt_t(ms: float) -> str:
-    return f"{ms:.0f} ms" if ms < 1000.0 else f"{ms/1000.0:.2f} s"
+    if ms < 1000.0:
+        return f"{ms:.0f} ms"
+    if ms < 60000.0:
+        return f"{ms/1000.0:.2f} s"
+    return f"{ms/60000.0:.1f} min"
 
 
 # ---------------------------------------------------------------------------
@@ -82,21 +87,23 @@ def plot_dataset_coverage_matrix(smap: Dict[Tuple[str, str, str, int], Dict[str,
             rows.append((ds.dataset_id, "Pattern-miner-mm2", "aligned", f"{ds.label} ({ds.facts_count:,}) — PM Aligned"))
 
     depths = sorted({d for ds in cfg.DATASETS for d in ds.depths})
-    fig, ax = plt.subplots(figsize=(13.2, max(7.8, len(rows) * 0.44)))
+    fig, ax = plt.subplots(figsize=(13.5, max(7.8, len(rows) * 0.45)))
 
     status_bg = {
         "Completed": "#d4efdf",
         "Partial": "#fdebd0",
+        "Out of memory": "#ebdef0",
         "Timeout": "#fadbd8",
-        "Out of memory": "#f5b7b1",
         "Failed": "#f5b7b1",
+        "Interrupted": "#fcf3cf",
         "Not in matrix": "#eaecee",
     }
 
     total_configs = len(smap)
     comp_cnt = sum(1 for r in smap.values() if r["status"] == "Completed")
     part_cnt = sum(1 for r in smap.values() if r["status"] == "Partial")
-    to_cnt = sum(1 for r in smap.values() if r["status"] == "Timeout")
+    oom_cnt = sum(1 for r in smap.values() if r["status"] == "Out of memory")
+    fail_cnt = sum(1 for r in smap.values() if r["status"] in ("Failed", "Timeout", "Interrupted", "Invalid output"))
 
     for r_idx, (ds_id, alg, mode, label) in enumerate(rows):
         ds = cfg.DATASET_MAP[ds_id]
@@ -108,7 +115,7 @@ def plot_dataset_coverage_matrix(smap: Dict[Tuple[str, str, str, int], Dict[str,
                 rec = smap.get((ds_id, alg, mode, d))
                 if rec is None:
                     st = "Failed"
-                    txt = "Missing"
+                    txt = "Pending"
                 else:
                     st = rec["status"]
                     reps = rec["completed_reps"]
@@ -119,16 +126,33 @@ def plot_dataset_coverage_matrix(smap: Dict[Tuple[str, str, str, int], Dict[str,
                         pat_lbl = f"{u} cum" if alg == "WARMR" else f"{u} (d={d})"
                         tag = "OK" if st == "Completed" else "PARTIAL"
                         txt = f"{tag} ({reps}/{planned})\n{fmt_t(w)} | {pat_lbl}"
+                    elif st == "Out of memory":
+                        el_ms = rec.get("non_completed_max_wall_ms")
+                        rss_m = rec.get("non_completed_max_rss_mib")
+                        extra = f"{fmt_t(el_ms)}" if el_ms else ""
+                        if rss_m:
+                            extra += f" | {rss_m:.0f} MiB"
+                        txt = f"OOM ({reps}/{planned})\n({extra})"
+                    elif st == "Interrupted":
+                        el_ms = rec.get("non_completed_max_wall_ms")
+                        txt = f"STOPPED ({reps}/{planned})\n({fmt_t(el_ms) if el_ms else '—'})"
                     elif st == "Timeout":
-                        txt = f"TIMEOUT ({reps}/{planned})\n(>180 s limit)"
+                        el_ms = rec.get("non_completed_max_wall_ms")
+                        txt = f"NOT RE-RUN ({reps}/{planned})\n(180s TMO: {fmt_t(el_ms) if el_ms else '—'})"
                     else:
-                        txt = f"{st} ({reps}/{planned})"
+                        el_ms = rec.get("non_completed_max_wall_ms")
+                        txt = f"{st.upper()} ({reps}/{planned})\n({fmt_t(el_ms) if el_ms else '—'})"
 
             rect = plt.Rectangle((c_idx, r_idx), 1, 1, facecolor=status_bg.get(st, "#ffffff"), edgecolor="#7f8c8d", linewidth=0.8)
             ax.add_patch(rect)
-            text_col = "#922b21" if st == "Timeout" else ("#7e5109" if st == "Partial" else ("#7f8c8d" if st == "Not in matrix" else "#1c2833"))
-            ax.text(c_idx + 0.5, r_idx + 0.5, txt, ha="center", va="center", fontsize=7.6,
-                    fontweight="bold" if st in ("Timeout", "Partial") else "normal",
+            text_col = (
+                "#5b2c6f" if st == "Out of memory" else
+                ("#922b21" if st in ("Timeout", "Failed", "Invalid output") else
+                 ("#7e5109" if st in ("Partial", "Interrupted") else
+                  ("#7f8c8d" if st == "Not in matrix" else "#1c2833")))
+            )
+            ax.text(c_idx + 0.5, r_idx + 0.5, txt, ha="center", va="center", fontsize=7.5,
+                    fontweight="bold" if st not in ("Completed", "Not in matrix") else "normal",
                     color=text_col)
 
     ax.set_xlim(0, len(depths))
@@ -139,80 +163,91 @@ def plot_dataset_coverage_matrix(smap: Dict[Tuple[str, str, str, int], Dict[str,
     ax.set_yticks([i + 0.5 for i in range(len(rows))])
     ax.set_yticklabels([r[3] for r in rows], fontsize=8.4)
     ax.set_title(
-        f"Dataset Coverage Matrix ({total_configs} Executable Configs: {comp_cnt} Completed 5/5, {part_cnt} Partial, {to_cnt} Timeout >180 s)\n"
-        "Values show mean wall-clock time & unique canonical patterns (WARMR = cumulative 1..d; PM = exact size=d)",
+        f"Dataset Coverage Matrix ({total_configs} Configs: {comp_cnt} Completed 5/5, {part_cnt} Partial, {oom_cnt} OOM, {fail_cnt} Failed/Unfinished)\n"
+        "Unlimited-Timeout Execution Policy: Mean wall-clock time & unique patterns (WARMR = cumulative 1..d; PM = exact size=d)",
         pad=10,
     )
 
     patches = [
         mpatches.Patch(facecolor=status_bg["Completed"], edgecolor="#7f8c8d", label="Completed (5/5 runs)"),
         mpatches.Patch(facecolor=status_bg["Partial"], edgecolor="#7f8c8d", label="Partial (1–4/5 runs)"),
-        mpatches.Patch(facecolor=status_bg["Timeout"], edgecolor="#7f8c8d", label="Timeout (0/5 runs; >180 s)"),
+        mpatches.Patch(facecolor=status_bg["Interrupted"], edgecolor="#7f8c8d", label="Stopped / Interrupted by user"),
+        mpatches.Patch(facecolor=status_bg["Timeout"], edgecolor="#7f8c8d", label="Prior 180s TMO (Not re-run under unlimited)"),
+        mpatches.Patch(facecolor=status_bg["Out of memory"], edgecolor="#7f8c8d", label="Out of memory"),
         mpatches.Patch(facecolor=status_bg["Not in matrix"], edgecolor="#7f8c8d", label="Not in dataset depth schedule"),
     ]
-    ax.legend(handles=patches, loc="upper center", bbox_to_anchor=(0.5, -0.045), ncol=4, frameon=True, fontsize=8.4)
+    ax.legend(handles=patches, loc="upper center", bbox_to_anchor=(0.5, -0.045), ncol=3, frameon=True, fontsize=8.0)
     fig.tight_layout()
     fig.savefig(out_dir / "01_dataset_coverage_matrix.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
-# 2. Completed vs Timed-Out Configurations
+# 2. Completed vs Failed vs Unfinished Configurations
 # ---------------------------------------------------------------------------
-def plot_completed_vs_timeout(summary: List[Dict[str, Any]], ds_summary: List[Dict[str, Any]], out_dir: Path) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2))
+def plot_completed_vs_unfinished(summary: List[Dict[str, Any]], ds_summary: List[Dict[str, Any]], out_dir: Path) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.3))
 
-    # Left: by Algorithm / Mode
     groups = [
         ("WARMR (native)", "WARMR", "native"),
         ("PM (baseline)", "Pattern-miner-mm2", "baseline"),
         ("PM (aligned)", "Pattern-miner-mm2", "aligned"),
     ]
     labels = [g[0] for g in groups]
-    comp_vals, part_vals, to_vals = [], [], []
+    comp_v, part_v, oom_v, other_v = [], [], [], []
     for _, alg, mode in groups:
         sub = [r for r in summary if r["algorithm"] == alg and r["mode"] == mode]
-        comp_vals.append(sum(1 for r in sub if r["status"] == "Completed"))
-        part_vals.append(sum(1 for r in sub if r["status"] == "Partial"))
-        to_vals.append(sum(1 for r in sub if r["status"] == "Timeout"))
+        comp_v.append(sum(1 for r in sub if r["status"] == "Completed"))
+        part_v.append(sum(1 for r in sub if r["status"] == "Partial"))
+        oom_v.append(sum(1 for r in sub if r["status"] == "Out of memory"))
+        other_v.append(sum(1 for r in sub if r["status"] not in ("Completed", "Partial", "Out of memory")))
 
     x = list(range(len(groups)))
-    ax1.bar(x, comp_vals, color="#27ae60", label="Completed (5/5)")
-    ax1.bar(x, part_vals, bottom=comp_vals, color="#f39c12", label="Partial")
-    bot2 = [c + p for c, p in zip(comp_vals, part_vals)]
-    ax1.bar(x, to_vals, bottom=bot2, color="#c0392b", label="Timeout (>180 s)")
-    for xi, c, p, t in zip(x, comp_vals, part_vals, to_vals):
-        ax1.text(xi, c + p + t + 0.3, f"{c} OK / {t} TO" + (f" / {p} P" if p else ""), ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+    ax1.bar(x, comp_v, color="#27ae60", label="Completed (5/5)")
+    ax1.bar(x, part_v, bottom=comp_v, color="#f39c12", label="Partial")
+    bot2 = [c + p for c, p in zip(comp_v, part_v)]
+    ax1.bar(x, oom_v, bottom=bot2, color="#8e44ad", label="Out of memory")
+    bot3 = [b + o for b, o in zip(bot2, oom_v)]
+    ax1.bar(x, other_v, bottom=bot3, color="#c0392b", label="Failed / Timeout / Interrupted")
+    for xi, c, p, o, f in zip(x, comp_v, part_v, oom_v, other_v):
+        parts = [f"{c} OK"]
+        if p: parts.append(f"{p} Part")
+        if o: parts.append(f"{o} OOM")
+        if f: parts.append(f"{f} Fail/TO")
+        ax1.text(xi, c + p + o + f + 0.3, " / ".join(parts), ha="center", va="bottom", fontsize=8.3, fontweight="bold")
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels)
     ax1.set_ylabel("Number of Planned Configurations")
-    ax1.set_ylim(0, max(c + p + t for c, p, t in zip(comp_vals, part_vals, to_vals)) + 3)
+    ax1.set_ylim(0, max(c + p + o + f for c, p, o, f in zip(comp_v, part_v, oom_v, other_v)) + 3)
     ax1.set_title("Configuration Outcomes by Algorithm & Mode")
     ax1.grid(True, axis="y", linestyle="--", alpha=0.45)
-    ax1.legend(fontsize=8.2)
+    ax1.legend(fontsize=8.0)
 
-    # Right: by Dataset
     ds_labels = [d["dataset_label"] for d in ds_summary]
     xd = list(range(len(ds_summary)))
     dc = [d["completed_configs"] for d in ds_summary]
     dp = [d["partial_configs"] for d in ds_summary]
-    dt = [d["timeout_configs"] for d in ds_summary]
+    do = [d.get("oom_configs", 0) for d in ds_summary]
+    df = [d["timeout_configs"] + d["failed_configs"] for d in ds_summary]
     ax2.bar(xd, dc, color="#27ae60", label="Completed (5/5)")
     ax2.bar(xd, dp, bottom=dc, color="#f39c12", label="Partial")
-    ax2.bar(xd, dt, bottom=[c + p for c, p in zip(dc, dp)], color="#c0392b", label="Timeout (>180 s)")
-    for xi, c, p, t in zip(xd, dc, dp, dt):
-        ax2.text(xi, c + p + t + 0.25, f"{c}/{c+p+t}", ha="center", va="bottom", fontsize=8.3, fontweight="bold")
+    b2 = [c + p for c, p in zip(dc, dp)]
+    ax2.bar(xd, do, bottom=b2, color="#8e44ad", label="Out of memory")
+    b3 = [b + o for b, o in zip(b2, do)]
+    ax2.bar(xd, df, bottom=b3, color="#c0392b", label="Failed / Timeout / Interrupted")
+    for xi, c, p, o, f in zip(xd, dc, dp, do, df):
+        ax2.text(xi, c + p + o + f + 0.25, f"{c}/{c+p+o+f}", ha="center", va="bottom", fontsize=8.3, fontweight="bold")
     ax2.set_xticks(xd)
     ax2.set_xticklabels(ds_labels, rotation=15, ha="right")
     ax2.set_ylabel("Number of Planned Configurations")
-    ax2.set_ylim(0, max(c + p + t for c, p, t in zip(dc, dp, dt)) + 2.5)
+    ax2.set_ylim(0, max(c + p + o + f for c, p, o, f in zip(dc, dp, do, df)) + 2.5)
     ax2.set_title("Configuration Outcomes by Dataset")
     ax2.grid(True, axis="y", linestyle="--", alpha=0.45)
-    ax2.legend(fontsize=8.2)
+    ax2.legend(fontsize=8.0)
 
-    fig.suptitle("Completed vs Timed-Out Configurations (5-Repetition Suite, 180 s Per-Run Timeout)", y=0.99)
+    fig.suptitle("Completed vs Failed vs Unfinished Configurations (5-Repetition Suite, Unlimited Timeout)", y=0.99)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
-    fig.savefig(out_dir / "02_completed_vs_timeout_configs.png", dpi=220)
+    fig.savefig(out_dir / "02_completed_vs_unfinished_configs.png", dpi=220)
     plt.close(fig)
 
 
@@ -244,40 +279,38 @@ def plot_metric_by_dataset_and_depth(
 
         for alg, mode, col_hex, marker, ls, lbl in series:
             xs, ys, ylo, yhi = [], [], [], []
-            tx = []
+            fx, fy = [], []
             for d in ds.depths:
                 rec = smap.get((ds.dataset_id, alg, mode, d))
                 if not rec:
                     continue
                 if rec["status"] in ("Completed", "Partial") and rec["completed_reps"] > 0:
                     if metric == "runtime":
-                        mean_v = rec["wall_mean_ms"]
-                        min_v = rec["wall_min_ms"]
-                        max_v = rec["wall_max_ms"]
+                        mean_v, min_v, max_v = rec["wall_mean_ms"], rec["wall_min_ms"], rec["wall_max_ms"]
                     else:
-                        mean_v = rec["rss_mean_mib"]
-                        min_v = rec["rss_min_mib"]
-                        max_v = rec["rss_max_mib"]
+                        mean_v, min_v, max_v = rec["rss_mean_mib"], rec["rss_min_mib"], rec["rss_max_mib"]
                     xs.append(d)
                     ys.append(mean_v)
                     ylo.append(max(0.0, mean_v - min_v))
                     yhi.append(max(0.0, max_v - mean_v))
-                elif rec["status"] == "Timeout":
-                    tx.append(d + jitter_x[(alg, mode)])
+                else:
+                    el_v = rec.get("non_completed_max_wall_ms") if metric == "runtime" else rec.get("non_completed_max_rss_mib")
+                    if el_v is not None:
+                        fx.append(d + jitter_x[(alg, mode)])
+                        fy.append(el_v)
 
             if xs:
                 ax.errorbar(xs, ys, yerr=[ylo, yhi], marker=marker, linestyle=ls, color=col_hex,
                             capsize=3.2, linewidth=1.9, markersize=5.5, label=lbl)
-            if metric == "runtime" and tx:
-                ax.scatter(tx, [180000.0] * len(tx), marker="X", s=65, color=col_hex, edgecolors="black", zorder=6)
+            if fx:
+                ax.scatter(fx, fy, marker="X", s=65, color=col_hex, edgecolors="black", zorder=6)
 
         if metric == "runtime":
-            ax.axhline(180000.0, color=COLORS["timeout"], linestyle=":", linewidth=1.2, alpha=0.85)
             ax.set_yscale("log")
-            ax.set_ylim(8, 350000)
             ax.set_ylabel("Mean Wall-Clock Time (ms, log)")
         else:
-            ax.set_ylabel("Mean Peak RSS (MiB; 1024 KiB)")
+            ax.set_yscale("log")
+            ax.set_ylabel("Mean Peak RSS (MiB, log; 1024 KiB)")
 
         ax.set_xticks(ds.depths)
         ax.set_xlim(min(ds.depths) - 0.35, max(ds.depths) + 0.35)
@@ -289,19 +322,16 @@ def plot_metric_by_dataset_and_depth(
         plt.Line2D([0], [0], color=COLORS["WARMR"], marker="o", linestyle="-", lw=1.9, label="WARMR (native)"),
         plt.Line2D([0], [0], color=COLORS["PM_base"], marker="^", linestyle="--", lw=1.9, label="PM Baseline"),
         plt.Line2D([0], [0], color=COLORS["PM_align"], marker="s", linestyle="-", lw=1.9, label="PM Aligned"),
+        plt.Line2D([0], [0], color="#444444", marker="X", linestyle="None", markersize=8, markeredgecolor="black", label="Unfinished / OOM / Failed (elapsed/RSS at failure; 0/5 completed)"),
     ]
     if metric == "runtime":
-        handles.extend([
-            plt.Line2D([0], [0], color=COLORS["timeout"], linestyle=":", lw=1.2, label="180 s timeout ceiling"),
-            plt.Line2D([0], [0], color="#444444", marker="X", linestyle="None", markersize=8, markeredgecolor="black", label="Timeout (0/5 completed; >180 s)"),
-        ])
         title = "Runtime by Dataset and Depth (Mean with Observed Min–Max Range Across Completed Runs)"
         fname = "03_runtime_by_dataset_and_depth.png"
     else:
         title = "Peak RSS Memory by Dataset and Depth (Mean with Observed Min–Max Range Across Completed Runs)"
         fname = "05_peak_memory_by_dataset_and_depth.png"
 
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=len(handles), frameon=True, fontsize=8.8)
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=4, frameon=True, fontsize=8.5)
     fig.suptitle(title, y=0.99)
     fig.tight_layout(rect=(0, 0, 1, 0.90))
     fig.savefig(out_dir / fname, dpi=220)
@@ -309,7 +339,7 @@ def plot_metric_by_dataset_and_depth(
 
 
 # ---------------------------------------------------------------------------
-# 4 & 6. Mean Runtime / Mean Peak Memory with Observed Range (All Completed Configs)
+# 4 & 6. Mean Runtime / Mean Peak Memory with Observed Range
 # ---------------------------------------------------------------------------
 def plot_mean_with_range_coverage(summary: List[Dict[str, Any]], metric: str, out_dir: Path) -> None:
     completed = [r for r in summary if r["completed_reps"] > 0]
@@ -341,13 +371,9 @@ def plot_mean_with_range_coverage(summary: List[Dict[str, Any]], metric: str, ou
         col, marker, lbl = styles[key]
         y = gpos[(r["dataset"], r["depth"])] + offsets[key]
         if metric == "runtime":
-            mean_v = r["wall_mean_ms"]
-            min_v = r["wall_min_ms"]
-            max_v = r["wall_max_ms"]
+            mean_v, min_v, max_v = r["wall_mean_ms"], r["wall_min_ms"], r["wall_max_ms"]
         else:
-            mean_v = r["rss_mean_mib"]
-            min_v = r["rss_min_mib"]
-            max_v = r["rss_max_mib"]
+            mean_v, min_v, max_v = r["rss_mean_mib"], r["rss_min_mib"], r["rss_max_mib"]
         ax.errorbar(
             mean_v, y,
             xerr=[[max(0.0, mean_v - min_v)], [max(0.0, max_v - mean_v)]],
@@ -364,9 +390,8 @@ def plot_mean_with_range_coverage(summary: List[Dict[str, Any]], metric: str, ou
     ax.legend(loc="lower right" if metric == "runtime" else "upper right", fontsize=8.8)
 
     if metric == "runtime":
-        ax.axvline(180000.0, color=COLORS["timeout"], linestyle=":", linewidth=1.2, label="180 s limit")
         ax.set_xlabel("Mean Wall-Clock Time (ms, log scale; error bars = observed min–max across completed reps)")
-        ax.set_title("Mean Runtime with Observed Range Across Completed Configurations (5-Repetition Suite, 180 s Limit)")
+        ax.set_title("Mean Runtime with Observed Range Across Completed Configurations (5-Repetition Suite, Unlimited Timeout)")
         fname = "04_mean_runtime_with_range.png"
     else:
         ax.set_xlabel("Mean Peak RSS (MiB, log scale; error bars = observed min–max across completed reps)")
@@ -422,15 +447,13 @@ def plot_scalability_vs_size(smap: Dict[Tuple[str, str, str, int], Dict[str, Any
         ax.grid(True, linestyle="--", alpha=0.45)
         if idx_c == 0:
             ax.set_ylabel("Mean Wall-Clock Time (ms, log)" if metric == "runtime" else "Mean Peak RSS (MiB, log)")
-        if metric == "runtime":
-            ax.axhline(180000.0, color=COLORS["timeout"], linestyle=":", linewidth=1.1)
         ax.legend(fontsize=8.0, loc="upper left")
 
     if metric == "runtime":
-        fig.suptitle("Runtime Scalability vs Dataset Size (Small → Very Large; Missing Points Timed Out >180 s)", y=0.99)
+        fig.suptitle("Runtime Scalability vs Dataset Size (Small → Very Large; Omitted Points Did Not Complete)", y=0.99)
         fname = "07_runtime_scalability.png"
     else:
-        fig.suptitle("Peak Memory Scalability vs Dataset Size (Small → Very Large; Missing Points Timed Out >180 s)", y=0.99)
+        fig.suptitle("Peak Memory Scalability vs Dataset Size (Small → Very Large; Omitted Points Did Not Complete)", y=0.99)
         fname = "08_memory_scalability.png"
 
     fig.tight_layout(rect=(0, 0, 1, 0.93))
@@ -488,12 +511,11 @@ def plot_pattern_counts(smap: Dict[Tuple[str, str, str, int], Dict[str, Any]], o
         plt.Line2D([0], [0], color=COLORS["PM_align"], marker="s", linestyle="-", lw=2.0, label="PM Aligned (size=d)"),
     ]
     fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=4, frameon=True, fontsize=9.0)
-    fig.suptitle("Unique Pattern Discovery Counts vs Depth (Missing Higher-Depth Points Timed Out >180 s, Not Zero)", y=0.99)
+    fig.suptitle("Unique Pattern Discovery Counts vs Depth (Missing Higher-Depth Points Did Not Complete, Not Zero)", y=0.99)
     fig.tight_layout(rect=(0, 0, 1, 0.90))
     fig.savefig(out_dir / "09_pattern_count_vs_depth.png", dpi=220)
     plt.close(fig)
 
-    # Chart 10: Exact-Depth Pattern Count vs Dataset Size (d=1 and d=2)
     synth_ids = ["small", "medium", "large", "very_large"]
     labels = ["Small (100)", "Medium (1k)", "Large (5k)", "Very Large (10k)"]
     x = list(range(len(synth_ids)))
@@ -520,9 +542,9 @@ def plot_pattern_counts(smap: Dict[Tuple[str, str, str, int], Dict[str, Any]], o
 
         ymax = max(w_vals + pb_vals + pa_vals + [1])
         for xi, v1, ok1, v2, ok2, v3, ok3 in zip(x, w_vals, w_ok, pb_vals, pb_ok, pa_vals, pa_ok):
-            ax.text(xi - w_bar, v1 + ymax * 0.015, str(v1) if ok1 else "TO", ha="center", va="bottom", fontsize=7.6)
-            ax.text(xi, v2 + ymax * 0.015, str(v2) if ok2 else "TO", ha="center", va="bottom", fontsize=7.6)
-            ax.text(xi + w_bar, v3 + ymax * 0.015, str(v3) if ok3 else "TO", ha="center", va="bottom", fontsize=7.6)
+            ax.text(xi - w_bar, v1 + ymax * 0.015, str(v1) if ok1 else "N/C", ha="center", va="bottom", fontsize=7.6)
+            ax.text(xi, v2 + ymax * 0.015, str(v2) if ok2 else "N/C", ha="center", va="bottom", fontsize=7.6)
+            ax.text(xi + w_bar, v3 + ymax * 0.015, str(v3) if ok3 else "N/C", ha="center", va="bottom", fontsize=7.6)
 
         ax.set_xticks(x)
         ax.set_xticklabels(labels)
@@ -582,14 +604,13 @@ def plot_jaccard_and_overlap(cmap: Dict[Tuple[str, str, str, int], Dict[str, Any
     ax_cum.legend(fontsize=7.8, loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=True)
     fig.suptitle(
         "Jaccard Similarity vs Search Depth\n"
-        "(Omitted points = Timeout/Not Comparable, or Both Empty -> Jaccard undefined)",
+        "(Omitted points = Unfinished/Not Comparable, or Both Empty -> Jaccard undefined)",
         y=0.99,
     )
     fig.tight_layout(rect=(0, 0, 0.99, 0.91))
     fig.savefig(out_dir / "11_jaccard_vs_depth.png", dpi=220)
     plt.close(fig)
 
-    # Chart 12: Shared vs WARMR-only vs PM-only (cumulative 1..d comparable pairs)
     rows = []
     for ds in cfg.DATASETS:
         modes = ["baseline", "aligned"] if ds.has_distinct_aligned_mode else ["baseline"]
@@ -617,7 +638,7 @@ def plot_jaccard_and_overlap(cmap: Dict[Tuple[str, str, str, int], Dict[str, Any
     ax.invert_yaxis()
     ax.set_xscale("symlog", linthresh=20)
     ax.set_xlabel("Unique Canonical Pattern Count (symlog scale)")
-    ax.set_title("Shared vs Algorithm-Specific Patterns (Comparable Cumulative 1..d Pairs; Timeouts Omitted)", pad=30)
+    ax.set_title("Shared vs Algorithm-Specific Patterns (Comparable Cumulative 1..d Pairs; Unfinished Pairs Omitted)", pad=30)
     ax.grid(True, axis="x", linestyle="--", alpha=0.4)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.005), ncol=3, fontsize=8.8, frameon=True)
 
@@ -651,7 +672,7 @@ def plot_architecture_diagram(out_dir: Path) -> None:
 
     ax.text(7.25, 10.35, "Conceptual Architecture & End-to-End Benchmark Pipeline: WARMR vs Pattern-miner-mm2",
             ha="center", va="center", fontsize=12.5, fontweight="bold")
-    ax.text(7.25, 10.02, "5-Repetition, 180 s Timeout Pipeline across 6 Datasets & Per-Dataset Depth Matrix",
+    ax.text(7.25, 10.02, "5-Repetition, Unlimited-Timeout Resumable Pipeline across 6 Datasets & Per-Dataset Depth Matrix",
             ha="center", va="center", fontsize=8.6, style="italic", color="#566573")
 
     box(4.75, 8.92, 5.0, 0.84, "Shared Ground Knowledge Base (.metta)",
@@ -691,7 +712,7 @@ def plot_architecture_diagram(out_dir: Path) -> None:
         "Tree-DP + MRV backtracking checks WARMR key\nsupport & PM valuation support separately.",
         "#f4f6f7", "#566573")
     box(7.5, 1.05, 5.8, 0.88, "6b. Exact-Depth & Cumulative Comparison",
-        "Computes intersection, W-only, PM-only & Jaccard |W∩PM|/|W∪PM|\n(undefined when both sets are empty; Not comparable on timeout).",
+        "Computes intersection, W-only, PM-only & Jaccard |W∩PM|/|W∪PM|\n(undefined when both sets are empty; Not comparable if unfinished).",
         "#f4f6f7", "#566573")
     box(1.2, -0.15, 12.1, 0.88, "7. Aggregation, Plot Generation & Report Synthesis (analyze_and_report.py, generate_docs.py)",
         "Aggregates 5-run mean/median/min/max/range/stddev strictly from completed run_meta.json records into\nsummary/*.csv|json, evaluated_patterns/, 13 PNG charts, README.md, and docs/BENCHMARK_REPORT.md.",
@@ -716,7 +737,7 @@ def main() -> None:
     cmap = index_comps(comps)
 
     plot_dataset_coverage_matrix(smap, cfg.PLOTS_DIR)
-    plot_completed_vs_timeout(summary, ds_summary, cfg.PLOTS_DIR)
+    plot_completed_vs_unfinished(summary, ds_summary, cfg.PLOTS_DIR)
     plot_metric_by_dataset_and_depth(smap, "runtime", cfg.PLOTS_DIR)
     plot_mean_with_range_coverage(summary, "runtime", cfg.PLOTS_DIR)
     plot_metric_by_dataset_and_depth(smap, "memory", cfg.PLOTS_DIR)

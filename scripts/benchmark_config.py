@@ -12,7 +12,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 BENCH_DIR = Path(__file__).resolve().parents[1]
 WARMR_DIR = Path(os.environ.get("WARMR_DIR", "/home/hope/Projects/warmr-experiment"))
@@ -23,6 +23,9 @@ RESULTS_DIR = BENCH_DIR / "results" / "final_benchmark"
 CONFIG_DIR = RESULTS_DIR / "configuration"
 RAW_RUNS_DIR = RESULTS_DIR / "raw_runs"
 RUNNERS_DIR = RESULTS_DIR / "runners"
+EXECUTION_LOGS_DIR = RESULTS_DIR / "execution_logs"
+CHECKPOINTS_DIR = RESULTS_DIR / "checkpoints"
+PARTIAL_RUNS_DIR = RESULTS_DIR / "partial_runs"
 EVAL_DIR = RESULTS_DIR / "evaluated_patterns"
 SUMMARY_DIR = RESULTS_DIR / "summary"
 PLOTS_DIR = RESULTS_DIR / "plots"
@@ -30,12 +33,15 @@ REPORTS_DIR = RESULTS_DIR / "reports"
 DOCS_DIR = BENCH_DIR / "docs"
 
 DEFAULT_REPETITIONS = 5
-DEFAULT_TIMEOUT_SECONDS = 180
+DEFAULT_TIMEOUT_SECONDS: Optional[int] = None
 
 VALID_STATUSES = (
     "Completed",
-    "Timeout",
+    "Partial",
+    "Running",
+    "Interrupted",
     "Out of memory",
+    "Timeout",
     "Unsupported",
     "Failed",
     "Invalid output",

@@ -1,0 +1,5 @@
+{
+  "track_a_raw_runs_dir": "/home/hope/Projects/warmr-pattern-miner-benchmark/results/final_benchmark/raw_runs",
+  "track_b_raw_results_dir": "/home/hope/Projects/warmr-pattern-miner-benchmark/experiments/raw_results",
+  "track_b_manifest": "/home/hope/Projects/warmr-pattern-miner-benchmark/experiments/manifests/track_b_manifest.json"
+}
